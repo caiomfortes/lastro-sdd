@@ -12,6 +12,11 @@ um ano, se a mudança ainda faz sentido.
 **O tutorial da Lite mostra só a Lite.** Antes trazia telas sobre outra forma de instalar, que não se aplicam a
 quem está com o kit.
 
+### Corrigido
+
+**`verify.sh` em projeto Node sem dependências.** Exigia `node_modules`, pasta que a instalação não cria nesse
+caso, e o CI reprovava.
+
 ---
 
 ## 3.7.0

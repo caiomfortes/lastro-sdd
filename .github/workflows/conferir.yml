@@ -39,7 +39,7 @@ jobs:
           [ -f "$p/.agents/skills/start/SKILL.md" ]
       - name: Rodar os scripts instalados
         run: |
-          cd "$RUNNER_TEMP/app"; mkdir -p node_modules
+          cd "$RUNNER_TEMP/app"
           ./scripts/verify.sh
           mkdir -p .spec/features/001-x
           printf '| ID | R |\n|---|---|\n| REQ-001 | a |\n| REQ-002 | b |\n' > .spec/features/001-x/spec.md

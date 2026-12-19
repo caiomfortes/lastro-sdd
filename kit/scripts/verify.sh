@@ -50,7 +50,8 @@ PM="npm"
 [ -f pnpm-lock.yaml ] && PM="pnpm"
 [ -f yarn.lock ] && PM="yarn"
 { [ -f bun.lockb ] || [ -f bun.lock ]; } && PM="bun"
-if [ -f package.json ] && [ ! -d node_modules ]; then
+# Sem dependências declaradas, a instalação não cria node_modules, e não há o que exigir.
+if [ -f package.json ] && [ ! -d node_modules ] && tr -d '[:space:]' < package.json | grep -qE '[dD]ependencies":\{"|"workspaces":'; then
   echo "BLOQUEADO: node_modules ausente.  $PM install"
   exit 2
 fi
