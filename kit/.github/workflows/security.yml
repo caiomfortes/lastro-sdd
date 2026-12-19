@@ -1,0 +1,69 @@
+name: Segurança
+
+# Segredo vazado e falha grave de código precisam ser barrados por máquina,
+# não por lembrança. Roda em todo PR e no push para a main.
+#
+# Versões FIXAS de propósito. Instalar "a última" no CI significa que o que
+# roda hoje pode não ser o que rodou ontem — e um instalador comprometido
+# entra direto no seu pipeline. Atualize as versões abaixo de forma consciente.
+#   gitleaks: https://github.com/gitleaks/gitleaks/releases
+#   opengrep: https://github.com/opengrep/opengrep/releases
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.28.0
+  OPENGREP_VERSION: v1.32.0
+
+jobs:
+  segredos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # necessário: gitleaks varre o histórico, não só o estado atual
+
+      # Binário direto em vez da gitleaks-action: a action exige licença
+      # (GITLEAKS_LICENSE) em repositório de organização; o binário não.
+      - name: gitleaks
+        run: |
+          curl -fsSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf gl.tgz gitleaks
+          ./gitleaks git . --redact --verbose --exit-code 1
+
+  sast:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # só para publicar o relatório na aba Security
+    steps:
+      - uses: actions/checkout@v4
+
+      # cosign confere a assinatura do binário do opengrep antes de instalar.
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Instala opengrep (versão fixa, assinatura verificada)
+        run: |
+          curl -fsSL -o install-opengrep.sh https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh
+          bash install-opengrep.sh -v "$OPENGREP_VERSION" --verify-signatures
+
+      # Relatório completo vai para a aba Security; o job só FALHA em severidade ERROR.
+      # Achado de severidade menor aparece no relatório sem travar o PR.
+      - name: Varredura
+        run: |
+          export PATH="$HOME/.opengrep/cli/latest:$PATH"
+          opengrep scan --config auto --sarif-output=opengrep.sarif . || true
+          opengrep scan --config auto --severity ERROR --error .
+
+      - name: Envia para o GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: opengrep.sarif
+        continue-on-error: true   # a aba Security exige GHAS em repositório privado

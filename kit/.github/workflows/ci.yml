@@ -1,0 +1,56 @@
+name: CI
+
+# Roda a verificação canônica do projeto em toda alteração.
+# É o que torna o "verde" um fato verificado por máquina, e não uma
+# afirmação do agente que escreveu o código.
+#
+# O /setup descomenta o bloco da sua stack. Se ainda está tudo comentado,
+# este job não instala nada e vai falhar — é de propósito: CI que "passa"
+# sem rodar nada é pior que CI vermelho.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read          # o job só lê o código; nada de token com escrita
+
+concurrency:              # push novo no mesmo PR cancela a execução antiga
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Descomente o bloco da sua stack -------------------------------
+      # Python (pip). Com uv: troque por astral-sh/setup-uv@v6 + "uv sync".
+      # - uses: actions/setup-python@v5
+      #   with: { python-version: '3.12', cache: pip }
+      # - run: pip install -r requirements.txt
+
+      # Node (troque npm por pnpm/yarn se for o seu caso)
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: '22', cache: npm }
+      # - run: npm ci
+
+      # - uses: actions/setup-go@v5
+      #   with: { go-version-file: go.mod }
+
+      # - uses: dtolnay/rust-toolchain@stable
+      # -------------------------------------------------------------------
+
+      - name: Verificação
+        run: |
+          chmod +x ./scripts/*.sh
+          ./scripts/verify.sh
+
+      # Mostra quais requisitos ainda não têm teste citando o ID.
+      # Informativo. Para BLOQUEAR o merge nesse caso, troque por:
+      #   ./scripts/req-trace.sh --strict
+      - name: Rastreabilidade REQ → teste
+        run: ./scripts/req-trace.sh

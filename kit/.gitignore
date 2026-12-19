@@ -1,0 +1,22 @@
+# Sistema
+.DS_Store
+
+# Fluxo SDD: logs e relatórios descartáveis (verify, security-scan)
+.tmp/
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Pessoal (modo equipe e ajustes locais do Claude Code)
+SESSION.local.md
+.claude/settings.local.json
+
+# Dependências e build
+.venv/
+node_modules/
+__pycache__/
+*.log
