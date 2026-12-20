@@ -40,6 +40,16 @@ commit, uma vez por task; `/start` e `/close`, uma vez por sessão. Ao concluir 
 5. A revisão roda em subagente sem acesso à conversa da implementação.
 6. `commit` e `push` são executados pelo usuário.
 
+## Trabalho com IA
+
+- Quem aprova responde pelo resultado. Spec, plano e diff são lidos antes da aprovação.
+- Um pedido informa o problema, o resultado esperado, os limites e o que fica fora do escopo.
+- Conclusão sem saída do `verify.sh` não é aceita.
+- Teste apagado ou afrouxado sem mudança de requisito interrompe a task.
+- Se o mesmo erro volta depois de duas correções, pede-se a causa antes de outra tentativa.
+- O que precisa durar vai para arquivo: o agente não guarda a conversa entre sessões.
+- Senhas, chaves e dados reais de clientes não entram na conversa.
+
 ## Do pedido ao teste
 
 Cada coisa pedida recebe um número, repetido na task, no teste e no commit. Assim é possível

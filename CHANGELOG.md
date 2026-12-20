@@ -5,6 +5,13 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 3.9.0
+
+### Novo
+
+**Trabalhar com IA.** Tela no tutorial e seção na apresentação: como pedir, o que conferir, quando interromper e que
+dados não enviar. O fluxo descrevia os comandos, mas não o que a pessoa deve avaliar em cada aprovação.
+
 ## 3.8.0
 
 ### Mudado
