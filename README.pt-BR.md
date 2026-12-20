@@ -126,6 +126,13 @@ A verificação reconhece Python, Node, Go, Rust, Ruby, PHP, Java, Swift e Elixi
 | consultar um assunto | [guia completo](docs/pt-BR/guide/README.md) |
 | propor uma mudança | [CONTRIBUTING.md](CONTRIBUTING.md), em inglês; issues e PRs podem ser em português |
 
+## Edição Pro
+
+O mesmo fluxo, instalado como plugin do Claude Code em vez de copiado para cada projeto. Acrescenta o comando `sdd` para preparar, conferir
+e atualizar projetos, conferências automáticas de escopo, pacotes inexistentes e conclusão sem teste, trabalho em equipe com Issues do
+GitHub, regras da organização compartilhadas entre projetos, ação de CI, teste de mutação e painel. Pagamento único, com todas as versões
+futuras: [Lastro SDD Pro](https://9168415020520.gumroad.com/l/lastro-sdd-pro).
+
 ## Licença
 
 [Apache 2.0](LICENSE). Feito por [Caio Fortes](https://github.com/caiomfortes).

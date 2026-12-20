@@ -129,6 +129,13 @@ The verification recognizes Python, Node, Go, Rust, Ruby, PHP, Java, Swift and E
 | look up a subject | [complete guide](docs/guide/README.md) |
 | propose a change | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
+## Pro edition
+
+The same flow, installed as a Claude Code plugin instead of copied into each project. It adds the `sdd` command to prepare, check and
+update projects, automatic checks for edit scope, nonexistent packages and completion without tests, teamwork with GitHub Issues,
+organization rules shared by several projects, a CI action, mutation testing and a dashboard. Paid once, with all future versions:
+[Lastro SDD Pro](https://9168415020520.gumroad.com/l/lastro-sdd-pro).
+
 ## License
 
 [Apache 2.0](LICENSE). Made by [Caio Fortes](https://github.com/caiomfortes).
