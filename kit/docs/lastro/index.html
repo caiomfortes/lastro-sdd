@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-edicao="lite" data-unica data-unica><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR" data-edicao="lite" data-unica><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lastro SDD: tutorial</title>
-<meta name="claude:search" content="Tutorial técnico do Lastro SDD, um fluxo de desenvolvimento guiado por especificação para Claude Code e Codex. Um assunto por tela: instalação, ciclo de uma feature, comandos, arquivos, scripts, revisão e controles de segurança, uso em organizações. Um seletor alterna entre as edições Lite e Pro. Visual claro de documentação, com menu lateral; manual, onboarding.">
+<meta name="claude:search" content="Tutorial técnico do Lastro SDD, um fluxo de desenvolvimento guiado por especificação para Claude Code e Codex. Um assunto por tela: instalação, ciclo de uma feature, comandos, arquivos, scripts, revisão e controles de segurança. Visual claro de documentação, com menu lateral; manual, onboarding.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Code+Pro:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191d);--ink:light-dark(#30353b,#d5d9de);--tit:light-dark(#1c2025,#f0f2f4);--mut:light-dark(#656d76,#9aa3ad);--line:light-dark(#e6e8eb,#2c3036);--soft:light-dark(#f6f7f9,#1f2227);--acc:light-dark(#2d5f8b,#8db9de);--tint:light-dark(#edf3f8,#1f2c38);--bad:light-dark(#a8412f,#e79a8a)}
@@ -132,7 +132,7 @@ const PB_P=[['Os comandos /sdd: não aparecem','O plugin não está instalado ne
 
 const W=[['Leitura',[['a1','Ler “Visão geral” e “Ciclo de uma feature”'],['a2','Ler <code>.spec/product.md</code>'],['a3','Ler <code>.spec/domain.md</code>']]],['Ambiente',[['b1','Clonar o projeto e instalar as dependências'],['b2','Rodar <code>./scripts/verify.sh</code>'],['b3','Abrir o agente e executar <code>/start</code>']]],['Uma feature entregue',[['c1','Abrir uma pasta em <code>.spec/features/</code>'],['c2','Localizar o teste de um requisito'],['c3','Localizar o PR correspondente']]],['Primeira task',[['d1','Implementar uma task pequena com <code>/task</code>'],['d2','Executar <code>/review</code> e abrir o PR'],['d3','Encerrar com <code>/close</code>']]]];
 let ok={};try{ok=JSON.parse(localStorage.getItem('lastro-semana')||'{}')||{}}catch{}
-const ORI='empresa/lastro-sdd',VER='3.9.0',AUT='autor/lastro-sdd-pro';
+const ORI='empresa/lastro-sdd',VER='3.9.1',AUT='autor/lastro-sdd-pro';
 
 const P={
 inicio:['Visão geral',()=>top('Lastro SDD','Um modo de trabalhar com Claude Code e Codex em que primeiro se escreve o que o sistema deve fazer, e só depois o agente programa.')+

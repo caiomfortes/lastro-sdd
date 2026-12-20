@@ -5,6 +5,12 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 3.9.1
+
+### Mudado
+
+**Autoria na licença** e descrição do tutorial restrita ao que a edição contém.
+
 ## 3.9.0
 
 ### Novo
