@@ -1,22 +1,22 @@
 # Board
 
-> Apenas tasks ativas. Concluídas migram para `.spec/archive/tasks-done.md` no `/close`.
-> A coluna `dono` existe para colaboração multi-agente: nenhum agente toca task de outro.
+> Active tasks only. Finished ones move to `.spec/archive/tasks-done.md` in `/close`.
+> The `owner` column exists for multi-agent work: no agent touches another's task.
 
-## Em andamento
+## In progress
 
-| ID | Task | Feature | REQs | Dono | Branch |
+| ID | Task | Feature | REQs | Owner | Branch |
 |---|---|---|---|---|---|
 | — | — | — | — | — | — |
 
-## Prontas para pegar
+## Ready to take
 
-| ID | Task | Feature | REQs | Depende de |
+| ID | Task | Feature | REQs | Depends on |
 |---|---|---|---|---|
 | — | — | — | — | — |
 
-## Bloqueadas
+## Blocked
 
-| ID | Task | Bloqueada por |
+| ID | Task | Blocked by |
 |---|---|---|
 | — | — | — |

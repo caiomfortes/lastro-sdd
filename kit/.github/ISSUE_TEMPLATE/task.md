@@ -1,33 +1,33 @@
 ---
 name: Task
-about: Task de desenvolvimento do fluxo SDD
+about: Development task of the SDD flow
 labels: task
 ---
 
 ## Task
 
 - **ID:** NNN-NN
-- **Feature:** `.spec/features/NNN-nome/`
+- **Feature:** `.spec/features/NNN-name/`
 
-## O que precisa ser feito
+## What needs to be done
 
-_(uma ou duas frases)_
+_(one or two sentences)_
 
-## Requisitos cobertos
+## Requirements covered
 
-> Sem REQ, a task não deveria existir. Se não há, o spec está incompleto.
+> Without a REQ, the task should not exist: the spec is incomplete.
 
-| REQ | Requisito |
+| REQ | Requirement |
 |---|---|
 | F00N-REQ-00x | — |
 
-## Pronto quando
+## Done when
 
-- [ ] Todos os REQs acima implementados
-- [ ] Um teste por REQ, que falha se o REQ quebrar
-- [ ] `./scripts/verify.sh` verde (o CI confirma no PR)
-- [ ] Nada alterado fora do escopo da task
+- [ ] All REQs above implemented
+- [ ] One test per REQ, which fails if the REQ breaks
+- [ ] `./scripts/verify.sh` green (the CI confirms it in the PR)
+- [ ] Nothing changed outside the task scope
 
-## Dependências
+## Dependencies
 
-Depende de: #N _(ou "nenhuma")_
+Depends on: #N _(or "none")_

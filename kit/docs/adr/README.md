@@ -1,15 +1,14 @@
-# Registros de decisão de arquitetura
+# Architecture decision records
 
-Uma decisão por arquivo. Escritos pelo `/adr`.
+One decision per file. Written by `/adr`.
 
-**Nenhum agente lê esta pasta automaticamente.** Ela é consultada quando alguém cita um ADR
-por caminho, ou quando o `/docs` monta o `ARCHITECTURE.md`.
+**No agent reads this folder automatically.** It is consulted when someone cites an ADR by path, or
+when `/docs` builds `ARCHITECTURE.md`.
 
-| # | Decisão | Status | Data |
+| # | Decision | Status | Date |
 |---|---|---|---|
 | — | — | — | — |
 
-Status: `Aceita` · `Substituída por NNNN` · `Descontinuada`
+Status: `Accepted` · `Superseded by NNNN` · `Deprecated`
 
-ADR não se apaga e não se reescreve. Mudou de ideia? Marque como substituída e escreva uma
-nova. Saber que já se tentou o outro caminho vale tanto quanto saber qual foi escolhido.
+An ADR is not deleted or rewritten. If the decision changes, mark it as superseded and write a new one.

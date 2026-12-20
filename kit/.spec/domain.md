@@ -1,41 +1,38 @@
-# Domínio
+# Domain
 
-> Glossário e entidades do projeto. Carregado no `/spec` e no `/plan` — **não** em toda sessão.
+> Project glossary and entities. Loaded in `/spec` and `/plan`, **not** in every session.
+> It grows with each feature and is never written all at once.
 >
-> Cresce por feature, nunca é escrito de uma vez. Modelo de domínio completo definido antes
-> de programar é chute; definido depois de tudo é arqueologia. O certo é incremental.
->
-> Isto existe para impedir que `cliente`, `usuário` e `conta` virem a mesma coisa com três
-> nomes — o que acontece sempre que cada feature nomeia por conta própria.
+> It exists to prevent `customer`, `user` and `account` from becoming the same thing with three names.
 
-## Glossário
+## Glossary
 
-> Um termo por linha, na linguagem de quem usa o sistema, não na do banco.
-> Se dois termos são a mesma coisa, escolha um e registre o outro como sinônimo proibido.
+> One term per line, in the language of those who use the system, not of the database.
+> If two terms mean the same thing, choose one and record the other as a forbidden synonym.
 
-| Termo | Significa | Não confundir com |
+| Term | Means | Do not confuse with |
 |---|---|---|
 | — | — | — |
 
-## Entidades
+## Entities
 
-> Só as que importam para entender o negócio. Tabela de junção e coisa de infraestrutura
-> não entram — elas aparecem no diagrama ER, que é gerado sob demanda pelo `/docs er`.
+> Only those that matter for understanding the business. Join tables and infrastructure do not go
+> here: they appear in the ER diagram, generated on demand by `/docs er`.
 
-| Entidade | O que representa | Relaciona-se com |
+| Entity | What it represents | Related to |
 |---|---|---|
 | — | — | — |
 
-## Regras de negócio transversais
+## Cross-cutting business rules
 
-> Regras que valem em mais de uma feature. Regra de uma feature só fica no spec dela.
+> Rules that apply to more than one feature. A rule of a single feature stays in its spec.
 
 - —
 
-## Termos proibidos
+## Forbidden terms
 
-> Sinônimos que já causaram confusão. Manter esta lista curta é o objetivo.
+> Synonyms that have already caused confusion.
 
-| Não use | Use |
+| Do not use | Use |
 |---|---|
 | — | — |

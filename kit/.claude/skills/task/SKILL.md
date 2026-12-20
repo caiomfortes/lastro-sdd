@@ -1,6 +1,6 @@
 ---
 name: task
-description: Pega a próxima task do board e implementa, teste primeiro.
+description: Takes the next task from the board and implements it, test first.
 argument-hint: "[NNN-NN]"
 disable-model-invocation: true
 model: inherit
@@ -8,75 +8,70 @@ model: inherit
 
 # /task
 
-Um comando só: separar seleção e implementação em dois comandos custa uma rodada
-inteira de recarga de contexto sem ganho.
+## 1. Select
 
-## 1. Selecione
+Read `.spec/board.md`. Available task = pending, no owner, dependencies done.
+If there is more than one, list them and ask. If the user named the task, go straight to it.
 
-Leia `.spec/board.md`. Task disponível = pendente, sem dono, com dependências concluídas.
-Se houver mais de uma, liste e pergunte. Se o usuário nomeou a task, pule direto.
-
-Apresente em até 6 linhas: ID, o que faz, REQs cobertos, arquivos que devem mudar,
-decisões necessárias antes de começar. Aguarde o "pode ir".
+Present in up to 6 lines: ID, what it does, REQs covered, files expected to change, decisions needed
+before starting. Wait for the go-ahead.
 
 ## 2. Reserve
 
-Marque a task como *em andamento* em `.spec/board.md` com seu nome na coluna `dono`.
-Se Git estiver ativo, instrua a criar a branch e aguarde confirmação.
-Nome da branch: `task/NNN-NN-descricao-curta`. Se a task tem issue, cite o número
-na descrição do PR com `closes #N` — o GitHub fecha a issue sozinho no merge.
+Mark the task as *in progress* in `.spec/board.md` with your name in the `owner` column.
+If Git is active, instruct the user to create the branch and wait for confirmation.
+Branch name: `task/NNN-NN-short-description`. If the task has an issue, cite its number in the PR
+description with `closes #N`: GitHub closes the issue on merge.
 
-## 3. Carregue o recorte
+## 3. Load the excerpt
 
-Leia **apenas**: os REQs citados pela task (não o spec inteiro), a seção relevante do
-`plan.md`, e os arquivos que vai alterar. Para achar onde mexer, delegue ao `explorer`.
+Read **only**: the REQs cited by the task (not the whole spec), the relevant section of `plan.md`, and
+the files you will change. To find where to make the change, delegate to `explorer`.
 
-## 4. Implemente
+## 4. Implement
 
-Siga a constituição e o AGENTS.md. Se aparecer uma decisão de produto ou arquitetura,
-PARE e pergunte — não decida sozinho e não deixe para depois.
+Follow the constitution and AGENTS.md. If a product or architecture decision comes up, STOP and ask. Do
+not decide on your own and do not leave it for later.
 
-Se a decisão for **estrutural** (difícil de reverter, com alternativa séria descartada, e
-restringindo escolhas futuras), sugira `/adr` ao final da task. Sugira uma vez; a maior
-parte das decisões de implementação não é estrutural e não merece arquivo.
+If the decision is **structural** (hard to revert, with a serious alternative rejected, and constraining
+future choices), suggest `/adr` at the end of the task, once. Most implementation decisions are not
+structural.
 
-**Teste primeiro.** Para cada REQ da task, nesta ordem:
+**Test first.** For each REQ of the task, in this order:
 
-1. Escreva o teste no nível que a "Estratégia de teste" do `plan.md` definiu, citando o ID
-   completo: `test_f007_req_014_rejeita_email_invalido` ou `F007-REQ-014` na docstring.
-2. Rode e **veja falhar** pelo motivo certo (não por erro de importação ou de sintaxe).
-3. Implemente o mínimo para passar.
+1. Write the test at the level defined in the "Test strategy" of `plan.md`, citing the full ID:
+   `test_f007_req_014_rejects_invalid_email` or `F007-REQ-014` in the docstring.
+2. Run it and **watch it fail** for the right reason (not an import or syntax error).
+3. Implement the minimum to make it pass.
 
-Por que nessa ordem: um teste escrito depois do código tende a descrever o que o código
-faz, não o que o requisito pede — e passa mesmo quando o requisito está errado. Ver o teste
-falhar uma vez é a única prova de que ele consegue falhar.
+A test written after the code tends to describe what the code does, not what the requirement asks, and
+passes even when the requirement is wrong. Seeing it fail once proves that it can fail.
 
-## 5. Verifique
+## 5. Verify
 
 ```
 mkdir -p .tmp; ./scripts/verify.sh > .tmp/verify.log 2>&1; echo "exit=$?"; tail -40 .tmp/verify.log
 ```
 
-Nunca cole a saída completa. Se falhar, leia só o trecho da falha (`grep -A5 FAIL`),
-corrija e rode de novo. Só apresente quando estiver verde.
+Never paste the full output. If it fails, read only the failing excerpt (`grep -A5 FAIL`), fix it and run
+again. Present only when it is green.
 
-Depois, `./scripts/req-trace.sh NNN` para confirmar que os REQs da task aparecem como `ok`.
+Then run `./scripts/req-trace.sh NNN` to confirm that the task's REQs appear as `ok`.
 
-## 6. Apresente
+## 6. Present
 
-- O que foi feito e por quê (3-5 linhas)
-- Arquivos tocados, um por linha, com o papel de cada um
-- Resultado da verificação (a linha de resumo, não o log)
-- REQs cobertos, e o teste que prova cada um
-- Decisões tomadas no caminho
+- What was done and why (3 to 5 lines)
+- Files touched, one per line, with the role of each
+- Verification result (the summary line, not the log)
+- REQs covered, and the test that proves each one
+- Decisions made along the way
 
-Se o modo didático estiver ligado em `.spec/profile.md`, acrescente ao final:
-um bloco **termos novos** (termo → uma frase) e um **roteiro de teste manual** em passos.
-Não espalhe explicações pelo corpo da resposta — concentre no fim, é mais barato e mais útil.
+If teaching mode is on in `.spec/profile.md`, add at the end a **new terms** block (term → one sentence)
+and a **manual test script** in steps. Keep explanations at the end, not spread through the answer.
 
-## 7. Depois da aprovação
+## 7. After approval
 
-Marque a task concluída no board e no `tasks.md` da feature. Prepare o bloco de comandos
-git de uma vez só (add, commit, rebase, push) para o usuário colar. Não fatie em turnos.
+Mark the task as done on the board and in the feature's `tasks.md`. Prepare the block of git commands at
+once (add, commit, rebase, push) for the user to paste.
 
-Não avance sozinho para a próxima task.
+Do not move on to the next task on your own.

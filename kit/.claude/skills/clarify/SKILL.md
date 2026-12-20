@@ -1,6 +1,6 @@
 ---
 name: clarify
-description: Caça ambiguidades no spec da feature ativa e resolve com no máximo cinco perguntas, gravando as respostas no próprio spec.
+description: Finds ambiguities in the spec of the active feature and resolves them with at most five questions, saving the answers in the spec itself.
 argument-hint: "[NNN]"
 disable-model-invocation: true
 model: opus
@@ -9,69 +9,67 @@ allowed-tools: Read, Edit, Glob, Grep
 
 # /clarify
 
-Roda **entre o `/spec` e o `/plan`**. O `/spec` entrevista sobre o que o usuário sabe que
-quer; o `/clarify` procura o que **ninguém pensou em dizer** — e que o `/plan` vai precisar
-decidir de qualquer jeito. Decidido aqui, custa uma resposta. Decidido pelo agente no meio
-do `/task`, custa uma suposição silenciosa que só aparece em produção.
+Runs **between `/spec` and `/plan`**. `/spec` interviews about what the user knows they want;
+`/clarify` looks for what **nobody thought of saying** and that `/plan` will have to decide anyway.
+Decided here, it costs an answer. Decided by the agent in the middle of `/task`, it becomes a silent
+assumption.
 
-Opcional. Vale sempre que sobrou `[DECISÃO PENDENTE]`, ou quando a feature toca dinheiro,
-permissão ou dado pessoal.
+Optional. Use it when a `[PENDING DECISION]` is left, or when the feature touches money, permission or
+personal data.
 
-## 1. Leia
+## 1. Read
 
-`.spec/features/NNN-*/spec.md`, `.spec/product.md` e `.spec/domain.md`. Só isso.
+`.spec/features/NNN-*/spec.md`, `.spec/product.md` and `.spec/domain.md`. Nothing else.
 
-## 2. Varra pela taxonomia
+## 2. Go through the categories
 
-Para cada categoria, classifique o spec como **claro**, **parcial** ou **ausente**:
+For each category, classify the spec as **clear**, **partial** or **missing**:
 
-| Categoria | Pergunta que revela a lacuna |
+| Category | Question that reveals the gap |
 |---|---|
-| Escopo | o que explicitamente não entra? há verbo genérico ("gerenciar", "tratar")? |
-| Atores e permissão | quem pode fazer isto? quem **não** pode? e o dono do dado? |
-| Dados | que campos, limites, formato, unicidade? o que acontece com o dado depois (retenção, exclusão)? |
-| Estados | o objeto muda de estado? que transições são proibidas? |
-| Erros e bordas | entrada vazia, duplicada, enorme, concorrente, fora de ordem? dependência externa fora do ar? |
-| Não funcional | número para tempo, volume, disponibilidade? "rápido" sem número? |
-| Integração | que sistema externo? o que acontece se ele falhar ou demorar? |
-| Terminologia | algum termo não está no `domain.md`, ou é sinônimo de um que está? |
-| Aceite | os cenários `CA-` cobrem o caminho principal e os desvios mais prováveis? |
+| Scope | what is explicitly left out? is there a generic verb ("manage", "handle")? |
+| Actors and permission | who can do this? who **cannot**? what about the owner of the data? |
+| Data | which fields, limits, format, uniqueness? what happens to the data later (retention, deletion)? |
+| States | does the object change state? which transitions are forbidden? |
+| Errors and edges | empty, duplicate, huge, concurrent or out-of-order input? external dependency down? |
+| Non-functional | is there a number for time, volume, availability? "fast" without a number? |
+| Integration | which external system? what happens if it fails or is slow? |
+| Terminology | is a term missing from `domain.md`, or a synonym of one that is there? |
+| Acceptance | do the acceptance scenarios cover the main path and the most likely deviations? |
 
-## 3. Escolha no máximo cinco perguntas
+## 3. Choose at most five questions
 
-Das lacunas parciais e ausentes, fique com as que **mudariam a arquitetura, o modelo de
-dados ou um teste**. Descarte o que é detalhe de implementação ou preferência estética.
+From the partial and missing gaps, keep those that **would change the architecture, the data model or a
+test**. Drop implementation details and matters of taste.
 
-Cinco é teto, não meta. Se só uma importa, pergunte uma.
+Five is the limit, not the target. If only one matters, ask one.
 
-## 4. Pergunte uma por vez
+## 4. Ask one at a time
 
-Cada pergunta com opções curtas e a sua recomendação, com o motivo:
+Each question has short options and your recommendation, with the reason:
 
 ```
-P2/4 — Exportação de um mês sem agendamentos
+Q2/4 — Export of a month with no appointments
 
-  A) Arquivo CSV só com o cabeçalho   ← recomendo: o consumidor não precisa tratar caso especial
-  B) Erro 404 "nada a exportar"
-  C) Outra (diga qual)
+  A) CSV file with the header only   ← recommended: the consumer needs no special case
+  B) Error 404 "nothing to export"
+  C) Other (say which)
 ```
 
-Espere a resposta antes da próxima. Resposta de uma muda a pergunta seguinte, e perguntar
-tudo de uma vez rende respostas rasas.
+Wait for the answer before the next one. One answer may change the following question.
 
-## 5. Grave na hora
+## 5. Save right away
 
-Depois de **cada** resposta:
+After **each** answer:
 
-1. Acrescente uma linha na seção "Esclarecimentos" do `spec.md`:
-   `- 2026-03-14 · Mês vazio → CSV só com cabeçalho (REQ-007)`
-2. Aplique a decisão onde ela vale: novo REQ, REQ reescrito, caso de borda, cenário `CA-`,
-   ou termo no `domain.md`. Remova o `[DECISÃO PENDENTE]` correspondente.
+1. Add a line to the "Clarifications" section of `spec.md`:
+   `- 2026-03-14 · Empty month → CSV with header only (REQ-007)`
+2. Apply the decision where it belongs: new REQ, rewritten REQ, edge case, acceptance scenario, or term
+   in `domain.md`. Remove the matching `[PENDING DECISION]`.
 
-Gravar a cada resposta, e não no fim, é o que impede que uma sessão interrompida perca
-as decisões já tomadas.
+Saving after each answer prevents an interrupted session from losing decisions.
 
-## 6. Feche
+## 6. Close
 
-Mostre a tabela da taxonomia (categoria → claro/parcial/ausente) depois das respostas, e
-diga se recomenda seguir para o `/plan` ou se algo ainda ausente justifica outra rodada.
+Show the category table (category → clear/partial/missing) after the answers, and say whether you
+recommend moving on to `/plan` or whether something still missing justifies another round.

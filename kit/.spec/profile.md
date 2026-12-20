@@ -1,61 +1,60 @@
-# Perfil do projeto
+# Project profile
 
-> Preenchido uma vez no `/start`. Ajustável por `/prefs`.
-> Substitui a redetecção de ambiente a cada sessão — detectar custa tokens toda vez.
+> Filled in once, at `/start`. Adjustable with `/prefs`.
+> Replaces detecting the environment again every session.
 
-## Identidade
+## Identity
 
-- **Fluxo:** Lastro SDD Lite 3.9.1
-- **Projeto:** —
-- **O que é:** _(uma frase)_
-- **Plataforma:** _(web | mobile | desktop | cli | api | lib | embarcado | dados | outro)_
+- **Flow:** Lastro SDD Lite 4.0.0
+- **Project:** —
+- **What it is:** _(one sentence)_
+- **Platform:** _(web | mobile | desktop | cli | api | lib | embedded | data | other)_
 - **Stack:** —
 
-## Comandos canônicos
+## Canonical commands
 
-> `scripts/verify.sh` usa estes. Preencha o que existir; deixe vazio o que não se aplica.
+> `scripts/verify.sh` uses these. Fill in what exists; leave empty what does not apply.
 
-| Papel | Comando |
+| Role | Command |
 |---|---|
-| Instalar | — |
-| Rodar | — |
-| Testes | — |
+| Install | — |
+| Run | — |
+| Tests | — |
 | Lint | — |
-| Tipos | — |
+| Types | — |
 | Build | — |
 
-## Pré-condições de ambiente
+## Environment preconditions
 
-> Uma linha por checagem. Ex.: `venv ativo: python -c "import sys;print(sys.prefix)" contém .venv`
-
-- —
-
-## Convenções específicas da stack
-
-> Só o que difere do AGENTS.md. Vazio é uma resposta válida e barata.
+> One line per check. E.g.: `venv active: python -c "import sys;print(sys.prefix)" contains .venv`
 
 - —
 
-## Ferramentas
+## Stack-specific conventions
 
-- **Git:** _(sim | não)_ — branches: `task/NNN-nome`
-- **GitHub:** _(off | gh-cli | mcp)_ — prefira `gh-cli`: custo zero de schema no contexto
-- **MCPs ligados por padrão:** _(nenhum recomendado — ligue por sessão quando for usar)_
+> Only what differs from AGENTS.md. Empty is a valid answer.
 
-## Modos
+- —
 
-> Preenchidos pelo `/setup`. Para mudar, use `/prefs` — ele faz o trabalho, não só edita
-> a linha. Trocar de solo para equipe cria arquivos e reorganiza o estado.
+## Tools
 
-| Modo | Valor | O que muda |
+- **Git:** _(yes | no)_ — branches: `task/NNN-name`
+- **GitHub:** _(off | gh-cli | mcp)_ — prefer `gh-cli`: no schema cost in the context
+- **MCP servers on by default:** _(none recommended; connect per session when needed)_
+
+## Modes
+
+> Filled in by `/setup`. To change them, use `/prefs`: it does the work, not only the edit.
+
+| Mode | Value | What changes |
 |---|---|---|
-| Colaboração | `solo` | `equipe` cria `SESSION.local.md`, `CODEOWNERS` e poda o `state.md` |
-| Multi-agente | `off` | `on` ativa `/handoff` e a tabela de agentes abaixo |
-| Didático | `off` | `on` acrescenta "termos novos" e roteiro de teste ao fim de cada task |
+| Collaboration | `solo` | `team` creates `SESSION.local.md`, `CODEOWNERS` and prunes `state.md` |
+| Multi-agent | `off` | `on` enables `/handoff` and the agents table below |
+| Teaching | `off` | `on` adds "new terms" and a test script at the end of each task |
 
-## Agentes colaboradores
+## Collaborating agents
 
-| Agente | Papel | Escopo (arquivos/diretórios) |
+| Agent | Role | Scope (files/folders) |
 |---|---|---|
-| Claude Code | spec, arquitetura, revisão | — |
+| Claude Code | spec, architecture, review | — |
 | — | — | — |

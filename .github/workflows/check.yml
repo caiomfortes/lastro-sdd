@@ -1,0 +1,50 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        lang: [en, pt-BR]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Limits and syntax
+        run: |
+          [ "$(wc -l < kit/AGENTS.md)" -le 100 ]
+          [ "$(wc -l < kit/CLAUDE.md)" -le 30 ]
+          [ "$(wc -l < i18n/pt-BR/kit/AGENTS.md)" -le 100 ]
+          [ ! -e kit/README.md ]
+          for s in install.sh kit/scripts/*.sh; do bash -n "$s"; done
+          node -e 'JSON.parse(require("fs").readFileSync("kit/.claude/settings.json"))'
+      - name: Install in an existing project without losing files
+        run: |
+          p="$RUNNER_TEMP/app"; mkdir -p "$p/tests"
+          echo '# meu app' > "$p/README.md"; echo 'minhas regras' > "$p/CLAUDE.md"
+          echo '{"name":"app","scripts":{"test":"node --test"}}' > "$p/package.json"
+          echo 'require("node:test")("f001_req_001", () => {})' > "$p/tests/a.test.js"
+          ./install.sh "$p" --lang ${{ matrix.lang }}
+          grep -q 'meu app' "$p/README.md"
+          grep -q 'minhas regras' "$p/CLAUDE.md"
+          [ -f "$p/CLAUDE.md.sdd-new" ]
+          [ -f "$p/.agents/skills/start/SKILL.md" ]
+          [ "$(cat "$p/.spec/lang")" = "${{ matrix.lang }}" ]
+      - name: Run the installed scripts
+        run: |
+          cd "$RUNNER_TEMP/app"
+          ./scripts/verify.sh
+          mkdir -p .spec/features/001-x
+          printf '| ID | R |\n|---|---|\n| REQ-001 | a |\n| REQ-002 | b |\n' > .spec/features/001-x/spec.md
+          ./scripts/req-trace.sh | grep '1/2'
+          if ./scripts/req-trace.sh --strict; then exit 1; fi

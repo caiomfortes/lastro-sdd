@@ -1,6 +1,6 @@
 ---
 name: start
-description: Abre a sessão a partir do estado salvo.
+description: Opens the session from the saved state.
 disable-model-invocation: true
 model: haiku
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh --check *)
@@ -9,21 +9,20 @@ disallowed-tools: Edit, Write, NotebookEdit
 
 # /start
 
-`AGENTS.md` e `.spec/state.md` já estão no contexto — **não releia**.
+`AGENTS.md` and `.spec/state.md` are already in context. **Do not read them again.**
 
-## Primeira vez
+## First time
 
-Se `.spec/profile.md` ainda tem `—` no campo **Projeto**, a configuração nunca foi feita.
-**Não continue e não pergunte se o usuário quer configurar.** Execute `/setup` agora e
-siga aquelas instruções até o fim. Configurar é a primeira coisa que acontece em um
-projeto novo, sempre.
+If the **Project** field (`Projeto`) in `.spec/profile.md` is still `—`, the flow was never configured.
+**Do not continue and do not ask whether the user wants to configure it.** Run `/setup` now and
+follow those instructions to the end. In a new project, configuration always comes first.
 
-## Sessão seguinte
+## Later sessions
 
-Apresente em até 8 linhas: feature ativa, task ativa, onde paramos, próximo passo,
-pendências de decisão. Pergunte se continua ou se há algo novo.
+Present in up to 8 lines: active feature, active task, where work stopped, next step and
+pending decisions. Ask whether to continue or whether there is something new.
 
-Se `.spec/profile.md` lista pré-condições de ambiente, verifique-as com **um** comando
-combinado, não um por vez.
+If `.spec/profile.md` lists environment preconditions, check them with **one** combined
+command, not one at a time.
 
-Não leia specs, features nem archive aqui. Isso é trabalho do `/task`.
+Do not read specs, features or the archive here. That is the job of `/task`.

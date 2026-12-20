@@ -1,0 +1,120 @@
+# 1. Primeiros passos
+
+> **Leitura humana.** Esta pasta fica no repositório do Lastro SDD e **não** é copiada para
+> o seu projeto — por isso não custa nada no contexto do agente.
+
+## O que é este fluxo
+
+Spec-Driven Development: você escreve o que o programa deve fazer **antes** de escrever
+código, em um formato que a IA e você conseguem verificar depois. O código vira
+consequência do spec, não o contrário.
+
+Três coisas o separam de simplesmente conversar com a IA:
+
+1. O que foi decidido fica em arquivo versionado, não na conversa. Conversa some.
+2. Cada requisito tem ID e teste. "Está pronto?" vira um comando, não uma opinião.
+3. O custo de contexto tem teto. A sessão não fica cara conforme o projeto cresce.
+
+Tutorial navegável: `docs/lastro/index.html` (em `kit/`, ou no seu projeto depois
+de instalar).
+
+## Instalação
+
+```bash
+# 1. baixe e instale dentro do seu projeto (novo ou existente)
+git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
+./lastro-sdd/install.sh ~/meu-projeto --lang pt-BR
+cd ~/meu-projeto
+
+# 2. abra o Claude Code no modo recomendado
+claude --model opusplan
+
+# 3. primeira sessão
+/start
+```
+
+O instalador **nunca sobrescreve** arquivo do seu projeto. Se já existia um `CLAUDE.md`, um
+`.gitignore` ou um workflow com o mesmo nome, ele mantém o seu e deixa a versão do fluxo ao
+lado, como `.sdd-new`; o `/setup` junta os dois com você. O `.gitignore` recebe só as
+linhas que faltam.
+
+Por que isso importa: na v3.4 a instrução era `cp -r`, que copiava **por cima**. Num
+projeto baixado do GitHub, isso apagava o README e o `.gitignore` dele sem aviso.
+
+O idioma fica em `.spec/lang`. Sem `--lang pt-BR`, os arquivos são instalados em inglês. Para trocar depois, use `/prefs`.
+
+Usa o Codex também? Nada a fazer: o instalador cria `.agents/skills`, um atalho para
+`.claude/skills`, e é por ali que o Codex enxerga os mesmos comandos (`$spec`, `$task`…).
+
+No primeiro `/start` de um projeto novo, o `/setup` roda automaticamente. Ele olha o
+repositório, detecta o que der sozinho, pergunta o resto numa rodada só e **configura**.
+Você nunca precisa editar `.spec/profile.md` à mão — nem agora, nem depois: para mudar
+qualquer coisa, é `/prefs` e uma frase em português.
+
+## Confira a verificação
+
+```bash
+./scripts/verify.sh
+```
+
+Ele detecta a stack sozinho: Python (pip, uv, poetry, Django), Node (npm, pnpm, yarn, bun),
+Go, Rust, Ruby, PHP, Java, Swift e Elixir funcionam sem configuração. O `/setup` já roda
+isso para você, e também liga o bloco da sua stack no CI do GitHub.
+
+Se sair "nenhuma verificação executada", sua stack é incomum ou as ferramentas não estão
+instaladas. Preencha a tabela de comandos em `.spec/profile.md` e crie `.spec/verify.local.sh`.
+
+Não siga adiante enquanto isso não estiver verde. É este script que transforma "acho que
+está certo" em "está verde". Sem ele, a IA não tem como provar nada e você volta a
+confiar na palavra dela.
+
+## Sua primeira feature, do zero
+
+```
+/spec quero [descreva a funcionalidade]
+```
+
+Ele entrevista, escreve os requisitos em formato verificável e para para você aprovar.
+
+```
+/plan
+```
+
+Ele desenha a solução, discute com você e quebra em tasks.
+
+```
+/task
+```
+
+Ele pega a primeira task, você libera, ele implementa e testa.
+
+```
+/review
+/close
+```
+
+Revisa em contexto isolado e fecha a sessão salvando o estado.
+
+Na próxima vez, `/start` te mostra onde parou.
+
+## As três pastas que importam
+
+| Pasta | O que é | Você mexe? |
+|---|---|---|
+| `.spec/` | specs, tasks, estado do projeto | a IA mantém, você lê |
+| `references/` | wireframes, regras de negócio, exemplos | você coloca o material aqui |
+| `.tmp/` | logs do `verify.sh` e do `security-scan.sh` | nunca, é descartável e fica fora do Git |
+
+## Erros comuns no começo
+
+**Pular o `/spec` e ir direto para o código.** Funciona nas primeiras horas e cobra depois,
+quando ninguém sabe mais por que a decisão foi tomada.
+
+**Task grande demais.** Se não cabe em uma sessão, quebre. Task grande é onde qualquer
+modelo, caro ou barato, começa a improvisar.
+
+**Deixar o spec desatualizar.** Spec errado é pior que spec nenhum, porque a IA confia nele.
+Use `/close --full` no fim de cada feature para reconciliar.
+
+**Acumular histórico nos arquivos de estado.** O `/close` poda de propósito. Se você
+acrescentar coisa à mão em `.spec/state.md`, está pagando aquilo em toda sessão futura.

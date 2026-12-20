@@ -1,29 +1,29 @@
-# Checklist de publicação
+# Release checklist
 
-> Lido pelo `/security --deploy`, **além** dos controles de nível 1 e 2 das áreas presentes.
-> Vereditos: `OK` · `FALHA` · `NÃO SE APLICA` · `NÃO VERIFICADO`. Nunca `OK` por dedução.
+> Read by `/security --deploy`, **in addition to** the level 1 and 2 controls of the areas present.
+> Verdicts: `OK` · `FAIL` · `NOT APPLICABLE` · `NOT VERIFIED`. Never `OK` by deduction.
 
-## Aplicação no ar
-- [ ] `./scripts/http-check.sh https://... --externo` sem `FALHA`
-- [ ] Limite de requisições ativo no ambiente publicado, e não só no local
-- [ ] RLS ou Security Rules conferidas no painel, tabela por tabela
-- [ ] Banco, cache e painéis fora da internet pública
+## Running application
+- [ ] `./scripts/http-check.sh https://... --external` without `FAIL`
+- [ ] Request limit active in the published environment, not only locally
+- [ ] RLS or Security Rules checked in the dashboard, table by table
+- [ ] Database, cache and dashboards outside the public internet
 
-## Segredos
-- [ ] Segredos de produção diferentes dos de desenvolvimento
-- [ ] `gitleaks` sem achados no histórico inteiro
-- [ ] Build do cliente sem chave privada (busque no diretório gerado)
+## Secrets
+- [ ] Production secrets different from development ones
+- [ ] `gitleaks` with no findings in the whole history
+- [ ] Client build without a private key (search the generated folder)
 
-## Cadeia de suprimentos
-- [ ] Lockfile versionado e CI instalando a partir dele
-- [ ] Vulnerabilidade alta ou crítica em produção resolvida, ou aceita em `.spec/security.md`
+## Supply chain
+- [ ] Lockfile versioned and CI installing from it
+- [ ] High or critical vulnerability in production resolved, or accepted in `.spec/security.md`
 
-## Operação
-- [ ] Log de login e de acesso negado funcionando, com alerta
-- [ ] Cópia de segurança restaurada em teste ao menos uma vez
-- [ ] Responsável e passos definidos para revogar cada segredo
-- [ ] Nenhuma exceção vencida em `.spec/security.md`
+## Operation
+- [ ] Login and denied access logs working, with an alert
+- [ ] Backup restored in a test at least once
+- [ ] Owner and steps defined for revoking each secret
+- [ ] No expired exception in `.spec/security.md`
 
-## Processo
-- [ ] CI de segurança verde no último PR
-- [ ] Achados viraram task com teste de regressão
+## Process
+- [ ] Security CI green on the last PR
+- [ ] Findings turned into tasks with a regression test

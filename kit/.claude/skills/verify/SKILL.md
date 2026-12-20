@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Roda a verificação canônica do projeto (scripts/verify.sh) e reporta em poucas linhas. Use antes de afirmar que algo funciona.
+description: Runs the project's canonical verification (scripts/verify.sh) and reports in a few lines. Use before claiming that something works.
 argument-hint: "[--fast|--check]"
 model: haiku
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh *), Bash(./scripts/req-trace.sh *), Bash(tail *), Bash(head *), Bash(grep *)
@@ -13,21 +13,20 @@ disallowed-tools: Edit, Write, NotebookEdit
 mkdir -p .tmp; ./scripts/verify.sh > .tmp/verify.log 2>&1; echo "exit=$?"; tail -40 .tmp/verify.log
 ```
 
-Se passou: reporte em uma linha (o que rodou, quantos testes, tempo).
+If it passed: report in one line (what ran, how many tests, time).
 
-Se falhou: leia **só** o trecho da falha.
+If it failed: read **only** the failing excerpt.
 
 ```
 grep -n -E "FAIL|Error|error:|✗|assert" .tmp/verify.log | head -20
 ```
 
-Depois abra o contexto de uma falha por vez com `grep -A10`. Nunca despeje o log inteiro.
+Then open the context of one failure at a time with `grep -A10`. Never dump the whole log.
 
-Reporte: o que falhou, esperado vs obtido, causa provável. Pergunte se deve corrigir.
+Report: what failed, expected vs. actual, probable cause. Ask whether to fix it.
 
-Se o projeto ainda não tem testes para o que está sendo verificado, diga isso em vez
-de inventar um resultado — e proponha quais testes criar, ligados aos REQs.
+If the project has no tests yet for what is being verified, say so instead of inventing a result, and propose
+which tests to create, linked to the REQs.
 
-Verde não significa "todo requisito testado": significa "os testes que existem passam".
-Se houver feature ativa, rode `./scripts/req-trace.sh NNN` e reporte a linha de resultado
-junto — as duas coisas juntas respondem "está pronto?".
+Green does not mean "every requirement is tested". It means "the existing tests pass". If there is an active
+feature, run `./scripts/req-trace.sh NNN` and report its result line as well.

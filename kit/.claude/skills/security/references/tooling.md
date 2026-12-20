@@ -1,9 +1,8 @@
-# Ferramentas por stack
+# Tools per stack
 
-Rode apenas o que já estiver instalado. Se algo útil faltar, **sugira** o comando de
-instalação ao usuário em vez de instalar por conta própria.
+Run only what is already installed. If something useful is missing, **suggest** the install command to the user instead of installing it.
 
-| Stack | Código | Dependências | Segredos |
+| Stack | Code | Dependencies | Secrets |
 |---|---|---|---|
 | Python | `bandit -r . -ll -x .venv,node_modules` | `pip-audit` | `detect-secrets scan` |
 | Node/TS | `npx eslint --plugin security` | `npm audit --audit-level=high` | `npx secretlint "**/*"` |
@@ -11,37 +10,32 @@ instalação ao usuário em vez de instalar por conta própria.
 | Rust | `cargo clippy` | `cargo audit` | `gitleaks detect` |
 | Java | `spotbugs` + FindSecBugs | `mvn dependency-check` | `gitleaks detect` |
 | PHP | `psalm --taint-analysis` | `composer audit` | `gitleaks detect` |
-| Swift | `swiftlint` | `swift package audit` (se disponível) | `gitleaks detect` |
-| Qualquer | `opengrep scan --config auto` | — | `gitleaks detect` |
+| Swift | `swiftlint` | `swift package audit` (if available) | `gitleaks detect` |
+| Any | `opengrep scan --config auto` | — | `gitleaks detect` |
 
-**opengrep** é o fork livre da Semgrep (LGPL 2.1), mantido por um consórcio de empresas de
-segurança justamente para não ter dono comercial. Cobre mais de 30 linguagens, aceita as
-regras da Semgrep sem alteração e emite SARIF. É a escolha padrão de SAST deste fluxo.
+**opengrep** is the free fork of Semgrep (LGPL 2.1), maintained by a consortium of security companies. It covers more than 30 languages, accepts Semgrep rules
+without changes and outputs SARIF. It is this flow's default for static analysis.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash
 ```
 
-**OWASP ZAP** testa a aplicação no ar, não o código. Fica fora do `security-scan.sh` de
-propósito: é um scanner ativo e precisa ser disparado pelo usuário contra o próprio app.
+**OWASP ZAP** tests the running application, not the code. It is not part of `security-scan.sh` on purpose: it is an active scanner and must be started by the
+user against their own app.
 
 ```bash
-docker run -t ghcr.io/zaproxy/zaproxy zap-baseline.py -t https://seu-app.com
+docker run -t ghcr.io/zaproxy/zaproxy zap-baseline.py -t https://your-app.com
 ```
 
-## Como ler a saída
+## How to read the output
 
-- **Bandit / gosec / clippy** — muito falso positivo em teste e script. Filtre por severidade
-  alta e por caminho de produção antes de reportar.
-- **npm audit** — vulnerabilidade em dependência de desenvolvimento raramente é explorável
-  em produção. Separe as duas coisas no relatório.
-- **detect-secrets / gitleaks** — chave de exemplo em fixture é ruído; chave que casa com
-  formato real de provedor é achado crítico, mesmo que já tenha sido rotacionada.
+- **Bandit / gosec / clippy:** many false positives in tests and scripts. Filter by high severity and production path before reporting.
+- **npm audit:** a vulnerability in a development dependency is rarely exploitable in production. Separate the two in the report.
+- **detect-secrets / gitleaks:** a sample key in a fixture is noise; a key that matches a provider's real format is a critical finding, even if it has already
+  been rotated.
+- **opengrep:** `--config auto` brings many generic rules. Group by `ruleId` before reporting; three findings of the same rule are one problem.
 
-- **opengrep** — `--config auto` traz muita regra genérica. Agrupe por `ruleId` antes de
-  reportar; três achados da mesma regra são um problema, não três.
+Never paste the raw output. Count the findings, group by category, report the relevant ones.
 
-Nunca cole a saída bruta. Conte os achados, agrupe por categoria, reporte os relevantes.
-
-O `scripts/security-scan.sh` já faz a orquestração: roda só o que está instalado, escreve
-em `.tmp/sec-*` e imprime a contagem. Use ele em vez de chamar as ferramentas uma a uma.
+`scripts/security-scan.sh` already does the orchestration: it runs only what is installed, writes to `.tmp/sec-*` and prints the count. Use it instead of calling
+the tools one by one.

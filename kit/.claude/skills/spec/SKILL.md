@@ -1,7 +1,7 @@
 ---
 name: spec
-description: Cria ou revisa o spec de UMA feature, com requisitos EARS, IDs e cenários de aceite.
-argument-hint: "[descrição da feature]"
+description: Creates or revises the spec of ONE feature, with EARS requirements, IDs and acceptance scenarios.
+argument-hint: "[feature description]"
 disable-model-invocation: true
 model: opus
 allowed-tools: Read, Write, Edit, Glob, Grep
@@ -9,131 +9,131 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 
 # /spec
 
-Trabalhe sobre **uma feature por vez**. Spec de projeto inteiro num arquivo só é a
-principal causa de custo de contexto em aplicação grande.
+Work on **one feature at a time**. A spec of the whole project in a single file is the main
+cause of context cost in a large application.
 
-## 1. Localize
+## 1. Locate
 
-Leia `.spec/features/README.md` (índice). Se a feature já existe, abra só o diretório dela.
-Se não, crie `.spec/features/NNN-nome-curto/` copiando `_template/`.
+Read `.spec/features/README.md` (index). If the feature already exists, open only its folder.
+If not, create `.spec/features/NNN-short-name/` by copying `_template/`.
 
-Preencha as duas linhas de contexto no topo do `spec.md`: jornada, ator e dependências.
+Fill in the context lines at the top of `spec.md`: journey, actor and dependencies.
 
-Na primeira feature do projeto, preencha antes `.spec/constitution.md` — princípios e
-restrições que valem para o projeto inteiro. Curto: 30 linhas.
+On the first feature of the project, fill in `.spec/constitution.md` first: principles and
+constraints that apply to the whole project. Keep it short: 30 lines.
 
-## 2. Consulte as referências
+## 2. Check the reference material
 
-Liste `referencias/` (só os nomes de arquivo, não abra tudo). Se houver material que
-pareça relacionado à feature — wireframe, regra de negócio, exemplo de payload — pergunte
-ao usuário se deve usar antes de abrir. Material de referência é caro: abra o que for citado.
+List `references/` (file names only; older projects use `referencias/`). If there is material that
+seems related to the feature, such as a wireframe, business rule or sample payload, ask the user
+whether to use it before opening it. Reference material is expensive: open only what is cited.
 
-## 3. Entreviste
+## 3. Interview
 
-Leia `.spec/product.md` e `.spec/domain.md` antes de perguntar. O produto te diz a que
-jornada esta feature pertence, que ator ela serve e o que está fora de escopo — não
-pergunte o que já está escrito lá.
+Read `.spec/product.md` and `.spec/domain.md` before asking. The product document tells you which
+journey this feature belongs to, which actor it serves and what is out of scope. Do not ask what is
+already written there.
 
-Se a feature parecer contradizer o escopo do produto, **diga isso antes de continuar**.
-Ou o escopo mudou (e o `product.md` precisa ser atualizado), ou a feature não deveria
-existir. As duas exigem decisão do usuário. Use os termos que já existem lá — nomear a
-mesma coisa de dois jeitos em features diferentes é o começo de toda confusão de domínio.
+If the feature seems to contradict the product scope, **say so before continuing**. Either the
+scope changed (and `product.md` must be updated), or the feature should not exist. Both need a
+decision from the user. Use the terms that already exist there: naming the same thing in two ways
+in different features creates confusion.
 
-Uma rodada de perguntas, agrupadas. Foque em: comportamento esperado, casos de borda,
-o que está fora de escopo, e o que já existe que isso toca.
+One round of questions, grouped. Focus on expected behavior, edge cases, what is out of scope, and
+what already exists that this touches.
 
-Quando algo estiver ambíguo, não escolha por conta própria — pergunte, marcando a
-lacuna como `[DECISÃO PENDENTE]` no spec até ser resolvida.
+When something is ambiguous, do not choose on your own. Ask, and mark the gap as
+`[PENDING DECISION]` in the spec until it is resolved.
 
-### Modo profundo (só se o usuário pedir, ou se o domínio for novo)
+### Deep mode (only if the user asks, or if the domain is new)
 
-Quando o projeto está começando ou a feature entra em terreno desconhecido, ofereça uma
-entrevista mais funda antes dos requisitos. **Ofereça uma vez; se recusarem, siga.**
+When the project is starting or the feature enters unknown ground, offer a deeper interview before
+the requirements. **Offer it once; if refused, move on.**
 
-Conduza por pergunta, uma etapa por vez:
+Lead with questions, one step at a time:
 
-1. **Atores** — quem interage com isso? Inclui sistemas, não só pessoas.
-2. **Eventos** — o que acontece de relevante, em ordem, do início ao fim?
-3. **Comandos** — quem dispara cada evento, e o que precisa ser verdade antes?
-4. **Consequências** — o que muda no sistema depois de cada evento?
-5. **O que dá errado** — em cada etapa, o que pode falhar e qual deve ser a resposta?
+1. **Actors:** who interacts with this? Include systems, not only people.
+2. **Events:** what relevant things happen, in order, from start to finish?
+3. **Commands:** who triggers each event, and what must be true before it?
+4. **Consequences:** what changes in the system after each event?
+5. **What goes wrong:** at each step, what can fail and what should the response be?
 
-A etapa 5 é a que mais rende: casos de borda descobertos aqui custam uma frase; descobertos
-na implementação custam uma task.
+Step 5 yields the most: an edge case found here costs a sentence; found during implementation, it
+costs a task.
 
-Ao final, os termos novos que apareceram vão para `.spec/domain.md`.
+At the end, the new terms go to `.spec/domain.md`.
 
-## 4. Requisitos não funcionais — pergunte sempre
+## 4. Non-functional requirements: always ask
 
-Antes de escrever os requisitos, faça esta pergunta, uma vez, em bloco:
+Before writing the requirements, ask this question once, as a block:
 
-> Essa feature tem restrição de **tempo de resposta**, **volume de dados**, **uso
-> simultâneo**, **disponibilidade**, **conformidade** (LGPD, retenção), **acessibilidade**
-> ou **observabilidade**? Se nenhuma se aplicar, respondo "nenhum" e sigo.
+> Does this feature have constraints on **response time**, **data volume**, **concurrent use**,
+> **availability**, **compliance** (GDPR, LGPD, retention), **accessibility** or **observability**?
+> If none applies, answer "none" and I will move on.
 
-Aceite "nenhum" sem insistir e sem repetir a pergunta em outra forma. A maioria das
-features não tem restrição não funcional própria, e a pergunta custa quinze segundos
-justamente para não custar uma reescrita quando tem.
+Accept "none" without insisting. Most features have no non-functional constraint of their own.
 
-Os `NFR-G-` do `product.md` já valem aqui e **não devem ser repetidos**. Liste só o que
-é específico desta feature.
+The `NFR-G-` items in `product.md` already apply here and **must not be repeated**. List only what is
+specific to this feature.
 
-O que se aplicar vira `NFR-00x` em EARS, com verificação — igual a qualquer requisito.
-Requisito não funcional sem número é desejo: "rápido" não é verificável, "até 30s para
-100 mil registros" é.
+Whatever applies becomes `NFR-00x` in EARS, with verification, like any requirement. A
+non-functional requirement without a number cannot be verified: "fast" cannot; "up to 30s for
+100,000 records" can.
 
-## 5. Escreva os requisitos em EARS
+## 5. Write the requirements in EARS
 
-Cada requisito ganha um ID (`REQ-001`, sequencial dentro da feature) e uma coluna de
-verificação dizendo como se prova que está atendido. Requisito que não dá para verificar
-é um desejo, não um requisito — reescreva ou remova.
+Each requirement gets an ID (`REQ-001`, sequential within the feature) and a verification column
+saying how to prove it is met. If it cannot be verified, rewrite it or remove it.
 
-Fora deste arquivo o requisito é citado com a feature: `F007-REQ-001`. É esse ID completo
-que o teste vai citar e que o `./scripts/req-trace.sh` procura.
+Use the keywords of the project language: WHEN … THE SYSTEM SHALL … (`en`), or
+QUANDO … O SISTEMA DEVE … (`pt-BR`).
 
-## 5a. Segurança da feature
+Outside this file the requirement is cited with the feature: `F007-REQ-001`. This full ID is what the
+test cites and what `./scripts/req-trace.sh` looks for.
 
-Identifique as áreas tocadas (AUTH, ACES, API, NAV, REDE, DADO, INT; ver
-`.claude/skills/security/references/controles/README.md`) e leia `.spec/security.md`. Abra só os
-arquivos das áreas tocadas.
+## 5a. Feature security
 
-Transforme em REQ o que depende de decisão desta feature: quem pode ver e alterar, o limite de
-requisições, o que acontece na recusa, qual dado não pode aparecer na resposta ou no log. Cite o
-controle na verificação (`ACES-01`). Não copie o padrão inteiro para o spec: o restante é
-conferido no `/review --deep`.
+Identify the areas touched (AUTH, ACC, API, WEB, NET, DATA, INT; see
+`.claude/skills/security/references/controls/README.md`) and read `.spec/security.md`. Open only the
+files of the areas touched.
 
-Feature com pagamento, login ou dado pessoal: pergunte também como alguém abusaria dela, e
-registre as respostas como casos de borda.
+Turn into REQs what depends on a decision of this feature: who can see and change, the request limit,
+what happens on refusal, which data must not appear in the response or the log. Cite the control in
+the verification (`ACC-01`). Do not copy the whole standard into the spec: the rest is checked by
+`/review --deep`.
 
-## 5b. Escreva os cenários de aceite
+For a feature with payment, login or personal data, also ask how someone would abuse it, and record
+the answers as edge cases.
 
-Dois a cinco cenários no formato **Dado / Quando / Então**, contando o caminho do usuário
-de ponta a ponta — o feliz e os principais desvios. Cada cenário cita os REQs que exercita.
+## 5b. Write the acceptance scenarios
+
+Two to five scenarios in **Given / When / Then** format, following the user's path end to end: the
+main one and the most likely deviations. Each scenario cites the REQs it exercises.
 
 ```
-CA-01 — Exportação pequena (REQ-001, REQ-003)
-  Dado um recepcionista com 50 agendamentos no mês
-  Quando ele pede a exportação de março
-  Então recebe um CSV com 50 linhas e as colunas do REQ-003
+AC-01 — Small export (REQ-001, REQ-003)
+  Given a receptionist with 50 appointments in the month
+  When they request the March export
+  Then they receive a CSV with 50 rows and the columns of REQ-003
 ```
 
-Por que existe: REQ isolado prova peças; cenário prova que as peças montam um uso real.
-Os cenários são o roteiro de teste manual do PR e, se o `plan.md` pedir, viram testes
-ponta a ponta. Sem eles, cada REQ passa sozinho e o fluxo inteiro pode não funcionar.
+A single REQ proves a part; a scenario proves that the parts work together. The scenarios are the
+manual test script of the PR and, if `plan.md` asks for it, become end-to-end tests. Projects in
+Portuguese may use `CA-` instead of `AC-`.
 
-## 6. Atualize o domínio
+## 6. Update the domain
 
-Termos novos que a feature introduziu entram em `.spec/domain.md`: glossário, entidades e
-regra transversal, se houver. Só o que é do domínio — não registre detalhe técnico ali.
+New terms introduced by the feature go into `.spec/domain.md`: glossary, entities and cross-cutting
+rules, if any. Only what belongs to the domain, not technical details.
 
-Se um termo novo é sinônimo de outro que já existe, escolha um e registre o outro na
-tabela de termos proibidos. Essa é a única forma de o glossário funcionar.
+If a new term is a synonym of an existing one, choose one and record the other in the table of
+forbidden terms.
 
-## 7. Apresente e pare
+## 7. Present and stop
 
-Mostre a tabela de requisitos, os cenários de aceite e a lista de fora-de-escopo.
-Aguarde aprovação.
+Show the requirements table, the acceptance scenarios and the out-of-scope list.
+Wait for approval.
 
-Se sobrou algum `[DECISÃO PENDENTE]`, ou se a feature toca dinheiro, permissão ou dado
-pessoal, sugira `/clarify` antes do `/plan` — uma vez.
-Atualize o índice em `.spec/features/README.md`, no grupo da jornada correta. Não gere código aqui.
+If any `[PENDING DECISION]` is left, or if the feature touches money, permission or personal data,
+suggest `/clarify` before `/plan`, once.
+Update the index in `.spec/features/README.md`, in the group of the right journey. Do not generate code here.

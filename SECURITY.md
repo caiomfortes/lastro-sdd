@@ -1,9 +1,9 @@
-# Segurança
+# Security
 
-Para relatar uma falha neste projeto, use a aba **Security** do repositório, em *Report a vulnerability*. Não abra uma
-issue pública.
+To report a vulnerability in this project, use the repository's **Security** tab, under *Report a vulnerability*. Do not open a public issue.
+Reports may be in English or Portuguese.
 
-Interessam, em especial: script que execute conteúdo do projeto sem necessidade, instalador que sobrescreva arquivos e
-instrução que leve o agente a expor segredos.
+Of particular interest: a script that executes project content unnecessarily, an installer that overwrites files, and an instruction that
+leads the agent to expose secrets.
 
-Só a versão mais recente recebe correções.
+Only the latest version receives fixes.

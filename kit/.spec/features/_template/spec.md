@@ -1,94 +1,83 @@
-# Feature NNN — [nome]
+# Feature NNN — [name]
 
-> **Contexto:** parte da jornada "[nome da jornada]" — ver `.spec/product.md`.
-> **Serve ao ator:** [ator]. **Depende de:** [IDs, ou "nenhuma"].
->
-> Estas duas linhas respondem "essa feature é do quê?" no lugar onde a pergunta aparece:
-> ao abrir o arquivo. Preencha sempre.
+> **Context:** part of the journey "[journey name]" — see `.spec/product.md`.
+> **Serves the actor:** [actor]. **Depends on:** [IDs, or "none"].
 
-> O QUE e POR QUÊ. Nada de escolha de tecnologia aqui — isso é o `plan.md`.
-> Teto sugerido: 120 linhas. Feature maior que isso deve ser quebrada em duas.
+> WHAT and WHY. No technology choices here: those go in `plan.md`.
+> Suggested limit: 120 lines. A larger feature should be split in two.
 
-## Objetivo
+## Goal
 
-_(uma frase: que problema do usuário isso resolve)_
+_(one sentence: which user problem this solves)_
 
-## Fora de escopo
+## Out of scope
 
 - —
 
-## Requisitos (EARS)
+## Requirements (EARS)
 
-> Formato EARS — cada requisito é testável e tem ID estável.
-> Os IDs são citados por tasks, testes e commits. É isso que permite carregar
-> um recorte do spec em vez do spec inteiro.
+> Each requirement is testable and has a stable ID, cited by tasks, tests and commits.
 >
-> Padrões:
-> - Ubíquo: `O SISTEMA DEVE <comportamento>`
-> - Evento: `QUANDO <gatilho>, O SISTEMA DEVE <comportamento>`
-> - Estado: `ENQUANTO <estado>, O SISTEMA DEVE <comportamento>`
-> - Opcional: `SE <condição>, ENTÃO O SISTEMA DEVE <comportamento>`
-> - Indesejado: `SE <erro>, ENTÃO O SISTEMA DEVE <tratamento>`
+> Patterns:
+> - Ubiquitous: `THE SYSTEM SHALL <behavior>`
+> - Event: `WHEN <trigger>, THE SYSTEM SHALL <behavior>`
+> - State: `WHILE <state>, THE SYSTEM SHALL <behavior>`
+> - Optional: `WHERE <condition>, THE SYSTEM SHALL <behavior>`
+> - Unwanted: `IF <error>, THEN THE SYSTEM SHALL <handling>`
 
-| ID | Requisito | Verificação |
+| ID | Requirement | Verification |
 |---|---|---|
-| REQ-001 | — | teste `—` |
+| REQ-001 | — | test `—` |
 
-## Requisitos não funcionais (EARS, prefixo NFR)
+## Non-functional requirements (EARS, prefix NFR)
 
-> Perguntados sempre no `/spec`. **"Nenhum" é resposta legítima e comum** — a maioria das
-> features não tem restrição não funcional própria.
+> Always asked in `/spec`. **"None" is a legitimate and common answer.**
 >
-> Os `NFR-G-` de `.spec/product.md` valem aqui automaticamente e **não devem ser
-> repetidos**. Liste apenas o que é específico desta feature.
+> The `NFR-G-` items in `.spec/product.md` already apply here and **must not be repeated**. List only
+> what is specific to this feature.
 >
-> Existem aqui por um motivo técnico, não burocrático: requisito não funcional **não vira
-> código**. Olhando o sistema pronto, ninguém consegue dizer se ele foi projetado para 100
-> ou para 100 mil usuários. Descobrir isso depois não é acrescentar uma linha, é reescrever.
->
-> Categorias a considerar: tempo de resposta · volume de dados · uso simultâneo ·
-> disponibilidade · conformidade (LGPD, retenção) · acessibilidade · observabilidade · custo.
+> Categories to consider: response time · data volume · concurrent use · availability · compliance
+> (GDPR, LGPD, retention) · accessibility · observability · cost.
 
-| ID | Requisito | Verificação |
+| ID | Requirement | Verification |
 |---|---|---|
-| NFR-001 | O SISTEMA DEVE responder à exportação em até 30s para 100 mil registros | teste de carga `—` |
+| NFR-001 | THE SYSTEM SHALL complete the export in up to 30s for 100,000 records | load test `—` |
 
-_(Se nenhum se aplica, escreva "Nenhum" e apague a tabela.)_
+_(If none applies, write "None" and delete the table.)_
 
-## Segurança
+## Security
 
-> Áreas tocadas: AUTH login · ACES permissão · API rotas · NAV navegador · REDE servidor ·
-> DADO dado sensível · INT integração. Para cada uma, escreva como REQ o comportamento que
-> **esta** feature precisa ter, e cite o controle na verificação. "Nenhuma" é resposta válida.
+> Areas touched: AUTH login · ACC permission · API routes · WEB browser · NET server · DATA sensitive
+> data · INT integration. For each one, write as a REQ the behavior that **this** feature needs, and cite
+> the control in the verification. "None" is a valid answer.
 
-| ID | Requisito | Verificação |
+| ID | Requirement | Verification |
 |---|---|---|
-| REQ-— | SE o pedido é de outro usuário, ENTÃO O SISTEMA DEVE responder 404 | teste de integração (ACES-01) |
+| REQ-— | IF the order belongs to another user, THEN THE SYSTEM SHALL respond 404 | integration test (ACC-01) |
 
-## Casos de borda
+## Edge cases
 
-| ID | Situação | Comportamento esperado |
+| ID | Situation | Expected behavior |
 |---|---|---|
 | REQ-— | — | — |
 
-## Cenários de aceite
+## Acceptance scenarios
 
-> Dado / Quando / Então, de ponta a ponta. Dois a cinco. Cada um cita os REQs que exercita.
-> Viram o roteiro manual do PR e, se o `plan.md` pedir, testes ponta a ponta.
+> Given / When / Then, end to end. Two to five. Each one cites the REQs it exercises.
+> They become the manual test script of the PR and, if `plan.md` asks for it, end-to-end tests.
 
-**CA-01 — [nome curto]** (REQ-001)
-- Dado —
-- Quando —
-- Então —
+**AC-01 — [short name]** (REQ-001)
+- Given —
+- When —
+- Then —
 
-## Esclarecimentos
+## Clarifications
 
-> Preenchido pelo `/clarify`. Uma linha por decisão: data · pergunta → resposta (REQ afetado).
+> Filled in by `/clarify`. One line per decision: date · question → answer (REQ affected).
 
 - —
 
-## Aceite
+## Acceptance
 
-A feature está pronta quando todo REQ **e NFR** acima tem teste verde citando o ID
-completo (`F{NNN}-REQ-001`), `./scripts/req-trace.sh NNN` não mostra `FALTA`, e
-`./scripts/verify.sh` passa.
+The feature is ready when every REQ **and NFR** above has a green test citing the full ID
+(`F{NNN}-REQ-001`), `./scripts/req-trace.sh NNN` shows no `MISSING`, and `./scripts/verify.sh` passes.

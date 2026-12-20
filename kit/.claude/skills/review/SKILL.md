@@ -1,6 +1,6 @@
 ---
 name: review
-description: Revisão do que foi implementado, em contexto isolado.
+description: Reviews what was implemented, in an isolated context.
 argument-hint: "[--deep]"
 disable-model-invocation: true
 model: inherit
@@ -10,15 +10,15 @@ disallowed-tools: Edit, Write, NotebookEdit
 
 # /review
 
-A revisão roda em subagente com contexto limpo: quem implementou tende a defender a própria
-decisão.
+The review runs in a subagent with a clean context: whoever implemented tends to defend their own
+decisions.
 
 | | `/review` | `/review --deep` |
 |---|---|---|
-| Correção e testes | `reviewer` | `reviewer` |
-| Segurança | bloco mínimo, feito pelo `reviewer` | `security-auditor`, um por grupo de áreas, em paralelo |
-| Controles | entrada, query, segredo, autorização, erro | níveis 1 e 2 das áreas tocadas |
-| Scanners | só segredos | todos os instalados |
+| Correctness and tests | `reviewer` | `reviewer` |
+| Security | minimum block, done by `reviewer` | `security-auditor`, one per group of areas, in parallel |
+| Controls | input, query, secret, authorization, error | levels 1 and 2 of the areas touched |
+| Scanners | secrets only | all installed |
 
 ## 1. Prepare
 
@@ -28,50 +28,49 @@ decisão.
 ./scripts/security-scan.sh --quick
 ```
 
-`--areas` lista as áreas de segurança tocadas pelos arquivos alterados. É uma busca por padrões:
-pode errar nos dois sentidos. Acrescente a área que você sabe que foi tocada e diga qual retirou.
+`--areas` lists the security areas touched by the changed files. It is a pattern search and can be wrong in
+both directions. Add any area you know was touched and say which one you removed.
 
-Se `--quick` sair com código 3, a busca completa de segredos **não foi feita**. Diga isso.
+If `--quick` exits with code 3, the full search for secrets **was not done**. Say so.
 
-## 2. Escolha o nível
+## 2. Choose the level
 
-Sem `--deep`, se aparecer AUTH, ACES, DADO ou INT, ou se houver pagamento, diga quais áreas e
-recomende `/review --deep`, uma vez. Prossiga no nível pedido.
+Without `--deep`, if AUTH, ACC, DATA or INT appears, or if there is payment, say which areas and recommend
+`/review --deep`, once. Continue at the requested level.
 
-O `--deep` é o padrão para código vindo de **handoff** e no fechamento de uma feature.
+`--deep` is the default for code coming from a **handoff** and when closing a feature.
 
-## 3. Dispare
+## 3. Launch
 
-**`reviewer`** — sempre. Recebe arquivos alterados, REQs com ID completo (`F007-REQ-014`) e as
-áreas de segurança tocadas. Não recebe seu raciocínio.
+**`reviewer`**: always. It receives the changed files, the REQs with full ID (`F007-REQ-014`) and the
+security areas touched. It does not receive your reasoning.
 
-**`security-auditor`** — só no `--deep`. Em paralelo com o `reviewer`, no máximo três, agrupando
-as áreas presentes:
+**`security-auditor`**: only with `--deep`. In parallel with `reviewer`, at most three, grouping the areas
+present:
 
-| Instância | Áreas |
+| Instance | Areas |
 |---|---|
-| 1 | AUTH, ACES |
-| 2 | API, NAV, REDE |
-| 3 | DADO, INT, DEP |
+| 1 | AUTH, ACC |
+| 2 | API, WEB, NET |
+| 3 | DATA, INT, DEP |
 
-Cada uma recebe: suas áreas, nível 2, arquivos alterados e os que eles chamam. Grupo sem área
-tocada não é disparado. No mesmo momento rode a varredura completa:
+Each one receives its areas, level 2, the changed files and the ones they call. A group with no touched area
+is not launched. At the same time, run the full scan:
 `mkdir -p .tmp; ./scripts/security-scan.sh > .tmp/sec.log 2>&1; tail -40 .tmp/sec.log`
 
-Em agente sem subagentes (Codex), faça os mesmos grupos em sequência, um por vez, relendo os
-arquivos de controle e não o próprio raciocínio.
+In an agent without subagents (Codex), go through the same groups in sequence, one at a time, rereading the
+control files and not your own reasoning.
 
-## 4. Sintetize
+## 4. Summarize
 
-Una achados repetidos e ordene por severidade: ID do controle ou REQ, arquivo:linha, problema,
-correção. Confira você mesmo, no código, cada achado crítico ou alto antes de apresentar.
-Marque o que considera ruído, com o motivo.
+Merge repeated findings and sort by severity: control ID or REQ, file:line, problem, fix. Check every critical
+or high finding yourself, in the code, before presenting it. Mark what you consider noise, with the reason.
 
-Feche com três linhas:
+Close with three lines:
 
-- requisitos: resultado do `req-trace`;
-- segurança: áreas auditadas, áreas **não** auditadas e nível;
-- não verificado: controles que dependem da aplicação no ar ou de configuração externa, com o
-  comando (`./scripts/http-check.sh`).
+- requirements: result of `req-trace`;
+- security: areas audited, areas **not** audited and level;
+- not verified: controls that depend on the running application or on external configuration, with the command
+  (`./scripts/http-check.sh`).
 
-Pergunte o que corrigir antes de mexer.
+Ask what to fix before changing anything.

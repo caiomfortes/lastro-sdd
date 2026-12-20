@@ -3,27 +3,27 @@
 @AGENTS.md
 @.spec/state.md
 
-> AGENTS.md contém todas as regras do projeto e é lido por qualquer agente.
-> Este arquivo tem apenas o que é específico do Claude Code. Teto: 30 linhas.
+> AGENTS.md has all the project rules and is read by any agent.
+> This file has only what is specific to Claude Code. Limit: 30 lines.
 
-## Modelo por fase
+## Model per phase
 
-- `/spec`, `/clarify`, `/plan` → Opus (declarado no cabeçalho de cada skill)
-- `/task`, `/fix`, `/review` → modelo da sessão; `/security` → Sonnet
-- Subagentes: `explorer` e `verifier` em Haiku, `reviewer` e `security-auditor` em Sonnet (ver cabeçalhos)
+- `/spec`, `/clarify`, `/plan` → Opus (declared in the header of each skill)
+- `/task`, `/fix`, `/review` → session model; `/security` → Sonnet
+- Subagents: `explorer` and `verifier` on Haiku, `reviewer` and `security-auditor` on Sonnet (see headers)
 
-Se estiver em Opus fora de `/spec` ou `/plan`, sugira `/model sonnet` antes de começar.
+If you are on Opus outside `/spec` or `/plan`, suggest `/model sonnet` before starting.
 
-## Subagentes
+## Subagents
 
-- `explorer` — mapeia código e devolve resumo. Use antes de qualquer busca ampla.
-- `reviewer` — revisa correção, testes e segurança mínima em contexto isolado.
-- `security-auditor` — audita áreas de segurança no `/review --deep` e no `/security`.
-- `verifier` — roda `./scripts/verify.sh` e devolve veredito curto.
+- `explorer` — maps code and returns a summary. Use it before any broad search.
+- `reviewer` — reviews correctness, tests and minimum security in an isolated context.
+- `security-auditor` — audits security areas in `/review --deep` and `/security`.
+- `verifier` — runs `./scripts/verify.sh` and returns a short verdict.
 
-Nunca leia mais de ~5 arquivos você mesmo para se orientar: delegue ao `explorer`.
+Never read more than ~5 files yourself to find your way: delegate to `explorer`.
 
 ## Cache
 
-O prefixo (CLAUDE.md, AGENTS.md, state.md) precisa ficar estável durante a sessão.
-Não edite esses três no meio do trabalho — `/close` escreve neles por último.
+The prefix (CLAUDE.md, AGENTS.md, state.md) must stay stable during the session.
+Do not edit these three in the middle of the work: `/close` writes to them last.

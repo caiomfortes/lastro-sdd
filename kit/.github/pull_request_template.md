@@ -1,40 +1,40 @@
-## O que foi feito
+## What was done
 
-_(2-3 frases)_
+_(2 or 3 sentences)_
 
 ## Task
 
 closes #N
 
-## Requisitos atendidos
+## Requirements met
 
-> A linha que amarra o spec ao código. Cite o teste que prova cada um.
+> Cite the test that proves each one.
 
-| REQ | Teste |
+| REQ | Test |
 |---|---|
 | F00N-REQ-00x | `test_f00n_req_00x_...` |
 
-Saída de `./scripts/req-trace.sh NNN`: _(cole a linha RESULTADO)_
+Output of `./scripts/req-trace.sh NNN`: _(paste the RESULT line)_
 
-## Como testar manualmente
+## How to test manually
 
-> Os cenários de aceite (`CA-`) do spec da feature, em passos.
+> The acceptance scenarios of the feature's spec, in steps.
 
 1. —
 2. —
-3. Resultado esperado: —
+3. Expected result: —
 
 ## Checklist
 
-- [ ] `./scripts/verify.sh` verde localmente
-- [ ] Um teste por REQ, e cada um falha se o requisito for removido
-- [ ] `.spec/state.md` e `.spec/board.md` atualizados (`/close`)
-- [ ] Branch atualizada com a main (`git rebase origin/main`)
-- [ ] Sem `.env`, chaves, `node_modules` ou arquivo temporário no diff
-- [ ] Toda dependência nova foi conferida no registro oficial e está justificada acima
-- [ ] Áreas de segurança tocadas (`./scripts/security-scan.sh --areas`): ___ · auditadas com `/review --deep`: sim / não se aplica
-- [ ] Se este PR altera `AGENTS.md`, `CLAUDE.md`, `.claude/` ou `.agents/`, um humano revisou
+- [ ] `./scripts/verify.sh` green locally
+- [ ] One test per REQ, and each one fails if the requirement is removed
+- [ ] `.spec/state.md` and `.spec/board.md` updated (`/close`)
+- [ ] Branch updated with main (`git rebase origin/main`)
+- [ ] No `.env`, keys, `node_modules` or temporary files in the diff
+- [ ] Every new dependency was checked in the official registry and is justified above
+- [ ] Security areas touched (`./scripts/security-scan.sh --areas`): ___ · audited with `/review --deep`: yes / not applicable
+- [ ] If this PR changes `AGENTS.md`, `CLAUDE.md`, `.claude/` or `.agents/`, a person reviewed it
 
-## Decisões tomadas
+## Decisions made
 
-_(se houve desvio do plano, diga qual e por quê)_
+_(if there was a deviation from the plan, say which and why)_

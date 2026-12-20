@@ -1,38 +1,34 @@
-# NNNN — [título em uma linha, no imperativo]
+# NNNN — [title in one line, in the imperative]
 
-- **Status:** Aceita
-- **Data:** AAAA-MM-DD
-- **Feature:** NNN-nome _(ou "projeto", se transversal)_
-- **Requisitos afetados:** REQ-00x, NFR-00x
+- **Status:** Accepted
+- **Date:** YYYY-MM-DD
+- **Feature:** NNN-name _(or "project", if cross-cutting)_
+- **Requirements affected:** REQ-00x, NFR-00x
 
-## Contexto
+## Context
 
-Que problema forçou uma decisão? Que restrições existiam? Fatos, não justificativa.
+Which problem forced a decision? Which constraints existed? Facts, not justification.
 
-## Alternativas consideradas
+## Alternatives considered
 
-| Alternativa | Por que foi descartada |
+| Alternative | Why it was rejected |
 |---|---|
 | — | — |
 
-O motivo precisa ser verificável. "Não gostei" não serve; "exigiria manter dois bancos em
-sincronia" serve. Esta seção é a razão de o documento existir: o código mostra a escolha,
-nunca o que foi rejeitado.
+The reason must be verifiable. "I did not like it" is not enough; "it would require keeping two databases
+in sync" is.
 
-## Decisão
+## Decision
 
-O que foi decidido, em uma ou duas frases.
+What was decided, in one or two sentences.
 
-## Consequências
+## Consequences
 
-**Facilita:**
+**Makes easier:**
 - —
 
-**Dificulta:**
+**Makes harder:**
 - —
 
-**Fecha a porta para:**
+**Rules out:**
 - —
-
-A última é a mais importante e a que menos se responde. Toda decisão de arquitetura fecha
-alguma porta; nomear qual é o valor inteiro do registro.

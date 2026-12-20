@@ -1,13 +1,13 @@
 # Tasks — Feature NNN
 
-> Cada task cabe em uma sessão e cita os REQs que cobre.
-> Task que não cita nenhum REQ é sinal de que o spec está incompleto.
-> Implementação é teste primeiro: o teste do REQ existe e falha antes do código.
-> **Paralela** = `sim` só se não edita arquivo de outra task pendente nem depende de
-> contrato ainda não escrito. É o que permite entregar a outro agente ao mesmo tempo.
+> Each task fits in one session and cites the REQs it covers.
+> A task that cites no REQ means the spec is incomplete.
+> Implementation is test first: the REQ's test exists and fails before the code.
+> **Parallel** = `yes` only if it does not edit a file of another pending task and does not depend on a
+> contract that is not written yet.
 
-| ID | Task | REQs | Depende de | Paralela | Status |
+| ID | Task | REQs | Depends on | Parallel | Status |
 |---|---|---|---|---|---|
-| NNN-01 | — | REQ-001 | — | não | pendente |
+| NNN-01 | — | REQ-001 | — | no | pending |
 
-Status: `pendente` · `em andamento` · `em revisão` · `concluída`
+Status: `pending` · `in progress` · `in review` · `done`

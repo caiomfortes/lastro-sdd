@@ -1,6 +1,6 @@
 ---
 name: close
-description: "Encerra a sessão: reescreve o estado, poda o board e prepara os comandos git."
+description: "Closes the session: rewrites the state, prunes the board and prepares the git commands."
 argument-hint: "[--full]"
 disable-model-invocation: true
 model: haiku
@@ -9,33 +9,31 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git status *), Bash(git log *
 
 # /close
 
-## Padrão — encerramento rápido (use quase sempre)
+## Default: quick close (use it almost always)
 
-1. Reescreva `.spec/state.md` **inteiro** (sobrescrever, não acrescentar), respeitando
-   o teto de 40 linhas. O que for empurrado para fora vai para `.spec/archive/log.md`.
-2. Mova tasks concluídas de `.spec/board.md` para `.spec/archive/tasks-done.md`.
-3. Decisões técnicas novas: uma linha em `.spec/archive/decisions.md`. Só as que ainda
-   restringem o próximo passo ficam em `state.md`.
-4. Se Git ativo: gere o bloco de comandos completo de uma vez para o usuário colar.
-5. Relatório final em até 10 linhas.
+1. Rewrite `.spec/state.md` **entirely** (overwrite, do not append), within the 40-line limit. Whatever
+   no longer fits goes to `.spec/archive/log.md`.
+2. Move finished tasks from `.spec/board.md` to `.spec/archive/tasks-done.md`.
+3. New technical decisions: one line in `.spec/archive/decisions.md`. Only those that still constrain the
+   next step stay in `state.md`.
+4. If Git is active: generate the complete block of commands at once for the user to paste.
+5. Final report in up to 10 lines.
 
-Não releia specs, não recompare plano vs implementação, não regenere documentação.
-Isso é o `--full`.
+Do not reread specs, do not compare plan and implementation again, do not regenerate documentation. That is
+`--full`.
 
-## `/close --full` (fim de feature, ou a cada ~5 sessões)
+## `/close --full` (end of a feature, or every 5 sessions or so)
 
-Acrescente ao acima:
+In addition to the above:
 
-- Rode `./scripts/req-trace.sh NNN`. Compare o implementado com os REQs da feature.
-  Requisito não atendido, ou sem teste citando o ID, vira task nova.
-- Atualize o spec da feature se a realidade divergiu da intenção — o spec desatualizado
-  é pior que spec nenhum, porque o próximo agente confia nele.
-- Atualize a documentação viva (`docs/`) apenas para o que muda o comportamento externo:
-  contratos de API, modelos de dados, decisões. Não documente o que o código já diz.
-- Marque a feature como `entregue` no índice.
+- Run `./scripts/req-trace.sh NNN`. Compare what was implemented with the feature's REQs. A requirement that is
+  not met, or has no test citing its ID, becomes a new task.
+- Update the feature's spec if reality differs from the intention. The next agent relies on it.
+- Update the living documentation (`docs/`) only for what changes external behavior: API contracts, data
+  models, decisions. Do not document what the code already says.
+- Mark the feature as `delivered` in the index.
 
-## Regra de escrita
+## Writing rule
 
-Estes arquivos entram no prefixo da próxima sessão. Cada linha guardada é uma linha
-paga em toda sessão futura. Antes de escrever qualquer coisa em `state.md`, pergunte:
-"sem isso, a próxima sessão erraria?" Se não, vai para o archive.
+These files are loaded at the start of the next session. Before writing anything in `state.md`, ask: "without
+this, would the next session get something wrong?" If not, it goes to the archive.

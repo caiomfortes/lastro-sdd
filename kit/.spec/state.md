@@ -1,28 +1,28 @@
-# Estado atual
+# Current state
 
-> Sobrescrito pelo `/close`. TETO: 40 linhas. Nunca acumule histórico aqui.
-> O que sai daqui vai para `.spec/archive/log.md`, que nunca é lido automaticamente.
+> Overwritten by `/close`. LIMIT: 40 lines. Never accumulate history here.
+> What leaves this file goes to `.spec/archive/log.md`, which is never read automatically.
 
-- **Feature ativa:** —
-- **Task ativa:** —
-- **Última sessão:** —
+- **Active feature:** —
+- **Active task:** —
+- **Last session:** —
 
-## Onde paramos
+## Where we stopped
 
 —
 
-## Decisões vivas
+## Live decisions
 
-> Só as que ainda restringem o próximo passo. Decisões encerradas vão para o archive.
+> Only those that still constrain the next step. Closed decisions go to the archive.
 
-| Decisão | Efeito prático |
+| Decision | Practical effect |
 |---|---|
 | — | — |
 
-## Bloqueios / pendências de decisão
+## Blockers / pending decisions
 
 —
 
-## Próximo passo
+## Next step
 
 —

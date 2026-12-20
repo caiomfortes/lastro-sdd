@@ -1,264 +1,34 @@
 # Changelog
 
-Cada entrada diz **o que mudou** e **por que** — o motivo é o que permite decidir, daqui a
-um ano, se a mudança ainda faz sentido.
+**English** · [Português](CHANGELOG.pt-BR.md)
+
+Each entry says **what changed** and **why**. Versions before 4.0.0 are described only in Portuguese.
 
 ---
 
-## 3.9.1
+## 4.0.0
 
-### Mudado
+### Added
 
-**Autoria na licença** e descrição do tutorial restrita ao que a edição contém.
+**English and Portuguese.** Templates, tutorial, guide and script messages exist in both languages. English is the default;
+`./install.sh <project> --lang pt-BR` installs in Portuguese. The language is stored in `.spec/lang` and can be changed with `/prefs`. The
+build refuses a version in which the translation of a file is missing.
 
-## 3.9.0
+**Updating without unnecessary copies.** The installer recognizes the files of previous versions that the project did not edit and
+replaces them. Before, each one got a copy next to it to compare.
 
-### Novo
+### Changed
 
-**Trabalhar com IA.** Tela no tutorial e seção na apresentação: como pedir, o que conferir, quando interromper e que
-dados não enviar. O fluxo descrevia os comandos, mas não o que a pessoa deve avaliar em cada aprovação.
+**Skills only in English.** They are instructions for the agent. Keeping two copies would double the work and let them diverge. The agent
+talks in the user's language.
 
-## 3.8.0
+**Neutral names.** `instalar.sh` is now `install.sh`, `.sdd-novo` is `.sdd-new`, `referencias/` is `references/`. In `http-check.sh`, `--externo`
+and `--limite` are `--external` and `--limit`; the old ones are still accepted.
 
-### Mudado
+**Codes of the security areas.** ACES is ACC, NAV is WEB, REDE is NET and DADO is DATA. The numbers are the same. Old specs and tests do not
+need to change.
 
-**O tutorial da Lite mostra só a Lite.** Antes trazia telas sobre outra forma de instalar, que não se aplicam a
-quem está com o kit.
+### Updating
 
-### Corrigido
-
-**`verify.sh` em projeto Node sem dependências.** Exigia `node_modules`, pasta que a instalação não cria nesse
-caso, e o CI reprovava.
-
----
-
-## 3.7.0
-
-### Mudado
-
-**Verificações próprias em `.spec/verify.local.sh`**, e não mais dentro do `verify.sh`. Antes, atualizar
-o fluxo apagava os comandos do projeto.
-
-**Tutorial refeito**: um assunto por tela, fonte de leitura, itens que se abrem. Cada
-tela diz para que serve, como acontece e o que cabe ao leitor.
-
----
-
-## 3.6.0
-
-### Mudado: revisão profunda
-
-**`/review --deep` usa o novo subagente `security-auditor`.** Antes executava a skill `security` na
-conversa principal, sem o isolamento que o restante da revisão tem. Agora até três auditores rodam
-em paralelo, cada um com um grupo de áreas.
-
-**`/review` informa as áreas de segurança tocadas** e recomenda o `--deep` quando necessário. Antes, a
-decisão dependia de o usuário lembrar.
-
-### Novo
-
-**Padrão de controles por área**, em `security/references/controles/`: 90 controles com ID, nível,
-verificação, teste e referência ao OWASP ASVS 5.0. Substitui `checklist.md` e `owasp-api-top10.md`,
-que quase não cobriam GET e POST, CSRF, dados alterados no navegador, HTTPS, webhook, OAuth e
-criptografia.
-
-**`.spec/security.md`**: nível, dados sensíveis, rotas públicas, limites, controles próprios e exceções
-com validade. Permite exigir mais que o padrão e registrar o risco aceito.
-
-**`scripts/http-check.sh`**: confere a aplicação no ar. Parte da configuração não está no repositório e
-não podia ser verificada.
-
-**`security-scan.sh --areas`** e novas buscas por padrão. **Seção "Segurança" no spec**, para a regra
-virar requisito com teste.
-
-**Documentação**: guia 09 (scripts); guia 06 reescrito; tutorial com a função de cada arquivo e script,
-controles navegáveis.
-
-### Corrigido
-
-- `security-scan.sh --quick` saía com sucesso quando o gitleaks não estava instalado, sem ter
-  procurado nada. Agora faz uma busca básica e sai com 3.
-- `npm audit` sem lockfile aparecia como zero vulnerabilidades.
-- A skill `security` mandava gravar no board, mas tinha a edição bloqueada. O registro passou para
-  depois da resposta do usuário.
-- O modelo de spec usava `REQ-0xx`, que o `req-trace.sh` lia como `REQ-0`.
-
----
-
-## 3.5.0
-
-Primeira versão gerada a partir da fonte única (`kit/`). Foco: corrigir o que estava
-quebrado, fazer o fluxo funcionar no Codex sem duplicação, e dar ao teste o mesmo peso
-que o spec já tinha.
-
-### Nome: agora é Lastro SDD
-
-O nome anterior, "SDD Flow", era genérico. Os guias de versões antigas mantêm o nome anterior.
-
-### Corrigido (estava quebrado na 3.4)
-
-**Quatro skills com cabeçalho inválido.**
-Em `analyze`, `close`, `security` e `setup` a descrição tinha dois-pontos sem aspas, o que não é
-YAML válido: um leitor estrito pode descartar a skill. Agora têm aspas, e o build falha se
-acontecer de novo.
-
-**CI vermelho em todo projeto Python.**
-O `verify.sh` bloqueava (exit 2) quando não havia virtualenv ativo, e o `ci.yml` instala as
-dependências direto no Python do runner, sem venv. Todo PR Python falhava antes de rodar um
-teste. Agora o script reconhece o CI (`CI=true`, definido pelo GitHub), além de `uv` e
-`poetry`, que gerenciam o próprio ambiente.
-
-**Segurança no CI quebrava em repositório de empresa.**
-A `gitleaks-action@v2` exige licença em repositório de organização. Trocada pelo binário do
-gitleaks, que não exige. Ver "Segurança" abaixo.
-
-**`cp -r` apagava arquivos do projeto.**
-A instalação era copiar o pacote por cima do projeto. O pacote tinha `README.md`,
-`.gitignore` e workflows — e num repositório baixado do GitHub, o `cp` sobrescrevia os
-dele sem aviso. Agora há um `instalar.sh` que nunca sobrescreve: arquivo novo é copiado,
-`.gitignore` recebe só as linhas que faltam, e conflito vira `<arquivo>.sdd-novo` para o
-`/setup` juntar com você. O kit não tem mais `README.md`, e o build falha se alguém colocar.
-
-**A "caixa" do modelo barato não existia.**
-A 3.4 afirmava que o `/verify` em Haiku "não consegue editar arquivo nem que queira" por
-causa do campo `allowed-tools`. Esse campo só **pré-aprova** ferramentas (dispensa a
-pergunta de permissão); as outras continuam disponíveis. Quem bloqueia é o
-`disallowed-tools`, que agora está em `/verify`, `/analyze`, `/review`, `/security`,
-`/budget` e `/start`.
-
-**Logs em `/tmp` se atropelavam.**
-`verify.sh` e `security-scan.sh` escreviam em `/tmp/verify.log` e `/tmp/sec-*`. Com dois
-agentes em worktrees diferentes — o cenário que o `/handoff` propõe — um sobrescrevia o log
-do outro, e o agente lia o resultado errado. Agora vão para `.tmp/` dentro do projeto,
-fora do Git.
-
-**Ferramenta inexistente nos subagentes.**
-`explorer` e `reviewer` declaravam a ferramenta `LS`, que não existe mais no Claude Code.
-
-**Documentação desencontrada.**
-O guia 01 mandava copiar `sdd-flow-v3.1`, o 07 falava em `v3.2` e "13 comandos" (eram 16),
-o 02 dizia "seis checagens" no `/analyze` (eram sete) e `/prefs` em Haiku (era Sonnet). O
-README citava dois arquivos de atualização que não estavam no pacote. A pasta
-`referencias/{design,docs,exemplos}` foi criada com esse nome literal — as chaves eram para
-virar três pastas.
-
-### Mudado
-
-**Comandos viraram skills.** `.claude/commands/x.md` → `.claude/skills/x/SKILL.md`.
-Três motivos:
-1. *Agent Skills* é um formato aberto: o **Codex** lê a mesma pasta (via `.agents/skills`,
-   que o instalador cria como atalho). O Codex passa a rodar `$spec`, `$task`, `$review` —
-   antes ele só recebia as regras do `AGENTS.md`, não os comandos.
-2. Skill tem pasta própria: material de apoio (`references/`) fica junto de quem usa, e só é
-   lido quando ela roda. O `mermaid.md` foi para dentro de `docs/`; o checklist de deploy,
-   para dentro de `security/`.
-3. É o formato que o Claude Code recomenda daqui para frente; `commands/` continua
-   funcionando, mas parou de evoluir.
-
-**Quem pode disparar cada skill.** As de fase (`/spec`, `/plan`, `/task`, `/close`…) têm
-`disable-model-invocation: true`: só você dispara, digitando o comando. Isso transforma a
-regra "nunca avance de fase sem o usuário pedir" de pedido em garantia — e ainda tira a
-descrição delas do contexto fixo. Só `setup`, `analyze`, `verify` e `security` podem ser
-chamadas pelo modelo, porque outras skills dependem delas.
-
-**`/security-review` e `/security` viraram uma skill só.** Eram dois arquivos dizendo
-quase a mesma coisa, com risco de divergir.
-
-**Documentação humana saiu do kit.** `instrucoes/` agora é `docs/guia/` no repositório do
-fluxo. Ela nunca serviu ao agente (o próprio `AGENTS.md` mandava não ler), e copiá-la para
-cada projeto só aumentava o pacote e o risco de um agente ler por engano.
-
-**`settings.json` passou a impor regras.** Antes tinha uma variável e uma chave inventada
-(`_comentarios`). Agora:
-- **nega** leitura de `.env*`, `*.pem`, `*.key`, `secrets/` — o agente não consegue pôr um
-  segredo no próprio contexto, nem por engano;
-- **nega** `git push`, `git reset --hard`, `git clean` — a regra "Git é do usuário" deixa de
-  depender de o modelo lembrar dela;
-- **pergunta** antes de `git commit`, `git rebase` e de instalar pacote;
-- **libera** os scripts do fluxo sem pergunta.
-
-O `ENABLE_TOOL_SEARCH` saiu: virou comportamento padrão do Claude Code.
-
-**IDs de requisito com a feature.** Fora do spec, `REQ-014` vira `F007-REQ-014`. Toda feature
-tem um `REQ-001`; sem a feature no ID, o teste da feature 003 "cobria" o requisito da 007 e
-qualquer contagem de cobertura mentia.
-
-### Novo: tutorial dentro do projeto
-
-**`docs/lastro/index.html` e `docs/lastro/APRESENTACAO.md`.**
-Os guias ficam no repositório do fluxo, ao qual um novo membro da equipe pode não ter acesso. O
-tutorial cobre instalação, ciclo de uma feature (solo, equipe, Claude e Codex), rastreabilidade,
-arquivos, permissões, comandos e solução de problemas. Nenhuma skill o carrega: o custo de
-contexto não muda.
-
-### Novo
-
-**`/clarify`** (inspirado no spec-kit). Entre `/spec` e `/plan`: varre o spec por categorias
-(permissão, dados, estados, erros, números, integrações, termos) atrás do que ninguém pensou
-em dizer, faz até cinco perguntas, uma por vez, e grava cada resposta no spec na hora.
-*Por quê:* o que não é decidido aqui é decidido pelo agente no meio do `/task`, em silêncio.
-
-**Cenários de aceite (`CA-`) no spec.** Dado / Quando / Então, de ponta a ponta.
-*Por quê:* REQ isolado prova peças; cenário prova que as peças montam um uso real. Vira o
-roteiro manual do PR e, quando o plano pede, teste ponta a ponta.
-
-**Estratégia de teste no plano.** O `/plan` decide em que nível cada REQ é provado
-(unidade, integração, ponta a ponta) antes de quebrar em tasks.
-*Por quê:* sem decisão, cada requisito é testado do jeito mais fácil, não do certo.
-Autorização testada com mock passa no teste e falha em produção.
-
-**Teste primeiro no `/task`.** Escrever o teste, vê-lo falhar, depois implementar.
-*Por quê:* teste escrito depois do código descreve o código, não o requisito — e passa mesmo
-quando o requisito está errado. Ver o teste falhar uma vez é a prova de que ele consegue.
-
-**`scripts/req-trace.sh`.** Matriz de rastreabilidade automática: para cada REQ/NFR do spec,
-existe teste citando `F007-REQ-014`? Roda no `/task`, `/review`, `/close --full`, `/analyze`
-e no CI (informativo; `--strict` para bloquear).
-*Por quê:* "todo REQ tem teste" era uma regra que ninguém conferia. Limite honesto: prova que
-existe teste **citando** o requisito, não que o teste é bom — isso continua com o `/review`.
-
-**`/analyze` com nove checagens.** Novas: **H — linguagem vaga** ("rápido", "adequado",
-"seguro" dentro de requisito; ideia do `/checklist` do spec-kit) e **I — estratégia de teste**
-(todo REQ com nível decidido, todo `CA-` com destino).
-
-**Tasks paralelizáveis.** Coluna `Paralela` no `tasks.md`, preenchida pelo `/plan`.
-*Por quê:* o `/handoff` precisa saber o que pode ir para outro agente ao mesmo tempo sem os
-dois editarem o mesmo arquivo.
-
-**`contracts/` opcional por feature.** API ou evento consumido por outra parte ganha contrato
-formal e teste de contrato. *Por quê:* contrato escrito é o que permite dividir trabalho
-entre agentes sem quebrar a fronteira — o ponto fraco que o próprio protocolo multi-agente
-já apontava.
-
-**Adoção de projeto existente no `/setup`.** Caminho próprio para repositório com código e
-sem o fluxo: mapeia por subagente, rascunha produto, constituição (descrevendo o que o código
-já faz, não inventando) e domínio, e lista as capacidades existentes como `entregue`, sem
-escrever spec retroativo. Spec nasce quando alguém for mexer naquela parte.
-
-**`/setup` liga o CI.** Descomenta o bloco da stack no `ci.yml`. *Por quê:* com o bloco
-comentado, o CI falha no primeiro PR e a pessoa aprende a ignorar o vermelho.
-
-### Segurança
-
-- **Versões fixas no CI** (gitleaks e opengrep), com assinatura do opengrep conferida por
-  `cosign`. Instalar "a última" via `curl | bash` significa que um instalador comprometido
-  roda direto no seu pipeline.
-- **SAST que bloqueia.** O `|| true` + `continue-on-error` faziam o job nunca falhar. Agora
-  severidade `ERROR` reprova o PR.
-- **`--redact` no gitleaks**: o relatório diz onde está o segredo, sem conter o segredo — o
-  agente que lê o relatório não o coloca no próprio contexto.
-- **`permissions: contents: read`** e `concurrency` no CI.
-- **Riscos próprios de agente** (`references/ai-supply-chain.md`): pacote alucinado
-  (*slopsquatting*), instrução escondida em conteúdo de terceiros (*prompt injection*
-  indireta), segredo que passou pelo contexto. Viraram regra no `AGENTS.md`, permissão no
-  `settings.json` e item no template de PR.
-- **Checklist de deploy ampliado**: cadeia de suprimentos e cookies de sessão.
-
-### Removido
-
-- `README.md` do kit (sobrescrevia o do projeto).
-- `instrucoes/` do kit (foi para `docs/guia/`).
-- Guia de migração da v2 da documentação principal: não serve a
-  quem nunca usou a v2, que é todo usuário novo.
-- `.claude/mcp-setup.md` do kit (virou o guia 08).
-- `docs/diagramas/.gitkeep` (o `/docs` cria a pasta quando gerar o primeiro diagrama).
+Run the installer again. A project already configured in Portuguese stays in Portuguese. The files you edited are not touched: the new version is
+placed next to them, ending in `.sdd-new`.

@@ -1,17 +1,17 @@
 ---
 name: fix
-description: Correção pontual fora do fluxo de tasks.
-argument-hint: "[o que está errado]"
+description: Small correction outside the task flow.
+argument-hint: "[what is wrong]"
 disable-model-invocation: true
 model: inherit
 ---
 
 # /fix
 
-1. Se o problema não estiver claro, pergunte o que acontece, o que deveria acontecer e onde.
-2. Localize a causa. Para busca ampla, delegue ao `explorer` — não varra o repo aqui.
-3. Diga o que encontrou e o que pretende mudar. Aguarde confirmação.
-4. Faça a alteração **mínima**. Nada de refatorar de carona.
-5. `/verify`. Mostre o resultado, não o log.
-6. Se o fix revelou uma falha de spec ou de arquitetura, registre em `.spec/state.md`
-   sob "bloqueios" — o `/close` decide o que fazer com isso.
+1. If the problem is not clear, ask what happens, what should happen and where.
+2. Find the cause. For a broad search, delegate to `explorer`; do not scan the repository here.
+3. Say what you found and what you intend to change. Wait for confirmation.
+4. Make the **smallest** change. No refactoring along the way.
+5. `/verify`. Show the result, not the log.
+6. If the fix revealed a flaw in the spec or the architecture, record it in `.spec/state.md`
+   under "blockers". `/close` decides what to do with it.

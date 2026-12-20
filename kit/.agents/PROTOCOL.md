@@ -1,54 +1,49 @@
-# Protocolo multi-agente
+# Multi-agent protocol
 
-> Vale para qualquer agente de IA trabalhando neste repositório.
-> Coordenação acontece por arquivo, nunca por conversa: conversa não sobrevive entre sessões.
+> Applies to any AI agent working in this repository.
+> Coordination happens through files, never through conversation.
 
-## 1. Um dono por task
+## 1. One owner per task
 
-`.spec/board.md` tem a coluna `dono`. Antes de trabalhar, um agente **reserva** a task
-escrevendo o próprio nome ali. Nenhum agente toca em arquivo dentro do escopo de uma
-task que tem outro dono.
+`.spec/board.md` has the `owner` column. Before working, an agent **reserves** the task by writing its
+own name there. No agent touches a file within the scope of a task that has another owner.
 
-## 2. Isolamento físico
+## 2. Physical isolation
 
-Cada task ativa roda em sua própria worktree e branch:
+Each active task runs in its own worktree and branch:
 
 ```
 git worktree add ../proj-NNN-01 -b task/NNN-01
 ```
 
-Dois agentes no mesmo diretório de trabalho produzem leitura obsoleta e sobrescrita
-silenciosa. Worktree resolve isso sem servidor de coordenação.
+Two agents in the same working folder cause stale reads and silent overwrites.
 
-## 3. Handoff é um arquivo
+## 3. A handoff is a file
 
-Passagem de trabalho acontece via `.agents/handoff/NNN-01.md`, no formato de
-`TEMPLATE.md`. O arquivo é auto-contido: quem recebe não precisa da conversa de quem enviou.
+Work is passed through `.agents/handoff/NNN-01.md`, in the format of `TEMPLATE.md`. The file is
+self-contained: the receiver does not need the sender's conversation.
 
-## 4. Divisão de papéis
+## 4. Division of roles
 
-O padrão de maior retorno é papel, não território:
+Divide by role, not by territory:
 
-| Papel | Cabe bem em | Por quê |
+| Role | Good fit | Why |
 |---|---|---|
-| Arquiteto / spec | modelo mais forte | decisão errada aqui contamina tudo depois |
-| Implementador | modelo mais barato ou outro provedor | task bem especificada é trabalho mecânico |
-| Revisor | agente **diferente** de quem implementou | ninguém valida o próprio código |
+| Architect / spec | strongest model | a wrong decision here affects everything after it |
+| Implementer | cheaper model or another provider | a well-specified task is mechanical work |
+| Reviewer | an agent **other** than the implementer | nobody validates their own code |
 
-Divisão por território ("um faz o front, outro faz o back") parece limpa e falha na
-fronteira, que é justamente onde ficam os contratos compartilhados.
+Division by territory ("one does the front end, the other the back end") fails at the boundary, which is
+where the shared contracts are.
 
-## 5. O que nunca paralelizar
+## 5. What never to parallelize
 
-- Build acoplado arquivo a arquivo.
-- Migração de schema junto com o código que a consome.
-- Duas tasks que editam o mesmo arquivo, mesmo em branches diferentes.
+- A build coupled file by file.
+- A schema migration together with the code that consumes it.
+- Two tasks that edit the same file, even in different branches.
 
-Paralelize decisões independentes, componentes com contrato escrito, e protótipos
-concorrentes onde a diversidade de abordagem é o objetivo.
+## 6. Source of truth
 
-## 6. Fonte de verdade
-
-`AGENTS.md` vale para todos. `CLAUDE.md` apenas importa o AGENTS.md e adiciona o que é
-específico do Claude Code. Se outro agente precisar de arquivo próprio (`.cursorrules`,
-`GEMINI.md`), aponte para o AGENTS.md — nunca duplique conteúdo, porque cópias divergem.
+`AGENTS.md` applies to everyone. `CLAUDE.md` only imports AGENTS.md and adds what is specific to Claude
+Code. If another agent needs its own file (`.cursorrules`, `GEMINI.md`), point it to AGENTS.md; never
+duplicate the content.

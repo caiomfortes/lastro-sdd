@@ -1,103 +1,75 @@
-# As cinco falhas típicas de app feito com IA
+# Five typical flaws of apps made with AI
 
-> Carregado só quando `/security` roda.
+> Loaded only when `/security` runs.
 >
-> Estas cinco não são as vulnerabilidades mais exóticas. São as que aparecem repetidamente
-> em aplicação gerada por IA, e por um motivo específico: **ninguém pede "e deixa trancado"**.
-> O modelo faz o que foi pedido. Segurança não tem resultado visual, então não entra no prompt.
+> They appear often in AI-generated applications for one reason: the model does what was asked, and nobody asks for access to be locked. Security has no visual
+> result, so it is left out of the prompt.
 
----
+## 1. RLS disabled in Supabase / Firebase
 
-## 1. RLS desligado no Supabase / Firebase
+**What it is.** In these services, the database talks **directly to the browser**, with no server filtering in between. Row Level Security is the rule that says
+"this user sees only their own data". Without it, anyone with the browser console open can read the whole table.
 
-**O que é.** Nesses serviços, o banco fala **direto com o navegador**, sem servidor no
-meio filtrando nada. Row Level Security é a regra que diz "esse usuário só vê os dados
-dele". Ela **vem desligada por padrão**. Sem ela, qualquer pessoa com o console do
-navegador aberto lê a tabela inteira.
-
-**Como detectar.**
+**How to detect.**
 
 ```
 grep -rn "createClient\|supabase\|firebase" --include=*.{ts,js,tsx,jsx} src/ | head
 ```
 
-Se o cliente é instanciado no frontend, cada tabela consultada precisa de RLS ligado.
-Peça ao usuário a lista de tabelas e confirme uma a uma — isso não dá para verificar
-pelo código, só no painel ou nas migrations.
+If the client is created in the frontend, every table it queries needs RLS enabled. Ask the user for the list of tables and confirm them one by one. This can be
+checked only in the dashboard or in the migrations.
 
-**Correção.**
+**Fix.**
 
 ```sql
-ALTER TABLE public.sua_tabela ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.your_table ENABLE ROW LEVEL SECURITY;
 ```
 
-Isso fecha a porta para quem não está logado. Depois configure as *policies* por usuário.
+This closes access for those who are not logged in. Then configure the *policies* per user.
 
-**A regra que não se negocia:** a chave `service_role` **nunca** vai para o frontend.
-Ela ignora todo o RLS. No navegador, só a `anon`.
+The `service_role` key **never** goes to the frontend: it ignores all RLS. In the browser, use only `anon`.
 
-Houve um caso em que uma falha desse tipo expôs dados de mais de 170 aplicativos de uma
-vez. Uma linha de SQL resolvia.
+## 2. Authorization decided in the frontend
 
----
+**What it is.** The permission is checked in the browser: an `if` that hides the admin button, a route that does not appear in the menu. The user opens the inspector,
+changes the state and becomes an admin.
 
-## 2. Autorização decidida no frontend
-
-**O que é.** A permissão é verificada no navegador — um `if` que esconde o botão de admin,
-uma rota que não aparece no menu. O usuário abre o inspetor, muda o estado, e vira admin.
-
-**Como detectar.**
+**How to detect.**
 
 ```
 grep -rn "isAdmin\|role ===\|user.role\|hasPermission" --include=*.{ts,tsx,js,jsx} src/
 ```
 
-Para cada ocorrência, pergunte: **essa mesma verificação existe no servidor?** Se a
-resposta for "o frontend não deixa chegar lá", é falha.
+For each occurrence, ask: **does this same check exist on the server?** If the answer is "the frontend does not let them get there", it is a flaw.
 
-**Correção.** Esconder no frontend é experiência do usuário. Bloquear no servidor é
-segurança. As duas coisas precisam existir, e a do servidor é a que conta.
+**Fix.** Hiding in the frontend is user experience. Blocking on the server is security. Both must exist.
 
----
+## 3. Route that looks up by ID without checking the owner (IDOR)
 
-## 3. Rota que busca por ID sem checar o dono (IDOR)
+**What it is.** `GET /api/orders/123` returns order 123 to anyone authenticated, without checking whether the order belongs to that user. The attacker changes the number.
 
-**O que é.** `GET /api/pedidos/123` devolve o pedido 123 para quem estiver autenticado,
-sem verificar se o pedido é daquele usuário. O atacante troca o número e lê tudo.
+It is **item number 1** of the OWASP API Security Top 10, under the name *Broken Object Level Authorization*.
 
-É o **item número 1** da OWASP API Security Top 10, sob o nome *Broken Object Level
-Authorization*. Não é falha obscura: é a mais comum de todas em API.
-
-**Como detectar.** Liste todo endpoint que recebe um identificador e confira se a consulta
-filtra pelo usuário:
+**How to detect.** List every endpoint that receives an identifier and check that the query filters by the user:
 
 ```python
-# errado — autenticado, mas não autorizado
-pedido = Pedido.objects.get(id=pedido_id)
+# wrong: authenticated, but not authorized
+order = Order.objects.get(id=order_id)
 
-# certo — o filtro carrega a autorização
-pedido = Pedido.objects.get(id=pedido_id, usuario=request.user)
+# right: the filter carries the authorization
+order = Order.objects.get(id=order_id, user=request.user)
 ```
 
-Atenção especial a rotas aninhadas (`/clinicas/5/pacientes/9`), onde é comum checar o
-primeiro ID e esquecer o segundo.
+Pay special attention to nested routes (`/clinics/5/patients/9`), where it is common to check the first ID and forget the second.
 
-**Correção.** Filtro por dono na própria consulta, e um teste que tenta acessar o recurso
-de outro usuário e espera 403 ou 404.
+**Fix.** Filter by owner in the query itself, and a test that tries to access another user's resource and expects 403 or 404.
 
----
+## 4. Exposed secret key
 
-## 4. Chave secreta exposta
+**What it is.** When the frontend is compiled, **every environment variable becomes JavaScript that anyone can read in the inspector**. Prefixes such as `VITE_`,
+`NEXT_PUBLIC_` and `REACT_APP_` are public by definition.
 
-**O que é.** Quando o frontend é compilado, **toda variável de ambiente vira JavaScript
-que qualquer pessoa lê no inspetor**. Prefixos como `VITE_`, `NEXT_PUBLIC_` e `REACT_APP_`
-são, por definição, públicos. Muita gente acha que escondeu.
-
-Só em 2024 vazaram cerca de 24 milhões de segredos no GitHub, e o tempo médio entre um
-commit e a coleta por bot é de poucos minutos. Não é um atacante te vigiando: são robôs
-varrendo o GitHub inteiro, o dia todo.
-
-**Como detectar.**
+**How to detect.**
 
 ```
 gitleaks detect --source . -v
@@ -105,64 +77,40 @@ grep -rn "VITE_.*\(KEY\|SECRET\|TOKEN\)\|NEXT_PUBLIC_.*\(KEY\|SECRET\)" src/
 git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v example
 ```
 
-**Correção — padrão BFF (Backend for Frontend).** O frontend nunca fala com a API de
-terceiro. Ele fala com um endpoint **seu**, e o seu servidor, que ninguém abre no inspetor,
-guarda a chave.
+**Fix: BFF pattern (Backend for Frontend).** The frontend never talks to the third-party API. It talks to **your** endpoint, and your server keeps the key.
 
 ```
-navegador → seu backend (guarda a chave) → API de terceiro
+browser → your backend (keeps the key) → third-party API
 ```
 
-E `.env` no `.gitignore` **antes** do primeiro commit, não depois.
+Put `.env` in `.gitignore` **before** the first commit.
 
-**Se uma chave apareceu, ela está vazada.** Apagar o commit não resolve: o histórico
-guarda, e provavelmente já foi coletada. Revogue e gere outra.
+**If a key appeared, it has leaked.** Deleting the commit does not solve it: the history keeps it. Revoke it and create another.
 
----
+## 5. Trusting everything users type
 
-## 5. Confiar em tudo que digitam
+**What it is.** Input without validation becomes XSS. Upload without a type check becomes arbitrary file execution. An endpoint without a request limit allows brute force.
 
-**O que é.** Input sem validação vira XSS. Upload sem checagem de tipo vira execução de
-arquivo arbitrário. Endpoint sem rate limit vira força bruta.
-
-**Como detectar.**
+**How to detect.**
 
 ```
 grep -rn "dangerouslySetInnerHTML\|v-html\|innerHTML *=" src/
 grep -rn "upload\|multipart\|FileField\|multer" --include=*.{py,ts,js} .
 ```
 
-Para cada endpoint que recebe dado: existe schema de validação? Existe limite de tamanho?
+For each endpoint that receives data: is there a validation schema? Is there a size limit?
 
-**Correção.**
+**Fix.**
 
-- Validação por schema no servidor (zod, pydantic, serializer). O frontend valida para
-  o usuário; o servidor valida para a segurança.
-- Upload: checar tipo real do arquivo, não a extensão nem o `Content-Type` enviado.
-  Limitar tamanho. Guardar fora da raiz servida publicamente.
-- Rate limit em login, recuperação de senha, verificação e qualquer endpoint caro.
-- Escapar dado do usuário antes de renderizar.
+- Schema validation on the server (zod, pydantic, serializer). The frontend validates for usability; the server validates for security.
+- Upload: check the real file type, not the extension or the `Content-Type` sent. Limit the size. Store it outside the publicly served root.
+- Request limit on login, password recovery, verification and any expensive endpoint.
+- Escape user data before rendering.
 
----
+## Quick audit prompt
 
-## Prompt de auditoria rápida
+When the user wants only a quick pass, without installing anything:
 
-Quando o usuário quiser só uma passada rápida, sem instalar nada:
-
-> Revise este código atrás das cinco falhas mais comuns em app gerado por IA:
-> (1) tabelas de Supabase/Firebase sem RLS; (2) autorização decidida no frontend em vez
-> do servidor; (3) rotas que buscam por ID sem checar o dono; (4) segredos expostos no
-> código ou no bundle; (5) input sem validação e upload sem checar tipo.
-> Liste cada achado com arquivo, linha e correção.
-
----
-
-## Sobre as estatísticas
-
-Levantamentos de fornecedores de segurança relatam taxas altas de falha em aplicações
-feitas com IA — na casa de 45% a 98% dependendo da metodologia e do critério. Esses
-números vêm de empresas que vendem segurança e variam demais entre si para serem citados
-como fato preciso.
-
-O que é bem sustentado, e suficiente: **a taxa é alta o bastante para que auditar não seja
-opcional.** Use os números para decidir auditar, não para assustar ninguém em relatório.
+> Review this code for the five most common flaws in AI-generated apps: (1) Supabase/Firebase tables without RLS; (2) authorization decided in the frontend instead of the
+> server; (3) routes that look up by ID without checking the owner; (4) secrets exposed in the code or the bundle; (5) input without validation and upload without a type
+> check. List each finding with file, line and fix.

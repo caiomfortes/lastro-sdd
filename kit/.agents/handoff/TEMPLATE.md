@@ -1,59 +1,59 @@
-# Handoff — [ID da task]
+# Handoff — [task ID]
 
-> Auto-contido: quem lê não deve precisar de nenhuma conversa anterior.
+> Self-contained: the reader should not need any previous conversation.
 
 ## Task
 
 - **ID:** NNN-01
-- **Feature:** NNN-nome
-- **Branch / worktree:** `task/NNN-01` em `../proj-NNN-01`
-- **De:** [agente] → **Para:** [agente]
+- **Feature:** NNN-name
+- **Branch / worktree:** `task/NNN-01` in `../proj-NNN-01`
+- **From:** [agent] → **To:** [agent]
 
-## Objetivo
+## Goal
 
-_(2-3 frases: o que precisa existir ao final)_
+_(2 or 3 sentences: what must exist at the end)_
 
-## Requisitos a atender
+## Requirements to meet
 
-| ID | Requisito | Como se verifica |
+| ID | Requirement | How to verify |
 |---|---|---|
 | REQ-00x | — | — |
 
-## Escopo de arquivos
+## File scope
 
-**Pode alterar:**
+**May change:**
 - —
 
-**Não toque:**
+**Do not touch:**
 - —
 
-## Contexto necessário
+## Necessary context
 
-- Padrões do projeto: `AGENTS.md`
-- Princípios: `.spec/constitution.md`
-- Desenho: `.spec/features/NNN-nome/plan.md`
-- Código relacionado que já existe: `arquivo:linha` — o que é
+- Project patterns: `AGENTS.md`
+- Principles: `.spec/constitution.md`
+- Design: `.spec/features/NNN-name/plan.md`
+- Related code that already exists: `file:line` — what it is
 
-## Decisões já tomadas
+## Decisions already made
 
-> Para o executor não reabrir discussão fechada.
+> So that the executor does not reopen a closed discussion.
 
-| Decisão | Motivo |
+| Decision | Reason |
 |---|---|
 
-## Definição de pronto
+## Definition of done
 
-- [ ] Todos os REQs acima implementados
-- [ ] Teste por REQ, que falha se o REQ quebrar
-- [ ] `./scripts/verify.sh` verde
-- [ ] Nada alterado fora do escopo
+- [ ] All REQs above implemented
+- [ ] One test per REQ, which fails if the REQ breaks
+- [ ] `./scripts/verify.sh` green
+- [ ] Nothing changed outside the scope
 
 ---
 
-## Resultado — preenchido por quem executou
+## Result — filled in by the executor
 
-- **Status:** _(concluído | parcial | bloqueado)_
-- **Arquivos alterados:** —
-- **Verificação:** _(saída resumida de verify.sh)_
-- **Desvios do plano e por quê:** —
-- **Dúvidas em aberto:** —
+- **Status:** _(done | partial | blocked)_
+- **Files changed:** —
+- **Verification:** _(summarized output of verify.sh)_
+- **Deviations from the plan and why:** —
+- **Open questions:** —

@@ -1,7 +1,7 @@
 ---
 name: security
-description: "Auditoria de segurança: segredos (--quick), áreas de risco do projeto (padrão) ou checklist pré-deploy (--deploy). Use ao fechar feature, ao tocar autenticação, pagamento ou dado pessoal, ou quando pedirem análise de segurança."
-argument-hint: "[--quick|--area X|--deploy] [escopo]"
+description: "Security audit: secrets (--quick), risk areas of the project (default) or pre-deploy checklist (--deploy). Use when closing a feature, when touching authentication, payment or personal data, or when asked for a security analysis."
+argument-hint: "[--quick|--area X|--deploy] [scope]"
 model: sonnet
 allowed-tools: Read, Glob, Grep, Bash(./scripts/security-scan.sh *), Bash(grep *), Bash(head *), Bash(tail *), Bash(git ls-files *), Bash(git log *), Bash(jq *)
 disallowed-tools: Edit, Write, NotebookEdit
@@ -9,29 +9,29 @@ disallowed-tools: Edit, Write, NotebookEdit
 
 # /security
 
-Audita e reporta. Não corrige.
+Audits and reports. Does not fix.
 
-| Chamada | Escopo | Faz |
+| Call | Scope | Does |
 |---|---|---|
-| `/security --quick` | repositório | busca de segredos e de `.env` versionado |
-| `/security --area API` | uma área | controles da área, níveis 1 e 2 |
-| `/security` | o que você indicar | scanners e controles das áreas presentes |
-| `/security --deploy` | aplicação inteira | tudo acima, `http-check` e checklist de publicação |
+| `/security --quick` | repository | searches for secrets and a versioned `.env` |
+| `/security --area API` | one area | controls of the area, levels 1 and 2 |
+| `/security` | what you indicate | scanners and controls of the areas present |
+| `/security --deploy` | whole application | all of the above, `http-check` and release checklist |
 
-Diferença para o `/review --deep`: aquele cobre os arquivos da **task**; este cobre o **projeto**,
-inclusive código antigo.
+Difference from `/review --deep`: that one covers the files of the **task**; this one covers the **project**, including old
+code.
 
-Referências, nesta pasta, abertas só quando necessário:
+References, in this folder, opened only when needed:
 
-| Arquivo | Conteúdo |
+| File | Content |
 |---|---|
-| `references/controles/README.md` | áreas, níveis e vereditos. Leia primeiro |
-| `references/controles/<área>.md` | controles da área, com verificação e teste |
-| `references/vibe-coding.md` | cinco falhas frequentes em código gerado por IA, com comandos de busca |
-| `references/ai-supply-chain.md` | dependência inexistente, instrução escondida, segredo no contexto |
-| `references/attack-tests.md` | como escrever testes de ataque |
-| `references/deploy-checklist.md` | itens de publicação |
-| `references/tooling.md` | como ler a saída de cada scanner |
+| `references/controls/README.md` | areas, levels and verdicts. Read it first |
+| `references/controls/<area>.md` | controls of the area, with verification and test |
+| `references/vibe-coding.md` | five frequent flaws in AI-generated code, with search commands |
+| `references/ai-supply-chain.md` | nonexistent dependency, hidden instruction, secret in the context |
+| `references/attack-tests.md` | how to write attack tests |
+| `references/deploy-checklist.md` | release items |
+| `references/tooling.md` | how to read the output of each scanner |
 
 ## `--quick`
 
@@ -39,64 +39,64 @@ Referências, nesta pasta, abertas só quando necessário:
 ./scripts/security-scan.sh --quick
 ```
 
-| Saída | Significado |
+| Exit | Meaning |
 |---|---|
-| 0 | gitleaks rodou e não encontrou nada |
-| 1 | há segredo ou `.env` versionado |
-| 3 | gitleaks ausente ou com erro: só a busca básica foi feita. **Não** reporte como limpo |
+| 0 | gitleaks ran and found nothing |
+| 1 | there is a secret or a versioned `.env` |
+| 3 | gitleaks missing or failed: only the basic search was done. Do **not** report it as clean |
 
-Segredo encontrado deve ser revogado e trocado, mesmo que o commit já tenha sido apagado.
+A secret that was found must be revoked and replaced, even if the commit was deleted.
 
-## Padrão
+## Default
 
-1. **Escopo.** Pergunte, se não estiver claro. Leia `.spec/security.md`: nível, dados sensíveis,
-   exceções e controles próprios.
-2. **Scanners.** Não instale ferramenta; sugira o comando.
+1. **Scope.** Ask, if it is not clear. Read `.spec/security.md`: level, sensitive data, exceptions and the project's own
+   controls.
+2. **Scanners.** Do not install tools; suggest the command.
    ```
    mkdir -p .tmp; ./scripts/security-scan.sh > .tmp/sec.log 2>&1; tail -40 .tmp/sec.log
    ```
-   Leia relatórios por recorte:
+   Read reports by excerpt:
    ```
    jq '.[] | {file: .File, rule: .RuleID}' .tmp/sec-gitleaks.json | head -30
    jq -r '.runs[].results[] | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri)"' .tmp/sec-opengrep.sarif | sort | uniq -c | sort -rn | head -20
    ```
-3. **Controles.** Use o subagente `security-auditor`, até três em paralelo: AUTH e ACES; API, NAV e
-   REDE; DADO, INT e DEP. Passe áreas, nível e arquivos. Sem subagentes, um grupo por vez.
-   Scanner não detecta falta de autorização: ACES é sempre leitura manual.
-4. **Confirme** no código cada achado crítico ou alto.
-5. **Relate:**
+3. **Controls.** Use the `security-auditor` subagent, up to three in parallel: AUTH and ACC; API, WEB and NET; DATA, INT and
+   DEP. Pass areas, level and files. Without subagents, one group at a time. Scanners do not detect missing authorization: ACC
+   is always read manually.
+4. **Confirm** every critical or high finding in the code.
+5. **Report:**
    ```
-   ## Auditoria — [escopo] · nível N
-   ### Achados: N (críticos: X)
-   #### [SEVERIDADE] ID — título
-   - arquivo:linha · Como explorar · Correção · Teste de regressão
-   ### Controles: OK n · FALHA n · EXCEÇÃO n · NÃO SE APLICA n · NÃO VERIFICADO n
-   ### Não verificado
-   [controle, motivo e como verificar]
-   ### Descartados
-   [achado de scanner considerado ruído, e por quê]
+   ## Audit — [scope] · level N
+   ### Findings: N (critical: X)
+   #### [SEVERITY] ID — title
+   - file:line · How to exploit · Fix · Regression test
+   ### Controls: OK n · FAIL n · EXCEPTION n · NOT APPLICABLE n · NOT VERIFIED n
+   ### Not verified
+   [control, reason and how to verify]
+   ### Discarded
+   [scanner finding considered noise, and why]
    ```
 
 ## `--deploy`
 
-O padrão na aplicação inteira, nível 2, mais `references/deploy-checklist.md`. Para os controles que
-dependem do servidor no ar, peça ao usuário para rodar e trazer a saída:
+The default on the whole application, level 2, plus `references/deploy-checklist.md`. For the controls that depend on the running
+server, ask the user to run this and bring the output:
 
 ```
-./scripts/http-check.sh https://endereco-do-usuario --externo
+./scripts/http-check.sh https://user-address --external
 ```
 
-Não rode contra endereço externo por conta própria: você não tem como confirmar de quem é o
-servidor. Contra `http://localhost`, pode. O mesmo vale para o OWASP ZAP (`references/tooling.md`).
+Do not run it against an external address on your own: you cannot confirm who owns the server. Against `http://localhost`, you
+may. The same applies to OWASP ZAP (`references/tooling.md`).
 
-Termine com uma frase: pode publicar, ou não pode e por quê. Há `NÃO VERIFICADO` de nível 1?
-Então a resposta é "não confirmado", com a lista.
+End with one sentence: it can be released, or it cannot and why. Is there a level 1 `NOT VERIFIED`? Then the answer is "not
+confirmed", with the list.
 
-## Depois do relatório
+## After the report
 
-Pergunte o que fazer com cada achado. Ao receber a resposta:
+Ask what to do with each finding. When you get the answer:
 
-- **corrigir:** vira requisito no spec da feature e task em `.spec/board.md`, com teste de
-  regressão citando o REQ e o controle;
-- **aceitar o risco:** linha em "Exceções" de `.spec/security.md`, com motivo, responsável e
-  validade. Achado crítico não se aceita sem essa linha.
+- **fix:** it becomes a requirement in the feature's spec and a task in `.spec/board.md`, with a regression test citing the REQ and
+  the control;
+- **accept the risk:** a line under "Exceptions" in `.spec/security.md`, with reason, owner and expiry date. A critical finding is
+  not accepted without that line.

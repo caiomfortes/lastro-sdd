@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Plano técnico, estratégia de teste e tasks da feature ativa.
+description: Technical plan, test strategy and tasks of the active feature.
 argument-hint: "[NNN]"
 disable-model-invocation: true
 model: opus
@@ -9,90 +9,87 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(gh issue list *)
 
 # /plan
 
-## 1. Leia o mínimo
+## 1. Read the minimum
 
-`.spec/product.md`, `.spec/constitution.md`, `.spec/domain.md` e
-`.spec/features/NNN-*/spec.md`. Nada além disso por enquanto.
+`.spec/product.md`, `.spec/constitution.md`, `.spec/domain.md` and
+`.spec/features/NNN-*/spec.md`. Nothing else for now.
 
-Os `NFR-G-` do produto valem para esta feature mesmo sem aparecer no spec dela. Verifique
-se o plano os respeita — restrição global esquecida no plano é retrabalho garantido.
+The product's `NFR-G-` items apply to this feature even when its spec does not mention them. Check
+that the plan respects them.
 
-Se precisar entender código existente, **delegue ao subagente `explorer`** com uma
-pergunta específica. Não varra o repositório na sessão principal.
+If you need to understand existing code, **delegate to the `explorer` subagent** with a specific
+question. Do not scan the repository in the main session.
 
-## 2. Pense antes de escrever
+## 2. Think before writing
 
-Apresente em texto corrido: componentes, dependências entre eles, contratos que outras
-partes vão consumir, riscos, ordem sugerida e por quê. Pergunte se faz sentido.
-Aguarde aprovação antes de gravar qualquer arquivo.
+Present in running text: components, dependencies between them, contracts that other parts will
+consume, risks, suggested order and why. Ask whether it makes sense.
+Wait for approval before saving any file.
 
-## 3. Estratégia de teste
+## 3. Test strategy
 
-Antes de quebrar em tasks, decida **em que nível** cada requisito é provado, e escreva na
-seção "Estratégia de teste" do `plan.md`:
+Before splitting into tasks, decide **at which level** each requirement is proved, and write it in the
+"Test strategy" section of `plan.md`:
 
-| Nível | Prova | Use para |
+| Level | Proves | Use for |
 |---|---|---|
-| Unidade | uma regra isolada, rápido | regra de negócio, cálculo, validação |
-| Integração | partes reais conversando (banco, API, fila) | contrato, persistência, autorização |
-| Ponta a ponta | o cenário de aceite inteiro | os `CA-` do spec que tocam dinheiro, login ou o caminho principal |
+| Unit | one isolated rule, quickly | business rule, calculation, validation |
+| Integration | real parts working together (database, API, queue) | contract, persistence, authorization |
+| End to end | the whole acceptance scenario | scenarios that touch money, login or the main path |
 
-Regra prática: o máximo em unidade, o necessário em integração, poucos ponta a ponta.
-Autorização (o usuário A não lê o dado de B) é sempre integração: em unidade ela passa
-com mock e falha em produção.
+As much as possible in unit tests, as much as needed in integration, few end to end.
+Authorization (user A cannot read B's data) is always integration: in a unit test it passes with a mock
+and fails in production.
 
-Requisito de segurança tem teste definido aqui, como os demais: use a coluna "Teste" do arquivo
-da área em `.claude/skills/security/references/controles/`. O que só se confirma com a aplicação
-no ar (HTTPS, cabeçalhos, TLS) vai como `http-check` na coluna Observação.
+A security requirement has its test defined here, like the others: use the "Test" column of the area
+file in `.claude/skills/security/references/controls/`. What can only be confirmed with the application
+running (HTTPS, headers, TLS) goes as `http-check` in the notes column.
 
-Se a feature expõe API ou evento consumido por outra parte, escreva o contrato em
-`.spec/features/NNN-*/contracts/` (OpenAPI, JSON Schema, ou um `.md` com exemplos de
-requisição e resposta) e planeje um teste de contrato. Contrato escrito é o que permite
-dividir trabalho entre dois agentes sem quebrar a fronteira.
+If the feature exposes an API or event consumed by another part, write the contract in
+`.spec/features/NNN-*/contracts/` (OpenAPI, JSON Schema, or a `.md` with sample requests and responses)
+and plan a contract test.
 
-## 4. Grave
+## 4. Save
 
-- `plan.md` da feature — abordagem, componentes, contratos, estratégia de teste, riscos, ordem.
-- `tasks.md` da feature — cada task com ID, REQs cobertos, dependências, e se é paralelizável.
+- The feature's `plan.md`: approach, components, contracts, test strategy, risks, order.
+- The feature's `tasks.md`: each task with ID, REQs covered, dependencies and whether it can run in parallel.
 
-Regras de granularidade: uma task cabe numa sessão; infra antes de feature; toda task
-cita pelo menos um REQ. Se uma task não cita nenhum, o spec está incompleto — volte ao `/spec`.
+Granularity rules: a task fits in one session; infrastructure before feature; every task cites at least
+one REQ. If a task cites none, the spec is incomplete: go back to `/spec`.
 
-Marque `sim` na coluna **Paralela** só quando a task não edita nenhum arquivo que outra
-task pendente edita e não depende de contrato ainda não escrito. É o que o `/handoff` usa
-para saber o que pode ir para outro agente ao mesmo tempo.
+Mark the **Parallel** column as `yes` only when the task does not edit any file that another pending task
+edits and does not depend on a contract that is not written yet. `/handoff` uses it to know what can go to
+another agent at the same time.
 
-## 5. Decisões estruturais
+## 5. Structural decisions
 
-Ao desenhar, marque as decisões que atendem às **três** condições de ADR: difícil de
-reverter, teve alternativa séria descartada, e restringe decisões futuras. Registre na
-tabela do `plan.md`.
+While designing, mark the decisions that meet the **three** conditions of an ADR: hard to revert, had a
+serious alternative that was rejected, and constrains future decisions. Record them in the `plan.md` table.
 
-Se houver alguma, diga ao usuário quantas e sugira `/adr` para registrá-las. **Sugira uma
-vez.** Se ele não quiser, siga sem insistir — ADR demais é tão ruim quanto nenhum, porque
-ninguém lê vinte arquivos.
+If there are any, tell the user how many and suggest `/adr` to record them. **Suggest it once.** If they do
+not want it, move on.
 
-Requisito não funcional é a origem mais comum de decisão estrutural. Se o spec tem `NFR`,
-verifique se o plano responde a cada um, e se a resposta foi uma escolha entre alternativas.
+Non-functional requirements are the most common source of structural decisions. If the spec has `NFR` items,
+check that the plan answers each one, and whether the answer was a choice between alternatives.
 
-## 6. Consistência
+## 6. Consistency
 
-Invoque a skill `analyze` e reporte o resultado. Ele confere se todo REQ e NFR virou task, se toda
-task cita requisito, e se algo contradiz a constituição.
+Invoke the `analyze` skill and report the result. It checks that every REQ and NFR became a task, that every
+task cites a requirement, and that nothing contradicts the constitution.
 
-Se houver bloqueio, resolva antes de mandar o usuário para o `/task`.
+If there is a blocker, resolve it before sending the user to `/task`.
 
-## 7. Board e GitHub
+## 7. Board and GitHub
 
-Adicione as tasks prontas em `.spec/board.md`.
+Add the ready tasks to `.spec/board.md`.
 
-GitHub (ver `.spec/profile.md`):
-- `off` — pare aqui.
-- `gh-cli` — gere **um** bloco `gh issue create` por task para o usuário colar de uma vez.
-  Não crie uma issue por vez com confirmação a cada uma: isso multiplica turnos.
-- `mcp` — pergunte uma vez se pode criar todas, e crie em sequência sem reperguntar.
+GitHub (see `.spec/profile.md`):
+- `off`: stop here.
+- `gh-cli`: generate **one** block with a `gh issue create` per task for the user to paste at once.
+  Do not create one issue at a time with a confirmation for each.
+- `mcp`: ask once whether you may create all of them, and create them in sequence without asking again.
 
-Agrupe tasks pequenas e afins numa issue só. Não crie enxame de issues.
+Group small related tasks into a single issue.
 
-Depois de criadas, anote o número da issue ao lado do ID da task em `.spec/board.md`
-(`007-02 · #42`). É o que faz board local, branch, commit e PR falarem a mesma língua.
+Once created, write the issue number next to the task ID in `.spec/board.md` (`007-02 · #42`), so that the
+local board, branch, commit and PR refer to the same thing.

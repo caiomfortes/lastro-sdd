@@ -1,6 +1,6 @@
 ---
 name: budget
-description: Mede o custo fixo de contexto do projeto e aponta o que cortar.
+description: Measures the project's fixed context cost and points out what to cut.
 disable-model-invocation: true
 model: haiku
 allowed-tools: Read, Glob, Grep, Bash(./scripts/ctx-budget.sh *), Bash(wc *)
@@ -9,40 +9,33 @@ disallowed-tools: Edit, Write, NotebookEdit
 
 # /budget
 
-Diagnóstico de consumo. Rode quando as sessões começarem a ficar caras ou lentas.
+Run it when sessions start to get expensive or slow.
 
-## 1. Meça o prefixo fixo
+## 1. Measure the fixed prefix
 
 ```
 ./scripts/ctx-budget.sh
 ```
 
-Ele soma o que é carregado em toda sessão: AGENTS.md, CLAUDE.md, state.md e imports.
+It adds up what is loaded in every session: AGENTS.md, CLAUDE.md, state.md and imports.
 
-Referências: abaixo de 5k tokens é saudável. Acima de 15k, alguma coisa cresceu
-que não devia.
+Below 5k tokens is healthy. Above 15k, something grew that should not have.
 
-## 2. Meça os MCPs
+## 2. Measure the MCP servers
 
-Servidores MCP carregam o schema completo de todas as ferramentas a cada sessão,
-usados ou não. Três servidores podem custar mais que todo o resto do projeto somado.
+Check which ones are connected. For each one, ask: was it used in the last week? If not, disconnect it. If it is used only
+for GitHub, replace it with the `gh` CLI, which costs no schema.
 
-Verifique quais estão ligados. Para cada um, pergunte: foi usado na última semana?
-Se não, desligue. Se o uso for só GitHub, troque por `gh` CLI — custo zero de schema.
-Se precisar manter vários, ative `ENABLE_TOOL_SEARCH` em `.claude/settings.json`,
-que adia o carregamento do schema até a ferramenta ser realmente necessária.
-
-## 3. Procure crescimento
+## 3. Look for growth
 
 ```
 wc -l .spec/*.md .spec/features/*/*.md AGENTS.md CLAUDE.md | sort -n | tail -15
 ```
 
-Qualquer arquivo auto-carregado que cresceu desde a última medição é o problema.
-`state.md` acima de 40 linhas, `board.md` com tasks concluídas, feature acima de
-200 linhas: tudo isso é sintoma de que o `/close` não está podando.
+Look for automatically loaded files that grew: `state.md` above 40 lines, `board.md` with finished tasks, a feature above 200
+lines. They indicate that `/close` is not pruning.
 
-## 4. Relate
+## 4. Report
 
-Uma tabela: item, custo estimado, veredito (manter / podar / mover para archive / desligar).
-Proponha os cortes. Não execute sem aprovação.
+One table: item, estimated cost, verdict (keep / prune / move to archive / disconnect).
+Propose the cuts. Do not execute without approval.

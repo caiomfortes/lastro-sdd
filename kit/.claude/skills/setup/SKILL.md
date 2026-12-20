@@ -1,39 +1,39 @@
 ---
 name: setup
-description: "Configura ou reconfigura o fluxo SDD no projeto conversando com o usuário: detecta a stack, escreve o produto e aplica os modos. Use quando .spec/profile.md ainda não estiver preenchido."
+description: "Configures or reconfigures the SDD flow in the project by talking to the user: detects the stack, writes the product document and applies the modes. Use when .spec/profile.md has not been filled in yet."
 model: sonnet
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./scripts/verify.sh *), Bash(git status *), Bash(gh auth status *), Bash(ls *), Bash(find *)
 ---
 
 # /setup
 
-Você configura o fluxo **fazendo o trabalho**, não explicando como fazer. O usuário
-responde perguntas; você edita os arquivos, cria o que falta e confirma o que funcionou.
+You configure the flow by **doing the work**, not by explaining how to do it. The user
+answers questions; you edit the files, create what is missing and confirm what worked.
 
-Se `.spec/profile.md` estiver preenchido, este comando é reconfiguração: mostre o estado
-atual antes de perguntar qualquer coisa, e mexa só no que o usuário quiser mudar.
+If `.spec/profile.md` is already filled in, this is a reconfiguration: show the current
+state before asking anything, and change only what the user wants to change.
 
-## 0. Arquivos `.sdd-novo`
+## 0. `.sdd-new` files
 
-O instalador nunca sobrescreve arquivo do projeto: quando já existia um `CLAUDE.md`,
-`AGENTS.md` ou workflow com o mesmo nome, ele deixou a versão do fluxo ao lado, como
-`<arquivo>.sdd-novo`. Procure:
+The installer never overwrites a project file. When a `CLAUDE.md`, `AGENTS.md` or workflow
+with the same name already existed, it left the flow's version next to it, as
+`<file>.sdd-new` (`.sdd-novo` in older versions). Look for them:
 
 ```
-find . -name '*.sdd-novo' -not -path './node_modules/*'
+find . \( -name '*.sdd-new' -o -name '*.sdd-novo' \) -not -path './node_modules/*'
 ```
 
-Para cada um: mostre ao usuário o que o arquivo antigo tem que o novo não tem (regras do
-projeto, comandos, convenções), proponha a junção — o conteúdo do projeto entra no
-`AGENTS.md` novo se for regra para qualquer agente, ou no `CLAUDE.md` novo se for
-específico do Claude — e só grave depois do "pode". Ao final, apague o `.sdd-novo`.
+For each one: show the user what the old file has that the new one does not (project rules,
+commands, conventions) and propose the merge. Project content goes into the new `AGENTS.md`
+if it is a rule for any agent, or into the new `CLAUDE.md` if it is specific to Claude. Save
+only after the user agrees. At the end, delete the `.sdd-new` file.
 
-O `AGENTS.md` continua com teto de 100 linhas. Regra antiga que não cabe vai para
-`.spec/constitution.md` (se for técnica) ou é descartada com o usuário sabendo.
+`AGENTS.md` keeps its 100-line limit. An old rule that does not fit goes to
+`.spec/constitution.md` (if technical) or is dropped with the user's knowledge.
 
-## 1. Descubra sozinho o que der
+## 1. Find out what you can on your own
 
-Antes de perguntar, olhe. Perguntar o que está escrito no repositório irrita.
+Look before asking. Do not ask for what is written in the repository.
 
 ```
 ls -a
@@ -43,165 +43,160 @@ gh auth status 2>/dev/null | head -3
 git log --oneline 2>/dev/null | wc -l
 ```
 
-Você já sabe stack, gerenciador de pacotes, se há Git, se o `gh` está autenticado e **que
-tipo de projeto é este**:
+You now know the stack, the package manager, whether there is Git, whether `gh` is
+authenticated and **what kind of project this is**:
 
-- **Novo** — quase nenhum código e nenhum commit relevante.
-- **Existente, sem o fluxo** — código e histórico, mas `.spec/features/` vazio. É o caso de
-  um repositório baixado do GitHub. Use o caminho "Projeto existente" do passo 3.
-- **Existente, com features** — `.spec/features/` já tem specs.
+- **New:** almost no code and no relevant commits.
+- **Existing, without the flow:** code and history, but `.spec/features/` is empty. This is the
+  case of a repository cloned from GitHub. Use the "Existing project" path in step 3.
+- **Existing, with features:** `.spec/features/` already has specs.
 
-## 2. Pergunte o que não dá para descobrir
+## 2. Ask what cannot be discovered
 
-Uma rodada só, agrupada. Não faça entrevista de dez turnos.
+One round only, grouped. Do not run a ten-turn interview.
 
-1. **Sozinho ou em equipe?**
-2. **Vai usar outro programa de IA junto?** (Codex, Copilot, Cursor, Gemini, Aider)
-3. **Modo didático?** Explicações extras no resumo de cada task.
-4. **Há dado pessoal, pagamento, saúde ou área administrativa?** Se sim, o nível em
-   `.spec/security.md` é 2; se não, 1. Preencha as tabelas do arquivo com o que já souber e deixe
-   o resto para o `/spec` de cada feature.
-5. Confirme o que você detectou: "vi Django e pytest, os testes rodam com `manage.py test`,
-   certo?"
+1. **Language of the project files?** `.spec/lang` holds `en` or `pt-BR`. Confirm only if the user
+   writes in a language other than the recorded one.
+2. **Alone or in a team?**
+3. **Will another AI program be used as well?** (Codex, Copilot, Cursor, Gemini, Aider)
+4. **Teaching mode?** Extra explanations in each task summary.
+5. **Is there personal data, payment, health data or an admin area?** If so, the level in
+   `.spec/security.md` is 2; otherwise, 1. Fill in the tables of that file with what you already
+   know and leave the rest to the `/spec` of each feature.
+6. Confirm what you detected: "I see Django and pytest, and the tests run with `manage.py test`.
+   Is that right?"
 
-Não pergunte aqui o que é o projeto — isso é o passo 3, e merece mais espaço.
+Do not ask here what the project is. That is step 3, and it deserves more room.
 
-## 3. Escreva o `product.md`
+## 3. Write `product.md`
 
-`.spec/product.md` é o documento que responde "o que é isto?" para uma pessoa. Sem ele,
-alguém abrindo o repositório vê sete pastas numeradas e não entende o produto.
+`.spec/product.md` answers "what is this?" for a person. Without it, someone who opens the
+repository sees numbered folders and does not understand the product.
 
-### Projeto novo
+### New project
 
-Entreviste. Uma pergunta por vez aqui — este é o único lugar do fluxo onde vale ir devagar,
-porque é a base de tudo que vem depois.
+Interview the user, one question at a time. This is the only place in the flow where going
+slowly pays off, because everything else is built on it.
 
-1. Que problema existe hoje, e para quem? **Peça o problema sem a solução.** Se a pessoa
-   só souber descrever a solução, insista uma vez: descrever o problema é o que revela se
-   ele foi entendido.
-2. O que o sistema vai fazer, em linguagem de usuário?
-3. Quem vai usar? Para cada um: o que quer, e o que **nunca** deveria conseguir fazer.
-   A segunda parte vira regra de autorização depois e quase ninguém escreve.
-4. Conte o caminho completo de alguém usando isso, do início ao fim.
-5. O que você decidiu **não** fazer?
-6. Restrições: prazo, público, dispositivo, idioma, conformidade (LGPD)?
-7. Restrição global de desempenho, volume, disponibilidade ou acessibilidade? Vira `NFR-G-`.
-8. Como você vai saber que deu certo?
+1. What problem exists today, and for whom? **Ask for the problem without the solution.** If the
+   person can only describe the solution, insist once.
+2. What will the system do, in the user's language?
+3. Who will use it? For each one: what they want, and what they should **never** be able to do.
+   The second part becomes an authorization rule later.
+4. Describe the complete path of someone using it, from start to finish.
+5. What did you decide **not** to do?
+6. Constraints: deadline, audience, device, language, compliance (GDPR, LGPD)?
+7. Global constraints on performance, volume, availability or accessibility? They become `NFR-G-`.
+8. How will you know it worked?
 
-Escreva em **prosa**, não em tópicos secos. Só os NFR globais viram tabela.
+Write in **prose**. Only the global NFRs become a table.
 
-### Projeto existente, sem o fluxo (adoção)
+### Existing project, without the flow (adoption)
 
-O código já é a fonte de verdade do que o sistema faz. O erro clássico aqui é tentar
-escrever spec retroativo de tudo: dias de trabalho para documentar o que já funciona e
-ninguém vai mexer. Faça o mínimo que dá orientação, e deixe o resto para quando a feature
-for tocada.
+The code is already the source of truth about what the system does. Do not write retroactive
+specs for everything: it takes days to document what already works and nobody will touch. Do
+the minimum that gives orientation, and leave the rest for when a feature is changed.
 
-1. **Mapeie por fora.** Delegue ao subagente `explorer`, com perguntas estreitas, uma por
-   vez: "quais são os pontos de entrada (rotas, telas, comandos)?", "quais são as entidades
-   persistidas?", "como os testes rodam e onde ficam?". Não varra o repositório na sessão
-   principal.
-2. **Rascunhe `product.md`** a partir do README, das rotas e das entidades. Marque com
-   `[CONFIRMAR]` tudo que for dedução.
-3. **Rascunhe `constitution.md`** com as convenções que o código **já segue** (framework,
-   padrão de pastas, biblioteca de teste, estilo de erro). Constituição de projeto existente
-   descreve, não inventa: regra que o código atual viola vira pergunta, não princípio.
-4. **Rascunhe `domain.md`** com as entidades e os nomes que o código usa.
-5. **Índice de features** em `.spec/features/README.md`: uma linha por capacidade
-   existente, status `entregue`, sem pasta e sem EARS. A pasta nasce quando alguém for
-   mexer naquela capacidade — aí o `/spec` escreve os REQs do que vai mudar.
-6. **Rode o `verify.sh`.** Projeto existente quase sempre sai vermelho ou parcial na
-   primeira vez. Isso é diagnóstico, não tarefa sua agora: registre em `state.md`.
+1. **Map from the outside.** Delegate to the `explorer` subagent, with narrow questions, one at a
+   time: "what are the entry points (routes, screens, commands)?", "what are the persisted
+   entities?", "how do the tests run and where are they?". Do not scan the repository in the main
+   session.
+2. **Draft `product.md`** from the README, the routes and the entities. Mark everything you
+   deduced with `[CONFIRM]`.
+3. **Draft `constitution.md`** with the conventions the code **already follows** (framework,
+   folder structure, test library, error style). The constitution of an existing project
+   describes; it does not invent. A rule the current code breaks becomes a question.
+4. **Draft `domain.md`** with the entities and the names the code uses.
+5. **Feature index** in `.spec/features/README.md`: one line per existing capability, status
+   `delivered`, no folder and no EARS. The folder is created when someone changes that
+   capability, and `/spec` then writes the REQs of what will change.
+6. **Run `verify.sh`.** An existing project is often red or partial the first time. That is a
+   diagnosis, not a task for you now: record it in `state.md`.
 
-Mostre os rascunhos e peça correção antes de gravar. Este é o momento de maior risco de
-o fluxo nascer com informação errada — e tudo depois confia nesses arquivos.
+Show the drafts and ask for corrections before saving. Everything later relies on these files.
 
-### Projeto que já tem features
+### Project that already has features
 
-Ofereça um rascunho em vez de entrevista do zero — é bem mais fácil corrigir que escrever:
+Offer a draft instead of an interview from scratch:
 
-> Posso ler os specs das features existentes e propor um rascunho do `product.md`.
-> Você corrige o que estiver errado. Quer?
+> I can read the specs of the existing features and propose a draft of `product.md`.
+> You correct what is wrong. Shall I?
 
-Se aceitar: leia `.spec/features/README.md` e os specs, e **infira** problema, atores,
-jornadas e escopo. Marque com `[CONFIRMAR]` tudo que você deduziu em vez de ler
-explicitamente. Não invente critério de sucesso nem restrição de negócio — pergunte.
+If accepted: read `.spec/features/README.md` and the specs, and **infer** problem, actors,
+journeys and scope. Mark with `[CONFIRM]` everything you deduced instead of reading it
+explicitly. Do not invent success criteria or business constraints: ask.
 
-Ao final, agrupe o índice de features por jornada.
+At the end, group the feature index by journey.
 
-## 4. Aplique os modos
+## 4. Apply the modes
 
-Cada resposta vira configuração real. **Você faz, não instrui.**
+Each answer becomes real configuration. **You do it; you do not instruct.**
 
-### Solo (padrão)
+### Solo (default)
 
-Nada a fazer além de marcar em `.spec/profile.md`.
+Nothing to do besides recording it in `.spec/profile.md`.
 
-### Equipe
+### Team
 
-- Marque `Modo: equipe` em `.spec/profile.md`.
-- Crie `SESSION.local.md` a partir do modelo abaixo e acrescente ao `.gitignore`.
-- Reescreva `.spec/state.md` deixando só o que é do projeto: feature ativa, decisões
-  vivas, bloqueios. O "onde eu parei" migra para o arquivo local de cada pessoa.
-- Crie `.github/CODEOWNERS` se não existir, e pergunte quem revisa o quê.
-- Explique em três linhas o que o usuário precisa fazer **no GitHub**, porque você não
-  consegue: exigir CI verde e uma aprovação antes do merge na main.
-- A partir daqui, IDs de feature e task vêm do número da issue, para não colidirem.
+- Set collaboration to `team` in `.spec/profile.md`.
+- Create `SESSION.local.md` from the model below and add it to `.gitignore`.
+- Rewrite `.spec/state.md`, keeping only what belongs to the project: active feature, live
+  decisions, blockers. "Where I stopped" moves to each person's local file.
+- Create `.github/CODEOWNERS` if it does not exist, and ask who reviews what.
+- Explain in three lines what the user has to do **on GitHub**, because you cannot: require a
+  green CI and one approval before merging into main.
+- From here on, feature and task IDs come from the issue number, so they do not collide.
 
 ```markdown
-# Sessão local — [seu nome]
+# Local session — [your name]
 
-> Não versionado. Estado pessoal. O que é do projeto vai em .spec/state.md.
+> Not versioned. Personal state. What belongs to the project goes in .spec/state.md.
 
-- **Onde eu parei:**
-- **Minha task ativa:**
-- **Dúvidas para levar ao time:**
+- **Where I stopped:**
+- **My active task:**
+- **Questions for the team:**
 ```
 
-### Multi-agente
+### Multi-agent
 
-- Preencha a tabela de agentes em `.spec/profile.md` com papel e escopo de arquivos de cada um.
-- Confirme que `AGENTS.md` existe e que `CLAUDE.md` começa com `@AGENTS.md`.
-- Confirme que `.agents/skills` existe e aponta para `.claude/skills` (`ls -la .agents/`).
-  É por ele que o Codex enxerga as mesmas skills (`$spec`, `$task`…). Se o projeto for
-  usado no Windows sem suporte a link simbólico, avise: lá a pasta precisa ser copiada.
-- Indique o guia "Multi-agente" da documentação do fluxo.
-- Se o usuário respondeu que **não** vai usar, não remova nada — `.agents/` e `/handoff`
-  ficam inertes e não custam contexto. Só diga que estão lá quando quiser.
+- Fill in the agents table in `.spec/profile.md` with the role and file scope of each one.
+- Confirm that `AGENTS.md` exists and that `CLAUDE.md` starts with `@AGENTS.md`.
+- Confirm that `.agents/skills` exists and points to `.claude/skills` (`ls -la .agents/`).
+  Codex finds the same skills through it (`$spec`, `$task`…). If the project is used on Windows
+  without symbolic link support, warn the user: there the folder has to be copied.
+- Point to the "Multi-agent" guide in the flow documentation.
+- If the user answered that they will **not** use it, remove nothing: `.agents/` and `/handoff`
+  stay inactive and cost no context.
 
-### Modo didático
+### Teaching mode
 
-Marque em `.spec/profile.md`. Isso acrescenta ao **fim** do resumo de cada task um bloco
-"termos novos" e um roteiro de teste manual. Não muda o corpo das respostas — explicação
-espalhada custa caro e é pior de consultar depois.
+Record it in `.spec/profile.md`. It adds a "new terms" block and a manual test script to the
+**end** of each task summary. It does not change the body of the answers.
 
-## 5. Verifique de verdade
+## 5. Verify for real
 
 ```
 ./scripts/verify.sh
 ```
 
-O script detecta a stack sozinho. Três desfechos:
+The script detects the stack on its own. Three outcomes:
 
-- **Verde** — pronto. Diga o que ele rodou.
-- **Nenhuma verificação executada** — stack incomum ou ferramentas ausentes. Preencha a
-  tabela de comandos em `.spec/profile.md` e o arquivo `.spec/verify.local.sh` (linhas `step "nome" comando`). Rode de novo.
-- **Vermelho** — o projeto já tem problema antes de você mexer. Reporte e pergunte se
-  deve tratar agora ou registrar como task.
+- **Green:** done. Say what it ran.
+- **No checks executed:** unusual stack or missing tools. Fill in the commands table in
+  `.spec/profile.md` and the file `.spec/verify.local.sh` (lines of `step "name" command`). Run it again.
+- **Red:** the project already had a problem before you touched it. Report it and ask whether
+  to handle it now or record it as a task.
 
-Não declare a configuração concluída sem o script rodando. Sem ele, nada no fluxo é
-verificável e você volta a pedir que o usuário confie na sua palavra.
+Do not declare the configuration finished without the script running.
 
 ### CI
 
-Abra `.github/workflows/ci.yml` e **descomente você mesmo** o bloco da stack detectada
-(versão da linguagem e comando de instalação). O CI roda o mesmo `verify.sh`; com o bloco
-comentado, ele não instala nada e falha no primeiro PR — e o usuário aprende a ignorar o
-vermelho, que é o pior resultado possível.
+Open `.github/workflows/ci.yml` and **uncomment the block yourself** for the detected stack
+(language version and install command). The CI runs the same `verify.sh`; with the block
+commented out it installs nothing and fails on the first PR.
 
-## 6. Feche
+## 6. Close
 
-Resumo de até 8 linhas: o que foi configurado, o que o `verify.sh` rodou, o que ficou
-pendente para o usuário fazer fora daqui (GitHub, instalação de ferramenta, branch
-protection exigindo os checks `CI` e `Segurança`). Depois
-proponha `/spec`.
+Summary in up to 8 lines: what was configured, what `verify.sh` ran, and what is left for the
+user to do elsewhere (GitHub, tool installation, branch protection requiring the CI and
+security checks). Then propose `/spec`.

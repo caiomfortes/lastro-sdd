@@ -1,7 +1,7 @@
 ---
 name: adr
-description: Registra uma decisão de arquitetura (ADR) com alternativas descartadas e consequências.
-argument-hint: "[decisão]"
+description: Records an architecture decision (ADR) with rejected alternatives and consequences.
+argument-hint: "[decision]"
 disable-model-invocation: true
 model: sonnet
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git log *)
@@ -9,77 +9,64 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git log *)
 
 # /adr
 
-Registra uma **decisão de arquitetura** — contexto, alternativas consideradas, escolha e
-consequências — em `docs/adr/NNNN-titulo.md`.
+Records an **architecture decision** (context, alternatives considered, choice and consequences) in
+`docs/adr/NNNN-title.md`.
 
-Isto existe por um motivo específico: **o código registra o que foi escolhido, nunca o que
-foi rejeitado.** Dois anos depois, alguém olha um acoplamento estranho e não tem como saber
-se foi descuido ou se as três alternativas óbvias foram avaliadas e falharam. Essa
-informação não está em lugar nenhum além da cabeça de quem decidiu, e por isso é a única
-coisa deste fluxo que precisa ser capturada no momento.
+**The code records what was chosen, never what was rejected.** Two years later, someone looking at an odd
+coupling cannot know whether it was carelessness or whether the obvious alternatives were evaluated and failed.
+That information has to be captured at the moment of the decision.
 
-## Quando isto vale a pena
+## When it is worth it
 
-Uma decisão é estrutural quando atende às **três** condições:
+A decision is structural when it meets the **three** conditions:
 
-1. **Difícil de reverter** — mudar depois custa dias, não minutos.
-2. **Teve alternativa séria descartada** — havia outro caminho defensável.
-3. **Restringe decisões futuras** — outras escolhas passam a depender desta.
+1. **Hard to revert:** changing it later costs days, not minutes.
+2. **Had a serious alternative that was rejected:** there was another defensible path.
+3. **Constrains future decisions:** other choices now depend on this one.
 
-Se falta uma das três, não é ADR. Escolher o nome de uma variável, adotar o padrão que o
-framework já impõe, ou usar a biblioteca que o projeto inteiro já usa: nada disso é ADR.
+If one of the three is missing, it is not an ADR. Naming a variable, adopting the pattern the framework already
+imposes or using the library the whole project already uses: none of these is an ADR.
 
-Escrever ADR demais é tão ruim quanto não escrever nenhum — ninguém lê vinte arquivos, e
-o valor da pasta cai a zero.
+## Flow
 
-## Fluxo
+### 1. Find out the decision
 
-### 1. Descubra a decisão
+If the user called `/adr` with no argument, ask which decision. If it came from your suggestion in `/plan` or
+`/task`, you already know.
 
-Se o usuário chamou `/adr` sem argumento, pergunte qual decisão. Se veio de uma sugestão
-sua no `/plan` ou no `/task`, você já sabe.
+Confirm the three conditions before writing. If any fails, say so and propose recording one line in
+`.spec/archive/decisions.md` instead.
 
-Confirme as três condições antes de escrever. Se alguma falhar, diga isso e proponha
-registrar em `.spec/archive/decisions.md` como uma linha, que é mais barato e suficiente.
+### 2. Interview
 
-### 2. Entreviste
+Ask, in one round:
 
-Você não sabe o que passou pela cabeça do usuário. Pergunte, em uma rodada:
+1. What problem forced this decision?
+2. What other paths did you consider? Why did you reject each one?
+3. What does this choice make harder from now on?
 
-1. Que problema forçou essa decisão?
-2. Que outros caminhos você considerou? Por que descartou cada um?
-3. O que essa escolha torna mais difícil daqui para frente?
+The third is the most important and the least answered. Insist once.
 
-A terceira é a que mais importa e a que as pessoas menos respondem. Insista uma vez: toda
-decisão de arquitetura fecha alguma porta, e nomear qual porta é o valor inteiro do
-documento.
+### 3. Write
 
-### 3. Escreva
+Sequential four-digit number, from the highest one in `docs/adr/`. Use `docs/adr/TEMPLATE.md`.
 
-Numeração sequencial de quatro dígitos, pelo maior número existente em `docs/adr/`.
-Use `docs/adr/TEMPLATE.md`.
+- **Include the bad consequences.** An ADR that lists only benefits is not a record.
+- **Give the real reason for rejecting each alternative.** "I did not like it" is not enough; "it would require
+  keeping two databases in sync" is.
+- Short text. One page.
 
-Regras de escrita:
+### 4. Link it
 
-- **Consequências incluem as ruins.** ADR que só lista benefício é propaganda, não registro.
-- **Alternativas com motivo real do descarte.** "Não gostei" não serve; "exigiria manter
-  dois bancos em sincronia" serve.
-- Texto curto. Uma página. Ninguém lê ADR de cinco páginas.
+Cite the feature and the REQs or NFRs affected. If the decision came from a non-functional requirement, say which.
 
-### 4. Ligue ao resto
+Add a line to the index `docs/adr/README.md`.
 
-Cite a feature e os REQ ou NFR afetados. Se a decisão veio de um requisito não funcional,
-diga qual — é o caso mais comum e o mais útil de rastrear.
+## Changing your mind later
 
-Acrescente uma linha ao índice `docs/adr/README.md`.
+An ADR is not deleted or edited. Mark it as `Superseded by NNNN` and write a new one.
 
-## Mudar de ideia depois
+## Cost
 
-ADR não se apaga e não se edita. Marca-se como `Substituída por NNNN` e escreve-se uma
-nova. O histórico da decisão é o ponto: saber que já se tentou o outro caminho vale tanto
-quanto saber qual foi escolhido.
-
-## Custo
-
-`docs/adr/` **nunca** entra no contexto automático. É lido só quando alguém cita um ADR
-por caminho, ou quando o `/docs` monta o documento de arquitetura.
+`docs/adr/` is **never** loaded automatically. It is read only when someone cites an ADR by path, or when `/docs`
+builds the architecture document.

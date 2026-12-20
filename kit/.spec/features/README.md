@@ -1,25 +1,23 @@
-# Índice de features
+# Feature index
 
-> Agrupado por **jornada**, não em lista plana. Uma lista de pastas numeradas não responde
-> "essas features são do quê?" — o agrupamento responde.
-> As jornadas estão descritas em `.spec/product.md`.
+> Grouped by **journey**, not as a flat list. The journeys are described in `.spec/product.md`.
 >
-> Este índice é a única coisa lida por padrão. Cada feature vive em seu diretório e só é
-> carregada quando é a feature ativa. É isso que faz o custo de contexto crescer com o
-> tamanho da FEATURE, não do PROJETO.
+> This index is the only thing read by default. Each feature lives in its own folder and is loaded
+> only when it is the active one. This makes the context cost grow with the size of the FEATURE, not
+> of the PROJECT.
 
-## Jornada: [nome]
+## Journey: [name]
 
-| ID | Feature | Status | REQs | O que faz |
+| ID | Feature | Status | REQs | What it does |
 |---|---|---|---|---|
 | — | — | — | — | — |
 
-## Transversal
+## Cross-cutting
 
-> Features que não pertencem a uma jornada só: autenticação, configurações, infraestrutura.
+> Features that do not belong to a single journey: authentication, settings, infrastructure.
 
-| ID | Feature | Status | REQs | O que faz |
+| ID | Feature | Status | REQs | What it does |
 |---|---|---|---|---|
 | — | — | — | — | — |
 
-Status: `spec` · `planejada` · `em andamento` · `entregue` · `arquivada`
+Status: `spec` · `planned` · `in progress` · `delivered` · `archived`

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Empacota uma task para outro agente de IA executar, ou revisa o retorno.
+description: Packages a task for another AI agent to execute, or reviews what came back.
 argument-hint: "NNN-NN | --review NNN-NN"
 disable-model-invocation: true
 model: sonnet
@@ -9,49 +9,41 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git diff *), Bash(git log *),
 
 # /handoff
 
-Passar trabalho para outro agente (Codex, Cursor, Gemini, Aider) é a forma mais direta
-de preservar limite do Claude: a implementação mecânica sai da sua cota, e você fica
-com spec, arquitetura e revisão — onde o modelo forte rende mais.
+Passes work to another agent (Codex, Cursor, Gemini, Aider). The mechanical implementation leaves your quota, and you
+keep spec, architecture and review.
 
-## Enviar — `/handoff NNN-01`
+## Send: `/handoff NNN-01`
 
-1. Confirme que a task tem REQs citados e critérios verificáveis. Sem isso, o outro
-   agente vai improvisar, e improviso volta como retrabalho.
-2. Escreva `.agents/handoff/NNN-01.md` a partir de `.agents/handoff/TEMPLATE.md`.
-   O arquivo é auto-contido: quem lê não precisa da sua conversa.
-3. Marque o dono da task em `.spec/board.md` com o nome do outro agente. A partir daí,
-   você não toca nos arquivos listados no escopo dela.
-4. Se Git estiver ativo, instrua o usuário a criar uma worktree isolada:
+1. Confirm that the task cites REQs and has verifiable criteria. Without them, the other agent will improvise.
+2. Write `.agents/handoff/NNN-01.md` from `.agents/handoff/TEMPLATE.md`. The file is self-contained: the reader does not
+   need your conversation.
+3. Set the task owner in `.spec/board.md` to the other agent's name. From then on, you do not touch the files in its
+   scope.
+4. If Git is active, instruct the user to create an isolated worktree:
    ```
    git worktree add ../proj-NNN-01 -b task/NNN-01
    ```
-   Worktree separada é o que evita dois agentes escrevendo o mesmo arquivo.
-5. Informe ao usuário o comando de partida do outro agente, apontando para o handoff:
-   `"Leia AGENTS.md e .agents/handoff/NNN-01.md e implemente. Não saia do escopo listado."`
-   No Codex, as skills do fluxo estão disponíveis pela pasta `.agents/skills`, então dá
-   para ser mais curto: `"$task NNN-01 — siga .agents/handoff/NNN-01.md"`.
+   It prevents two agents from writing to the same file.
+5. Give the user the starting command for the other agent, pointing to the handoff:
+   `"Read AGENTS.md and .agents/handoff/NNN-01.md and implement it. Do not leave the listed scope."`
+   In Codex, the flow's skills are available through `.agents/skills`, so it can be shorter:
+   `"$task NNN-01 — follow .agents/handoff/NNN-01.md"`.
 
-Só faça handoff de task marcada como **Paralela: sim** em `tasks.md` se houver outra task
-em andamento ao mesmo tempo. Task não paralelizável pode ser delegada, mas sozinha.
+If another task is in progress at the same time, hand off only a task marked as **Parallel: yes** in `tasks.md`.
 
-## Receber — `/handoff --review NNN-01`
+## Receive: `/handoff --review NNN-01`
 
-1. Leia o campo *Resultado* de `.agents/handoff/NNN-01.md` e o diff da branch.
-   **Não** leia a conversa do outro agente. O diff e o spec bastam.
-2. Revise contra os REQs, não contra o seu gosto. Você não escreveu esse código —
-   essa é exatamente a vantagem, use-a.
-3. Rode `./scripts/req-trace.sh NNN` na branch e dispare o subagente `reviewer` sobre o
-   diff. Código vindo de outro agente pede o `/review --deep`: inclua a skill `security`.
-4. Devolva achados como lista numerada e acionável, para o outro agente corrigir.
-   Correção estreita feita por quem escreveu sai mais barata que reescrita por você.
-5. Aprovado: libere o dono no board e siga para o merge.
+1. Read the *Result* field of `.agents/handoff/NNN-01.md` and the branch diff. Do **not** read the other agent's
+   conversation.
+2. Review against the REQs, not against your taste.
+3. Run `./scripts/req-trace.sh NNN` on the branch and launch the `reviewer` subagent on the diff. Code coming from another
+   agent calls for `/review --deep`.
+4. Return findings as a numbered, actionable list for the other agent to fix.
+5. Approved: release the owner on the board and proceed to the merge.
 
-## Divisão que funciona
+## How to divide
 
-- Paralelize **decisões e componentes independentes**. Nunca paralelize um build
-  acoplado arquivo a arquivo.
-- "Claude faz o frontend, o outro faz o backend" parece limpo e não é: a fronteira é
-  cheia de contrato compartilhado. Divida por componente com contrato escrito, ou
-  por papel (um implementa, o outro revisa).
-- Revisão cruzada entre agentes diferentes é o padrão de maior retorno de todos:
-  nenhum agente valida o próprio código no mesmo contexto.
+- Parallelize **independent decisions and components**. Never parallelize a build that is coupled file by file.
+- "Claude does the frontend, the other does the backend" fails at the boundary, which is full of shared contracts. Divide by
+  component with a written contract, or by role (one implements, the other reviews).
+- Cross-review between different agents is the most valuable pattern: no agent validates its own code in the same context.

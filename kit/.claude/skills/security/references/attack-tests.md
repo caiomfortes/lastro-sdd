@@ -1,31 +1,30 @@
-# Testes de ataque
+# Attack tests
 
-Escreva como testes normais do projeto. Cada arquivo de `controles/` traz, na coluna "Teste", o
-resultado esperado do controle. Nome: REQ da feature, se houver, e o ID do controle.
+Write them as normal project tests. Each file in `controls/` has, in the "Test" column, the expected result of the control. Name: the feature's REQ, if
+there is one, and the control ID.
 
 ```
-test_f007_req_021_aces_01_pedido_de_outro_usuario_retorna_404
-test_sec_api_07_login_bloqueia_apos_limite
+test_f007_req_021_acc_01_order_of_another_user_returns_404
+test_sec_api_07_login_blocks_after_limit
 ```
 
-## Conjunto mínimo por tipo de rota
+## Minimum set per type of route
 
-| Rota | Testes |
+| Route | Tests |
 |---|---|
-| Qualquer rota protegida | sem token; token expirado; token adulterado (AUTH-04, AUTH-07) |
-| Recebe ID | usuário A com recurso de B, em GET, PUT, PATCH e DELETE (ACES-01, ACES-04) |
-| Administrativa | usuário comum (ACES-03) |
-| Cria ou altera | campo privilegiado no corpo; preço ou dono alterado (ACES-05, NAV-01) |
-| Aceita texto | aspas, `{"$ne": null}`, `../`, `<img onerror>` (API-05, API-06, NAV-04) |
-| Login, recuperação, cadastro | repetição até 429; resposta igual para conta inexistente (API-07, AUTH-03) |
-| Lista | `limit` excessivo; itens de outra organização (API-08, ACES-09) |
-| Upload | conteúdo diferente da extensão; tamanho acima do limite (API-10) |
-| Webhook | sem assinatura; assinatura errada; evento repetido (INT-02, INT-03) |
-| Recebe URL | `localhost`, `169.254.169.254`, redirecionamento para IP interno (INT-05) |
-| Paga, resgata ou reserva | duas requisições simultâneas; etapa pulada (API-12, API-13) |
-| Usa cookie de sessão | POST com outra origem (NAV-05) |
+| Any protected route | no token; expired token; tampered token (AUTH-04, AUTH-07) |
+| Receives an ID | user A with B's resource, in GET, PUT, PATCH and DELETE (ACC-01, ACC-04) |
+| Administrative | regular user (ACC-03) |
+| Creates or changes | privileged field in the body; changed price or owner (ACC-05, WEB-01) |
+| Accepts text | quotes, `{"$ne": null}`, `../`, `<img onerror>` (API-05, API-06, WEB-04) |
+| Login, recovery, sign-up | repetition until 429; same response for a nonexistent account (API-07, AUTH-03) |
+| List | excessive `limit`; items of another organization (API-08, ACC-09) |
+| Upload | content different from the extension; size above the limit (API-10) |
+| Webhook | no signature; wrong signature; repeated event (INT-02, INT-03) |
+| Receives a URL | `localhost`, `169.254.169.254`, redirect to an internal IP (INT-05) |
+| Pays, redeems or reserves | two simultaneous requests; skipped step (API-12, API-13) |
+| Uses a session cookie | POST with another origin (WEB-05) |
 
-Autorização se testa em integração, com banco e middleware reais. Com mock, o teste passa mesmo
-quando a verificação não existe.
+Test authorization in integration, with real database and middleware. With a mock, the test passes even when the check does not exist.
 
-Estes testes rodam só contra o ambiente local ou de teste do próprio projeto.
+These tests run only against the project's own local or test environment.

@@ -1,27 +1,30 @@
-# Como contribuir
+# Contributing
 
-Abra uma issue antes de uma mudança grande, com o problema que você encontrou e um exemplo.
+Open an issue before a large change, with the problem you found and an example. Issues and PRs may be in English or Portuguese.
 
-## Onde mexer
+## Where to change
 
-| Para mudar | Edite |
+| To change | Edit |
 |---|---|
-| um comando | `kit/.claude/skills/<nome>/SKILL.md` |
-| um subagente | `kit/.claude/agents/<nome>.md` |
-| um script | `kit/scripts/` |
-| a documentação | `docs/guia/` ou `kit/docs/lastro/` |
+| a command | `kit/.claude/skills/<name>/SKILL.md` (English only) |
+| a subagent | `kit/.claude/agents/<name>.md` (English only) |
+| a script | `kit/scripts/`; each message has both languages: `m "English" "Português"` |
+| a project template | `kit/` and the same path in `i18n/pt-BR/kit/` |
+| the documentation | `docs/guide/` and `docs/pt-BR/guide/`, or `kit/docs/lastro/` and its translation |
 
-## Antes do PR
+If you do not speak one of the languages, write the one you know and say so in the PR.
 
-1. Instale numa pasta de teste: `mkdir /tmp/teste && ./instalar.sh /tmp/teste`.
-2. Execute o comando ou script que você alterou.
-3. Registre no `CHANGELOG.md` o que mudou **e por quê**.
+## Before the PR
 
-## Critérios
+1. Install in a test folder: `mkdir /tmp/test && ./install.sh /tmp/test`.
+2. Run the command or script you changed.
+3. Record in `CHANGELOG.md` what changed **and why**.
 
-- `AGENTS.md` tem teto de 100 linhas, e `CLAUDE.md`, de 30. Eles são carregados em toda sessão.
-- `kit/` não pode ter `README.md`: ele sobrescreveria o do projeto.
-- Os scripts usam apenas Bash e ferramentas comuns, e devem funcionar em macOS e Linux.
-- Textos em português, diretos, sem metáfora.
+## Criteria
 
-Os PRs aceitos são incorporados à fonte a partir da qual este repositório é gerado, e aparecem na versão seguinte.
+- `AGENTS.md` is limited to 100 lines, and `CLAUDE.md` to 30. They are loaded in every session.
+- `kit/` must not have a `README.md`: it would conflict with the project's.
+- Scripts use only Bash and common tools, and must work on macOS and Linux.
+- Direct texts, without metaphors.
+
+Accepted PRs are incorporated into the source from which this repository is generated, and appear in the next version.

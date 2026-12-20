@@ -1,9 +1,9 @@
 # Archive
 
-Histórico do projeto. **Nenhum agente lê esta pasta automaticamente.**
-Só abra um arquivo daqui se o usuário pedir explicitamente ou se você precisar
-recuperar uma decisão específica — e leia por grep, não inteiro.
+Project history. **No agent reads this folder automatically.**
+Open a file here only if the user explicitly asks or if you need to recover a specific decision,
+and read it with grep, not entirely.
 
-- `log.md` — resumo por sessão
-- `tasks-done.md` — tasks concluídas
-- `decisions.md` — decisões encerradas (contexto, escolha, motivo, consequência)
+- `log.md` — summary per session
+- `tasks-done.md` — finished tasks
+- `decisions.md` — closed decisions (context, choice, reason, consequence)

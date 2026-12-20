@@ -1,46 +1,46 @@
-# Segurança do projeto
+# Project security
 
-> O padrão do fluxo está em `.claude/skills/security/references/controles/`. Aqui fica só o que é
-> deste projeto. Lido pelo `/spec`, `/plan`, `/review --deep` e `/security`. Teto sugerido: 80 linhas.
+> The flow's standard is in `.claude/skills/security/references/controls/`. This file has only what
+> belongs to this project. Read by `/spec`, `/plan`, `/review --deep` and `/security`. Suggested limit: 80 lines.
 
-- **Nível:** — _(1 padrão · 2 dado pessoal, pagamento, saúde ou acesso administrativo)_
+- **Level:** — _(1 default · 2 personal data, payment, health data or administrative access)_
 
-## Dados sensíveis
+## Sensitive data
 
-| Dado | Onde fica | Quem pode ver | Retenção |
+| Data | Where it is | Who may see it | Retention |
 |---|---|---|---|
 | — | — | — | — |
 
-## Rotas públicas
+## Public routes
 
-> Tudo que não está aqui exige autenticação.
+> Everything not listed here requires authentication.
 
 - —
 
-## Limites de requisição
+## Request limits
 
-| Rota | Limite | Por |
+| Route | Limit | Per |
 |---|---|---|
-| — | — | _(conta, IP)_ |
+| — | — | _(account, IP)_ |
 
-## Integrações externas
+## External integrations
 
-| Destino | Dado enviado | Credencial (nome da variável) |
+| Destination | Data sent | Credential (variable name) |
 |---|---|---|
 | — | — | — |
 
-## Controles próprios
+## Own controls
 
-> O que este projeto exige além do padrão: norma do setor, contrato, ASVS nível 3.
+> What this project requires beyond the standard: industry rule, contract, ASVS level 3.
 
-| ID | Controle | Como verificar | Teste |
+| ID | Control | How to verify | Test |
 |---|---|---|---|
-| — _(use o prefixo `PROJ-`)_ | — | — | — |
+| — _(use the prefix `PROJ-`)_ | — | — | — |
 
-## Exceções
+## Exceptions
 
-> Risco aceito. Sem validade, a exceção não conta.
+> Accepted risk. Without an expiry date, the exception does not count.
 
-| Controle | Motivo | Responsável | Válida até |
+| Control | Reason | Owner | Valid until |
 |---|---|---|---|
 | — | — | — | — |
