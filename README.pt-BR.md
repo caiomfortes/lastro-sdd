@@ -7,7 +7,7 @@ deve fazer, e só depois o agente programa. SDD é a sigla de *Spec-Driven Devel
 especificação.
 
 [![Conferir](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml)
-· Versão 4.1.2 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
+· Versão 4.1.3 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
 
 ![Tela do tutorial que acompanha o fluxo, com o ciclo de uma feature](docs/images/tutorial-pt-BR.png)
 
