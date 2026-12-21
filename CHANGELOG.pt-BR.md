@@ -7,6 +7,10 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.1.2
+
+A Lite não mudou; o número acompanha o da Pro.
+
 ## 4.1.1
 
 ### Mudado
