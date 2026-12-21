@@ -6,6 +6,10 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.1.5
+
+Lite has not changed; the number follows Pro's.
+
 ## 4.1.4
 
 ### Changed
