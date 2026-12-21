@@ -6,7 +6,7 @@ A workflow for programming with **Claude Code** and **Codex** in which you first
 the agent write code. SDD stands for *Spec-Driven Development*.
 
 [![Check](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml)
-· Version 4.1.3 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
+· Version 4.1.4 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
 
 ![Tutorial screen included with the flow, showing the cycle of a feature](docs/images/tutorial.png)
 

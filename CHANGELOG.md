@@ -6,6 +6,15 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.1.4
+
+### Changed
+
+**"Claude Code and Codex" and "Checking" in the tutorial.** The first explains the three ways of use: only Claude Code, only Codex or both together, with the steps for each one. The second explains what the check does, how to
+read the result and what to do on a failure. Before, both subjects appeared only in loose sentences, and Codex did not say whether it was instead of Claude Code or together with it.
+
+**Notices at the start.** The "Where to start" screen and those of each situation recall that there is a check, that nothing updates on its own and where the Codex steps are.
+
 ## 4.1.3
 
 Lite has not changed; the number follows Pro's.

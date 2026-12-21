@@ -7,6 +7,15 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.1.4
+
+### Mudado
+
+**“Claude Code e Codex” e “Conferir” no tutorial.** A primeira explica as três formas de uso: só o Claude Code, só o Codex ou os dois juntos, com o passo a passo de cada uma. A segunda explica o que a conferência faz, como
+ler o resultado e o que fazer numa falha. Antes, os dois assuntos apareciam só em frases soltas, e o Codex não dizia se era no lugar do Claude Code ou junto.
+
+**Avisos no começo.** A tela “Por onde começar” e as de cada situação lembram que existe a conferência, que nada se atualiza sozinho e onde está o passo a passo do Codex.
+
 ## 4.1.3
 
 A Lite não mudou; o número acompanha o da Pro.
