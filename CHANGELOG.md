@@ -6,6 +6,19 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.1.0
+
+### New
+
+**Choice of what is replaced.** When the project already has a file with the same name, the installer shows the list and you switch each one on or off. The original of what is replaced stays in
+`_previous-flow/`, and `/setup previous` brings back what belongs to the project. Before, the installer only said it had not replaced the files, and merging was left to the person. Option without questions:
+`--replace all|none|file,file`.
+
+**Vulnerable dependencies in the CI.** A new job runs osv-scanner, with a fixed version and a checked hash. It warns, and can be set to block. `security-scan.sh --deps` does the
+same on the machine and lists the serious ones by package.
+
+**"Before installing" and "Project with another flow" in the tutorial.** What exists, where to type each command and what can be configured, before the installation commands.
+
 ## 4.0.0
 
 ### Added

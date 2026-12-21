@@ -4,11 +4,14 @@
 #
 #   ./scripts/security-scan.sh            full scan
 #   ./scripts/security-scan.sh --quick    secrets only (fast)
+#   ./scripts/security-scan.sh --deps     known vulnerabilities in the dependencies (osv-scanner)
 #   ./scripts/security-scan.sh --areas [base]   security areas touched by the files changed since the
 #                                         base (default: main)
 #
 # Exit: 0 = ran, no secrets · 1 = secret or versioned .env · 3 = secret scanner missing or failed (in full
 # mode: no scanner installed). Findings of the other scanners do not change the exit code: they need reading.
+#
+# --deps: 0 = nothing serious · 1 = high, critical or malicious package · 3 = not checked
 #
 # Detailed output goes to .tmp/sec-* (in the project, outside Git). The terminal gets only the count.
 set -uo pipefail
@@ -25,6 +28,46 @@ MISSING=()
 
 have() { command -v "$1" >/dev/null 2>&1; }
 head_() { echo; echo "─── $1 ───"; }
+
+# Known vulnerabilities, from the lockfiles. Returns 0 = nothing serious · 1 = high, critical or malicious ·
+# 3 = not completed · 4 = no lockfile
+osv_run() {
+  osv-scanner scan -r --format json --output-file "$OUT/sec-osv.json" . > "$OUT/sec-osv.log" 2>&1; local rc=$?
+  case $rc in
+    0|1) SEC_L="$SDD_L" SEC_OSV="$OUT/sec-osv.json" python3 - << 'PY'
+import json, os, sys
+pt = os.environ['SEC_L'] == 'pt-BR'
+try:
+    res = json.load(open(os.environ['SEC_OSV'])).get('results') or []
+    found = []
+    for r in res:
+        for p in r.get('packages') or []:
+            for g in p.get('groups') or []:
+                ids = g.get('ids') or ['?']
+                sev = float(g.get('max_severity') or 0)
+                mal = any(i.startswith('MAL-') for i in ids)
+                found.append((10.1 if mal else sev, mal, p['package'].get('name'), p['package'].get('version'), ids[0]))
+except Exception as e:
+    print(('osv-scanner: ERRO ao ler o resultado: ' if pt else 'osv-scanner: ERROR reading the result: ') + str(e)[:120]); sys.exit(3)
+found = sorted(set(found), key=lambda x: -x[0])
+high = [x for x in found if x[0] >= 7]
+print(f"osv-scanner: {len(found)} vulnerabilidade(s), {len(high)} alta(s) ou crítica(s)" if pt else f"osv-scanner: {len(found)} vulnerabilities, {len(high)} high or critical")
+for s, mal, name, ver, i in high[:15]:
+    print(f"  {name} {ver}  {i}  " + (('PACOTE MALICIOSO' if pt else 'MALICIOUS PACKAGE') if mal else f"CVSS {s}"))
+if len(high) > 15: print(f"  +{len(high) - 15}")
+sys.exit(1 if high else 0)
+PY
+         return $? ;;
+    128) echo "$(m "osv-scanner: no lockfile found. Dependencies NOT checked." "osv-scanner: nenhum lockfile encontrado. Dependências NÃO verificadas.")"; return 4 ;;
+    *)   echo "$(m "osv-scanner: ERROR ($rc). See $OUT/sec-osv.log" "osv-scanner: ERRO ($rc). Veja $OUT/sec-osv.log")"; return 3 ;;
+  esac
+}
+
+if [ "${1:-}" = "--deps" ]; then
+  have osv-scanner || { echo "$(m "osv-scanner missing: dependencies NOT checked — https://google.github.io/osv-scanner" "osv-scanner ausente: dependências NÃO verificadas — https://google.github.io/osv-scanner")"; exit 3; }
+  osv_run; RC=$?; [ "$RC" -eq 4 ] && RC=0
+  exit "$RC"
+fi
 
 # ─── 0. AREAS TOUCHED ───────────────────────────────────────────────────────
 # Pattern search in the name and content of the changed files. It helps decide which controls to audit; it
@@ -129,19 +172,7 @@ fi
 head_ "$(m "Dependencies" "Dependências")"
 OSV=0
 if have osv-scanner; then
-  osv-scanner scan -r --format json --output-file "$OUT/sec-osv.json" . > "$OUT/sec-osv.log" 2>&1; RC=$?
-  case $RC in
-    0|1) RAN=1; OSV=1
-         SEC_L="$SDD_L" SEC_OSV="$OUT/sec-osv.json" python3 - << 'PY' 2>/dev/null || echo "osv-scanner: $OUT/sec-osv.json"
-import json, os
-g = [x for r in json.load(open(os.environ['SEC_OSV'])).get('results') or [] for p in r['packages'] for x in p.get('groups') or []]
-alta = sum(float(x.get('max_severity') or 0) >= 7 for x in g)
-print(f"osv-scanner: {len(g)} vulnerabilidade(s), {alta} alta(s) ou crítica(s)" if os.environ['SEC_L'] == 'pt-BR' else f"osv-scanner: {len(g)} vulnerabilities, {alta} high or critical")
-PY
-         ;;
-    128) echo "$(m "osv-scanner: no lockfile found. Dependencies NOT checked." "osv-scanner: nenhum lockfile encontrado. Dependências NÃO verificadas.")" ;;
-    *)   echo "$(m "osv-scanner: ERROR ($RC). See $OUT/sec-osv.log" "osv-scanner: ERRO ($RC). Veja $OUT/sec-osv.log")" ;;
-  esac
+  osv_run; case $? in 0|1) RAN=1; OSV=1 ;; esac
 else
   MISSING+=("$(m "osv-scanner — vulnerabilities in dependencies, many languages — https://google.github.io/osv-scanner" "osv-scanner — vulnerabilidades em dependências, várias linguagens — https://google.github.io/osv-scanner")")
 fi

@@ -28,7 +28,7 @@ done
 
 EXCL=(--exclude-dir=.git --exclude-dir=.spec --exclude-dir=.tmp --exclude-dir=node_modules
       --exclude-dir=.venv --exclude-dir=venv --exclude-dir=dist --exclude-dir=build
-      --exclude-dir=.claude --exclude-dir=.agents --exclude-dir=.sdd --exclude-dir=docs --exclude-dir=referencias --exclude-dir=references
+      --exclude-dir=.claude --exclude-dir=.agents --exclude-dir=.sdd --exclude-dir=_previous-flow --exclude-dir=docs --exclude-dir=referencias --exclude-dir=references
       --exclude-dir=__pycache__ --exclude-dir=.next --exclude-dir=coverage --exclude-dir=vendor)
 
 TOTAL=0; COVERED=0; MISSING_LIST=""

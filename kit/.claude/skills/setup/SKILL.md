@@ -1,6 +1,7 @@
 ---
 name: setup
 description: "Configures or reconfigures the SDD flow in the project by talking to the user: detects the stack, writes the product document and applies the modes. Use when .spec/profile.md has not been filled in yet."
+argument-hint: "[previous [file]]"
 model: sonnet
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./scripts/verify.sh *), Bash(git status *), Bash(gh auth status *), Bash(ls *), Bash(find *)
 ---
@@ -15,8 +16,8 @@ state before asking anything, and change only what the user wants to change.
 
 ## 0. `.sdd-new` files
 
-The installer never overwrites a project file. When a `CLAUDE.md`, `AGENTS.md` or workflow
-with the same name already existed, it left the flow's version next to it, as
+When the user chose to keep a file that has the same name as one of the flow, such as
+`CLAUDE.md`, `AGENTS.md` or a workflow, the flow's version was left next to it, as
 `<file>.sdd-new` (`.sdd-novo` in older versions). Look for them:
 
 ```
@@ -30,6 +31,40 @@ only after the user agrees. At the end, delete the `.sdd-new` file.
 
 `AGENTS.md` keeps its 100-line limit. An old rule that does not fit goes to
 `.spec/constitution.md` (if technical) or is dropped with the user's knowledge.
+
+## 0b. What the project had before
+
+Most projects do not start from zero, and each one worked in its own way. Look for:
+
+- `_previous-flow/`: originals the user chose to replace at installation. `README.md` there lists each one, with a box
+  that is checked after you have reviewed it.
+- Commands, agents or rules still in place that compete with this flow: `.claude/commands/`, `SESSION.md`,
+  `.cursorrules`, `.specify/`, `openspec/`, `.kiro/`, `_bmad/`. Say what each one does and where it contradicts this flow, and
+  ask, one by one: keep it or set it aside. To set aside, move it to `_previous-flow/` without the leading dot,
+  rename `AGENTS.md` and `CLAUDE.md` there to `*.old.md`, and add it to that `README.md`. Never delete an original.
+
+**`/setup previous [file]`:** the user wants only this section, at any moment after the installation. Do it for the files not yet
+checked, or for the one named, even if checked, and stop. Do not repeat the rest of the configuration.
+
+Do not assume a known format. Read each original and sort its content into three lists: **belongs to the project** (business rules,
+conventions, commands, environment), **replaced by this flow** (steps, roles and formats of the old way of working) and **unclear**. Show the
+lists, ask about the unclear ones, and save only what the user approves:
+
+| From | To |
+|---|---|
+| project rules in the old `AGENTS.md` and `CLAUDE.md` (not the rules of the old flow) | the new `AGENTS.md` or `CLAUDE.md`; technical principles, `.spec/constitution.md` |
+| commands and customizations of the old verification script | `.spec/profile.md` and `.spec/verify.local.sh` |
+| stack, services and environment variables of the old CI | the flow's workflow, in step 5 |
+| `SESSION.md` | `.spec/state.md`: only what still affects the next step |
+| numbered files of version 2 in `spec/` | `01` → `constitution.md`; `02` → `product.md` and one line per feature in the index; `04` → open tasks in `board.md`, finished ones in `archive/tasks-done.md` |
+| commands, skills and agents the user wrote or edited | ask, one by one, whether they are still needed |
+
+Specs already in `.spec/features/` stay as they are. Do not convert old specs all at once: each one is converted
+when someone changes that feature. If `.spec/` came from an older version, compare its documents with this skill and
+add only the missing fields.
+
+At the end, check the box of each reviewed file in `_previous-flow/README.md` and list what was left behind and why. Deleting the
+folder is the user's decision.
 
 ## 1. Find out what you can on your own
 

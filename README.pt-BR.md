@@ -7,7 +7,7 @@ deve fazer, e só depois o agente programa. SDD é a sigla de *Spec-Driven Devel
 especificação.
 
 [![Conferir](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml)
-· Versão 4.0.0 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
+· Versão 4.1.0 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
 
 ![Tela do tutorial que acompanha o fluxo, com o ciclo de uma feature](docs/images/tutorial-pt-BR.png)
 
@@ -77,8 +77,11 @@ conversa no idioma que você usar. As instruções internas dos comandos são em
 
 Na sessão, digite `/start`. Ele detecta a linguagem, faz algumas perguntas e configura o resto.
 
-Serve para projeto novo ou existente. **Nada é sobrescrito**: se já houver um arquivo com o mesmo nome, a versão
-do fluxo fica ao lado, com final `.sdd-new`, e o agente junta as duas com você.
+Serve para projeto novo ou existente. Se já houver um arquivo com o mesmo
+nome, como um `CLAUDE.md`, o instalador pergunta quais substituir. **Nada é apagado**: os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.
+
+**O projeto já tem um fluxo mais antigo, em `.claude/commands`?** Faça o commit antes, instale e digite `/setup` em vez de `/start`. O agente mostra a
+lista de arquivos antigos, guarda-os em `_previous-flow/` com a sua aprovação e leva as suas regras, comandos e passos de CI para os novos.
 
 No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
 

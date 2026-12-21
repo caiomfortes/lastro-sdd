@@ -30,8 +30,8 @@ claude --model opusplan
 `--lang` defines the language of the project files and of the script messages. The agent talks to you in the language you use.
 The choice is recorded in `.spec/lang`; to change it, use `/prefs`.
 
-The installer **never overwrites** a file of your project. If a `CLAUDE.md` or a workflow with the same name already existed, it
-keeps yours and leaves the flow's version next to it, as `.sdd-new`; `/setup` merges the two with you. `.gitignore` receives only
+If your project already has a file with the same name, such as a `CLAUDE.md`, the installer asks which ones to replace. The originals are kept in
+`_previous-flow/`, and `/setup previous` brings your rules back. The ones you keep get the flow's version next to them, as `.sdd-new`. `.gitignore` receives only
 the missing lines.
 
 If you also use Codex, there is nothing else to do: the installer creates `.agents/skills`, a link to `.claude/skills`, where Codex

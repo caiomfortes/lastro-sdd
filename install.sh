@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Installs Lastro SDD Lite in a project, without overwriting anything.
-# Instala o Lastro SDD Lite num projeto, sem sobrescrever nada.
+# Installs Lastro SDD Lite in a project. You choose which existing files are replaced; the originals are kept.
+# Instala o Lastro SDD Lite num projeto. Você escolhe quais arquivos são substituídos; os originais ficam guardados.
 #
 #   ./install.sh /path/to/project                  project files in English
 #   ./install.sh /path/to/project --lang pt-BR     arquivos do projeto em português
@@ -8,21 +8,24 @@
 # - a file that does not exist in the project → copied
 # - an existing .gitignore                    → receives only the missing lines
 # - a file of an older version, not edited   → updated; removed if the flow no longer has it
-# - any other existing file                   → NOT touched; the flow's version is saved next to it as
-#                                               <file>.sdd-new for you to compare
+# - any other existing file                   → you choose: replace it, with the original kept in _previous-flow/,
+#                                               or keep it, with the flow's version next to it as <file>.sdd-new
+#   Without a terminal, nothing is replaced. To choose without questions: --replace all | none | file,file
 # - .agents/skills                            → link to .claude/skills (Codex reads from here)
 #
 # Without --lang, a project that already uses the flow keeps its language; a new one gets English.
 set -euo pipefail
 
-HERE="$(cd "$(dirname "$0")" && pwd)"; DST=""; LANG_OPT=""
+HERE="$(cd "$(dirname "$0")" && pwd)"; DST=""; LANG_OPT=""; REPLACE=""
 while [ $# -gt 0 ]; do case "$1" in
   --lang) LANG_OPT="${2:-}"; [ $# -ge 2 ] && shift ;;
   --lang=*) LANG_OPT="${1#*=}" ;;
+  --replace) REPLACE="${2:-}"; [ $# -ge 2 ] && shift ;;
+  --replace=*) REPLACE="${1#*=}" ;;
   -*) echo "unknown option: $1"; exit 1 ;;
   *) DST="$1" ;;
 esac; shift; done
-[ -n "$DST" ] || { echo "usage: ./install.sh /path/to/project [--lang en|pt-BR]"; exit 1; }
+[ -n "$DST" ] || { echo "usage: ./install.sh /path/to/project [--lang en|pt-BR] [--replace all|none|file,file]"; exit 1; }
 [ -d "$DST" ] || { echo "folder does not exist: $DST"; exit 1; }
 DST="$(cd "$DST" && pwd)"
 
@@ -92,11 +95,62 @@ chmod +x "$DST"/scripts/*.sh 2>/dev/null || true
 
 echo "$(m "Lastro SDD installed in" "Lastro SDD instalado em") $DST ($LANG_OPT)"
 echo "  $(m "new" "novos"): $NEW · $(m "updated" "atualizados"): $UPDATED · $(m "removed" "removidos"): $REMOVED · $(m "identical" "idênticos"): $KEPT · $(m ".gitignore updated" ".gitignore atualizado"): $([ "$MERGED" -gt 0 ] && m yes sim || m no não)"
+# Which of the existing files are replaced. ON[i]=1 means replaced. AGENTS.md and CLAUDE.md are suggested, because the
+# flow does not work without its own; the project's rules return through /setup.
 if [ ${#CONFLICTS[@]} -gt 0 ]; then
+  ON=(); for c in "${CONFLICTS[@]}"; do
+    case "$REPLACE" in
+      all) ON+=(1) ;;
+      none) ON+=(0) ;;
+      "") if [ -t 0 ] && [ -t 1 ] && { [ "$c" = AGENTS.md ] || [ "$c" = CLAUDE.md ]; }; then ON+=(1); else ON+=(0); fi ;;
+      *) case ",$REPLACE," in *",$c,"*) ON+=(1) ;; *) ON+=(0) ;; esac ;;
+    esac
+  done
+  if [ -z "$REPLACE" ] && [ -t 0 ] && [ -t 1 ]; then
+    echo
+    m "These files already existed. [x] is replaced: the original is kept in _previous-flow/, and nothing is deleted. [ ] stays as it is." "Estes arquivos já existiam. [x] é substituído: o original fica guardado em _previous-flow/, e nada é apagado. [ ] fica como está."; echo
+    while :; do
+      echo; for i in "${!CONFLICTS[@]}"; do printf '  %3d [%s] %s\n' $((i + 1)) "$([ "${ON[$i]}" = 1 ] && echo x || echo ' ')" "${CONFLICTS[$i]}"; done
+      echo; m "Numbers to switch (e.g. 2 5) · a = all · n = none · Enter = confirm" "Números para ligar ou desligar (ex.: 2 5) · a = todos · n = nenhum · Enter = confirmar"; printf '\n> '
+      # End of input without an answer: nothing is replaced.
+      if ! IFS= read -r ANSWER; then for i in "${!ON[@]}"; do ON[$i]=0; done; break; fi
+      [ -z "$ANSWER" ] && break
+      case "$ANSWER" in
+        a|A) for i in "${!ON[@]}"; do ON[$i]=1; done ;;
+        n|N) for i in "${!ON[@]}"; do ON[$i]=0; done ;;
+        *[!0-9\ ,]*) m "Not understood: " "Não entendi: "; echo "$ANSWER" ;;
+        *) for n in ${ANSWER//,/ }; do n=$((10#$n)); [ "$n" -ge 1 ] && [ "$n" -le ${#CONFLICTS[@]} ] && ON[$((n - 1))]=$((1 - ON[n - 1])); done ;;
+      esac
+    done
+  fi
+
+  STORE="$DST/_previous-flow"; KEEP=(); CHANGED=0
+  for i in "${!CONFLICTS[@]}"; do
+    c="${CONFLICTS[$i]}"
+    if [ "${ON[$i]}" != 1 ]; then KEEP+=("$c"); continue; fi
+    # Without the dot, and with another name for AGENTS.md and CLAUDE.md: agents load those even in subfolders.
+    t="${c#.}"; case "$c" in AGENTS.md|CLAUDE.md) t="${c%.md}.old.md" ;; esac
+    base="$t"; n=2; while [ -e "$STORE/$t" ]; do t="$base.$n"; n=$((n + 1)); done
+    mkdir -p "$(dirname "$STORE/$t")"
+    if [ ! -f "$STORE/README.md" ]; then
+      { m "# Files replaced by the flow" "# Arquivos substituídos pelo fluxo"; echo; echo
+        m "The originals of what Lastro SDD replaced in this project. No agent loads this folder. To bring over rules, commands or parts of these files, type \`/setup previous\` in the agent, or \`/setup previous CLAUDE.md\` for a single one. To put a whole file back, move it to its original path. When nothing here is needed anymore, delete the folder." "Os originais do que o Lastro SDD substituiu neste projeto. Nenhum agente carrega esta pasta. Para trazer regras, comandos ou trechos destes arquivos, digite \`/setup previous\` no agente, ou \`/setup previous CLAUDE.md\` para um só. Para devolver um arquivo inteiro, mova-o para o caminho original. Quando nada daqui for mais necessário, apague a pasta."; echo; echo; } > "$STORE/README.md"
+    fi
+    mv "$DST/$c" "$STORE/$t"; mv "$DST/$c.sdd-new" "$DST/$c"; printf -- '- [ ] `_previous-flow/%s` ← `%s`\n' "$t" "$c" >> "$STORE/README.md"; CHANGED=$((CHANGED + 1))
+  done
+  chmod +x "$DST"/scripts/*.sh 2>/dev/null || true
+  if [ "$CHANGED" -gt 0 ]; then
+    echo; echo "$(m "Replaced, with the original in _previous-flow/" "Substituídos, com o original em _previous-flow/"): $CHANGED. $(m "To bring your rules over: /setup previous" "Para trazer as suas regras: /setup previous")"
+  fi
+  if [ ${#KEEP[@]} -gt 0 ]; then
+    echo; m "Kept as they were (the flow's version is next to them, as .sdd-new; /setup merges the two):" "Mantidos como estavam (a versão do fluxo ficou ao lado, como .sdd-new; o /setup junta as duas):"; echo
+    printf '  %s\n' "${KEEP[@]}"
+  fi
+fi
+# Commands of a version older than 3.5. They have the same names as the skills and would remain active next to them.
+if [ -f "$DST/.claude/commands/start.md" ] && grep -qE 'state\.md|SESSION' "$DST/.claude/commands/start.md"; then
   echo
-  m "Already existed and were NOT changed (the flow's version is next to them, as .sdd-new):" "Já existiam e NÃO foram alterados (a versão do fluxo ficou ao lado, como .sdd-new):"; echo
-  printf '  %s\n' "${CONFLICTS[@]}"
-  m 'Compare and merge by hand, or ask the agent: "merge the .sdd-new files".' 'Compare e junte à mão, ou peça ao agente: "junte os arquivos .sdd-new".'; echo
+  m "This project has an older version of the flow, in .claude/commands. Its commands remain active. In the agent, type /setup: it sets the old files aside, in _previous-flow/, and brings your rules to the new ones." "Este projeto tem uma versão mais antiga do fluxo, em .claude/commands. Os comandos dela continuam ativos. No agente, digite /setup: ele guarda os arquivos antigos em _previous-flow/ e leva as suas regras para os novos."; echo
 fi
 echo
-echo "$(m "Next step" "Próximo passo"):  cd \"$DST\" && claude   →   /start"
+echo "$(m "Next step, in this terminal" "Próximo passo, neste terminal"):  cd \"$DST\" && claude   →   /start"

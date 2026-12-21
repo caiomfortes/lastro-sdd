@@ -33,13 +33,10 @@ claude --model opusplan
 /start
 ```
 
-O instalador **nunca sobrescreve** arquivo do seu projeto. Se já existia um `CLAUDE.md`, um
-`.gitignore` ou um workflow com o mesmo nome, ele mantém o seu e deixa a versão do fluxo ao
-lado, como `.sdd-new`; o `/setup` junta os dois com você. O `.gitignore` recebe só as
+Se o projeto já tem um arquivo com o mesmo nome, como um `CLAUDE.md`, o instalador pergunta quais
+substituir. Os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.
+Os que você mantiver recebem a versão do fluxo ao lado, como `.sdd-new`. O `.gitignore` recebe só as
 linhas que faltam.
-
-Por que isso importa: na v3.4 a instrução era `cp -r`, que copiava **por cima**. Num
-projeto baixado do GitHub, isso apagava o README e o `.gitignore` dele sem aviso.
 
 O idioma fica em `.spec/lang`. Sem `--lang pt-BR`, os arquivos são instalados em inglês. Para trocar depois, use `/prefs`.
 

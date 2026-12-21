@@ -7,6 +7,7 @@ name: Security
 # your pipeline. Update the versions below deliberately.
 #   gitleaks: https://github.com/gitleaks/gitleaks/releases
 #   opengrep: https://github.com/opengrep/opengrep/releases
+#   osv-scanner: https://github.com/google/osv-scanner/releases (change the hash together)
 
 on:
   push:
@@ -19,6 +20,8 @@ permissions:
 env:
   GITLEAKS_VERSION: 8.28.0
   OPENGREP_VERSION: v1.32.0
+  OSV_VERSION: v2.7.1
+  OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
 
 jobs:
   secrets:
@@ -35,6 +38,26 @@ jobs:
           curl -fsSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           tar -xzf gl.tgz gitleaks
           ./gitleaks git . --redact --verbose --exit-code 1
+
+  # Known vulnerabilities in the dependencies. It only warns: a new one may appear without any change in the PR.
+  # To refuse high or critical ones, change VULNERABILITIES to block.
+  dependencies:
+    runs-on: ubuntu-latest
+    env:
+      VULNERABILITIES: warn
+    steps:
+      - uses: actions/checkout@v4
+      - name: osv-scanner
+        run: |
+          mkdir -p "$RUNNER_TEMP/osv"
+          curl -fsSL --retry 2 -o "$RUNNER_TEMP/osv/osv-scanner" "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $RUNNER_TEMP/osv/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv/osv-scanner"
+          rc=0; PATH="$RUNNER_TEMP/osv:$PATH" ./scripts/security-scan.sh --deps || rc=$?
+          [ "$rc" -eq 0 ] && exit 0
+          [ "$rc" -eq 1 ] && msg="High or critical vulnerability in the dependencies. See the log of this step." || msg="The dependencies were NOT checked. See the log of this step."
+          if [ "$VULNERABILITIES" = block ]; then echo "::error::$msg"; exit 1; fi
+          echo "::warning::$msg"
 
   sast:
     runs-on: ubuntu-latest

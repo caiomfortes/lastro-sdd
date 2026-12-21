@@ -7,6 +7,19 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.1.0
+
+### Novo
+
+**Escolha do que é substituído.** Quando o projeto já tem um arquivo com o mesmo nome, o instalador mostra a lista e você liga ou desliga cada um. O original do que for substituído fica em
+`_previous-flow/`, e o `/setup previous` traz de volta o que é do projeto. Antes, o instalador só avisava que não tinha substituído, e juntar as versões ficava por conta da pessoa. Opção sem perguntas:
+`--replace all|none|arquivo,arquivo`.
+
+**Dependências vulneráveis no CI.** Um job novo roda o osv-scanner, com versão fixa e hash conferido. Ele avisa, e pode ser configurado para bloquear. O `security-scan.sh --deps` faz o mesmo na
+máquina e lista as graves por pacote.
+
+**“Antes de instalar” e “Projeto com outro fluxo” no tutorial.** O que existe, onde digitar cada comando e o que dá para configurar, antes dos comandos de instalação.
+
 ## 4.0.0
 
 ### Novo

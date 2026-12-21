@@ -6,7 +6,7 @@ A workflow for programming with **Claude Code** and **Codex** in which you first
 the agent write code. SDD stands for *Spec-Driven Development*.
 
 [![Check](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml)
-· Version 4.0.0 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
+· Version 4.1.0 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
 
 ![Tutorial screen included with the flow, showing the cycle of a feature](docs/images/tutorial.png)
 
@@ -73,8 +73,11 @@ cd ~/my-project && claude
 
 In the session, type `/start`. It detects the language, asks a few questions and configures the rest.
 
-It works for new and existing projects. **Nothing is overwritten**: if a file with the same name exists, the flow's version is placed next
-to it, ending in `.sdd-new`, and the agent merges the two with you.
+It works for new and existing projects. If a file with the same name exists, such as a
+`CLAUDE.md`, the installer asks which ones to replace. **Nothing is deleted**: the originals stay in `_previous-flow/`, and `/setup previous` brings your rules back.
+
+**Does the project already have an older flow, in `.claude/commands`?** Commit first, install, and type `/setup` instead of `/start`. The agent shows the
+list of old files, keeps them in `_previous-flow/` with your approval and brings your rules, commands and CI steps to the new ones.
 
 In Codex, the commands use a dollar sign: `$start`, `$spec`, `$task`.
 
