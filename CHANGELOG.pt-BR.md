@@ -7,6 +7,16 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.1.1
+
+### Mudado
+
+**Três situações separadas.** As instruções começam pela escolha: entrei num projeto que já usa o Lastro, vou criar um projeto novo ou tenho um projeto em andamento. Cada uma tem os seus passos completos e diz
+o que não é necessário. Antes, uma página só reunia tudo, e quem acabava de entrar num projeto podia executar uma instalação à toa.
+
+**O que trocar nos comandos.** Tudo o que a pessoa precisa preencher aparece entre colchetes e em maiúsculas, como `[PASTA-DO-PROJETO]`, com a explicação ao lado. Antes, os exemplos usavam nomes que
+pareciam reais, e era fácil copiar o comando sem perceber que faltava trocar.
+
 ## 4.1.0
 
 ### Novo

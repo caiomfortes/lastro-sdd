@@ -13,12 +13,18 @@ Three differences from simply talking to the agent:
 
 ## Installation
 
+| Your situation | What to do |
+|---|---|
+| I joined a project that already uses Lastro (`.claude/skills/start` exists in the folder) | nothing to install: open `claude` in the project folder and type `/start` |
+| I am going to create a new project | create the folder, run `git init` in it, install as below and type `/start` |
+| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/setup` |
+
 ```bash
 # 1. install it in your project (new or existing)
 git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
-./lastro-sdd/install.sh ~/my-project            # files in English
-./lastro-sdd/install.sh ~/my-project --lang pt-BR   # files in Portuguese
-cd ~/my-project
+./lastro-sdd/install.sh [PROJECT-FOLDER]            # files in English
+./lastro-sdd/install.sh [PROJECT-FOLDER] --lang pt-BR   # files in Portuguese
+cd [PROJECT-FOLDER]
 
 # 2. open Claude Code in the recommended mode
 claude --model opusplan
@@ -26,6 +32,8 @@ claude --model opusplan
 # 3. first session
 /start
 ```
+
+Replace `[PROJECT-FOLDER]`, including the brackets, with the path of your project's folder, such as `~/projects/shop`. The rest is typed as it is.
 
 `--lang` defines the language of the project files and of the script messages. The agent talks to you in the language you use.
 The choice is recorded in `.spec/lang`; to change it, use `/prefs`.

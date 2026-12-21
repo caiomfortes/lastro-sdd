@@ -20,11 +20,17 @@ de instalar).
 
 ## Instalação
 
+| A sua situação | O que fazer |
+|---|---|
+| Entrei num projeto que já usa o Lastro (existe `.claude/skills/start` na pasta) | nada a instalar: abra o `claude` na pasta do projeto e digite `/start` |
+| Vou criar um projeto novo | crie a pasta, execute `git init` nela, instale como abaixo e digite `/start` |
+| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/setup` |
+
 ```bash
 # 1. baixe e instale dentro do seu projeto (novo ou existente)
 git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
-./lastro-sdd/install.sh ~/meu-projeto --lang pt-BR
-cd ~/meu-projeto
+./lastro-sdd/install.sh [PASTA-DO-PROJETO] --lang pt-BR
+cd [PASTA-DO-PROJETO]
 
 # 2. abra o Claude Code no modo recomendado
 claude --model opusplan
@@ -32,6 +38,8 @@ claude --model opusplan
 # 3. primeira sessão
 /start
 ```
+
+Troque `[PASTA-DO-PROJETO]`, inclusive os colchetes, pelo caminho da pasta do seu projeto, como `~/projetos/loja`. O resto é digitado igual.
 
 Se o projeto já tem um arquivo com o mesmo nome, como um `CLAUDE.md`, o instalador pergunta quais
 substituir. Os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.

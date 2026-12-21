@@ -6,7 +6,7 @@ A workflow for programming with **Claude Code** and **Codex** in which you first
 the agent write code. SDD stands for *Spec-Driven Development*.
 
 [![Check](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml)
-· Version 4.1.0 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
+· Version 4.1.1 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
 
 ![Tutorial screen included with the flow, showing the cycle of a feature](docs/images/tutorial.png)
 
@@ -63,20 +63,28 @@ RESULT: 1/2 requirements with a test citing the ID.
 
 ## Install
 
+| Your situation | What to do |
+|---|---|
+| I joined a project that already uses Lastro (`.claude/skills/start` exists in the folder) | nothing to install: open `claude` in the project folder and type `/start` |
+| I am going to create a new project | create the folder, run `git init` in it, install as below and type `/start` |
+| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/setup` |
+
 **Requirements:** Git, Bash and [Claude Code](https://code.claude.com/docs) or Codex. On Windows, use WSL.
 
 ```bash
 git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
-./lastro-sdd/install.sh ~/my-project
-cd ~/my-project && claude
+./lastro-sdd/install.sh [PROJECT-FOLDER]
+cd [PROJECT-FOLDER] && claude
 ```
 
-In the session, type `/start`. It detects the language, asks a few questions and configures the rest.
+Replace `[PROJECT-FOLDER]`, including the brackets, with the path of your project's folder, such as `~/projects/shop`. The rest is typed as it is.
 
-It works for new and existing projects. If a file with the same name exists, such as a
+In the session, type `/start` in a new project, or `/setup` in a project in progress. It detects the language, asks a few questions and configures the rest.
+
+If a file with the same name exists, such as a
 `CLAUDE.md`, the installer asks which ones to replace. **Nothing is deleted**: the originals stay in `_previous-flow/`, and `/setup previous` brings your rules back.
 
-**Does the project already have an older flow, in `.claude/commands`?** Commit first, install, and type `/setup` instead of `/start`. The agent shows the
+**Does the project already have an older flow, in `.claude/commands`?** Commit first, install, and type `/setup`. The agent shows the
 list of old files, keeps them in `_previous-flow/` with your approval and brings your rules, commands and CI steps to the new ones.
 
 In Codex, the commands use a dollar sign: `$start`, `$spec`, `$task`.

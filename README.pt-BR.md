@@ -7,7 +7,7 @@ deve fazer, e só depois o agente programa. SDD é a sigla de *Spec-Driven Devel
 especificação.
 
 [![Conferir](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml)
-· Versão 4.1.0 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
+· Versão 4.1.1 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
 
 ![Tela do tutorial que acompanha o fluxo, com o ciclo de uma feature](docs/images/tutorial-pt-BR.png)
 
@@ -64,23 +64,31 @@ RESULTADO: 1/2 requisitos com teste citando o ID.
 
 ## Instalar
 
+| A sua situação | O que fazer |
+|---|---|
+| Entrei num projeto que já usa o Lastro (existe `.claude/skills/start` na pasta) | nada a instalar: abra o `claude` na pasta do projeto e digite `/start` |
+| Vou criar um projeto novo | crie a pasta, execute `git init` nela, instale como abaixo e digite `/start` |
+| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/setup` |
+
 **Necessário:** Git, Bash e [Claude Code](https://code.claude.com/docs) ou Codex. No Windows, use o WSL.
 
 ```bash
 git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
-./lastro-sdd/install.sh ~/meu-projeto --lang pt-BR
-cd ~/meu-projeto && claude
+./lastro-sdd/install.sh [PASTA-DO-PROJETO] --lang pt-BR
+cd [PASTA-DO-PROJETO] && claude
 ```
+
+Troque `[PASTA-DO-PROJETO]`, inclusive os colchetes, pelo caminho da pasta do seu projeto, como `~/projetos/loja`. O resto é digitado igual.
 
 `--lang pt-BR` instala em português os modelos, o tutorial e as mensagens dos scripts. Sem ele, ficam em inglês. O agente
 conversa no idioma que você usar. As instruções internas dos comandos são em inglês nos dois casos.
 
-Na sessão, digite `/start`. Ele detecta a linguagem, faz algumas perguntas e configura o resto.
+Na sessão, digite `/start` num projeto novo, ou `/setup` num projeto em andamento. Ele detecta a linguagem, faz algumas perguntas e configura o resto.
 
-Serve para projeto novo ou existente. Se já houver um arquivo com o mesmo
+Se já houver um arquivo com o mesmo
 nome, como um `CLAUDE.md`, o instalador pergunta quais substituir. **Nada é apagado**: os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.
 
-**O projeto já tem um fluxo mais antigo, em `.claude/commands`?** Faça o commit antes, instale e digite `/setup` em vez de `/start`. O agente mostra a
+**O projeto já tem um fluxo mais antigo, em `.claude/commands`?** Faça o commit antes, instale e digite `/setup`. O agente mostra a
 lista de arquivos antigos, guarda-os em `_previous-flow/` com a sua aprovação e leva as suas regras, comandos e passos de CI para os novos.
 
 No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.

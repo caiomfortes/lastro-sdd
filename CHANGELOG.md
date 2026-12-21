@@ -6,6 +6,16 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.1.1
+
+### Changed
+
+**Three separate situations.** The instructions start with a choice: I joined a project that already uses Lastro, I am going to create a new project, or I have a project in progress. Each one has its complete steps and says
+what is not needed. Before, a single page had everything, and someone who had just joined a project could run an installation for nothing.
+
+**What to replace in the commands.** Everything the person has to fill in appears in brackets and capitals, such as `[PROJECT-FOLDER]`, with the explanation next to it. Before, the examples used names that
+looked real, and it was easy to copy the command without noticing that something had to be replaced.
+
 ## 4.1.0
 
 ### New
