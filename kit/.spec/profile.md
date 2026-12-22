@@ -5,7 +5,7 @@
 
 ## Identity
 
-- **Flow:** Lastro SDD Lite 4.1.5
+- **Flow:** Lastro SDD Lite 4.1.6
 - **Project:** —
 - **What it is:** _(one sentence)_
 - **Platform:** _(web | mobile | desktop | cli | api | lib | embedded | data | other)_
