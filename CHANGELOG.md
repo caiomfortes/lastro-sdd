@@ -34,6 +34,8 @@ declares on its own the folders, or only the files, that the project already use
 
 **The `reviewer` looks for weakened tests or CI and for duplicated code.** These are common ways for an agent to make the verification pass without solving the problem.
 
+**New look for the tutorial.** It is the same as the project map: icons and colours per section, cards and numbered steps, in light and dark themes. The texts did not change.
+
 ### Fixed
 
 **`git push`, `git reset --hard` and `git clean` are also forbidden with `git -C folder`.** Before, that form got past the protection. For push, any option before the command counts, such as `git --no-pager push`.

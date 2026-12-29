@@ -35,6 +35,8 @@ atualização declara sozinha as pastas, ou só os arquivos, que o projeto já u
 
 **O `reviewer` procura teste ou CI enfraquecido e código duplicado.** São formas comuns de um agente fazer a verificação passar sem resolver o problema.
 
+**Visual novo do tutorial.** É o mesmo do mapa do projeto: ícones e cores por seção, cartões e passos numerados, nos temas claro e escuro. Os textos não mudaram.
+
 ### Corrigido
 
 **`git push`, `git reset --hard` e `git clean` também são proibidos com `git -C pasta`.** Antes, essa forma passava pela proteção. No push, vale qualquer opção antes do comando, como em `git --no-pager push`.
