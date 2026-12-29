@@ -3,7 +3,7 @@ name: adr
 description: Records an architecture decision (ADR) with rejected alternatives and consequences.
 argument-hint: "[decision]"
 disable-model-invocation: true
-model: sonnet
+model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git log *)
 ---
 

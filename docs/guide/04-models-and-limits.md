@@ -1,61 +1,94 @@
 # 4. Models and limits
 
-## opusplan
+## Model per session
 
-```bash
-claude --model opusplan
-```
+**Open on Opus and stay on it:** `claude --model opus`. The active model appears in the footer or in `/status`.
 
-Or, in the middle of a session, `/model`. It uses **Opus while you are in plan mode** and switches to **Sonnet for execution**.
+**Why not switch in the middle.** Each model has its own cache. A switch, by `/model` or by a command's header, rereads the whole
+conversation without cache. In a long conversation that usually costs more than the cheaper model saves.
 
-In plan mode, Claude only reads and thinks, without writing files. Enter it with `Shift+Tab`; the footer shows the current mode. Run `/spec` and
-`/plan` in plan mode; `/task` runs outside it. Check the active model in the footer before an important `/plan`.
+**Why the session matters.** The model in a command's header is used only until the first answer ends. `/spec` asks questions; when you
+reply, the session's model takes over, and it is the one that writes the spec.
+
+**Sonnet is optional, only to write code.** There are two ways:
+
+- let `/task` hand the writing to a subagent, in "Who writes the code", below;
+- open a separate session, `claude --model sonnet`, for a small and well-defined `/task`.
+
+### opusplan
+
+`claude --model opusplan` uses Opus only **in plan mode** and Sonnet outside it. It does not suit `/spec`, `/clarify` and `/plan`: plan mode
+normally blocks the files they need to write, and outside it the conversation continues on Sonnet. Each entry and exit is also a switch of
+model.
 
 ## Model per command
 
-Each skill declares its model in the header. Accepted values: `opus`, `sonnet`, `haiku`, `inherit` (session model) and `default`.
+Each skill declares its model in the header. Accepted values: `opus`, `sonnet`, `inherit` (session model) and `default`, among others.
 
 | Model | Commands | Reason |
 |---|---|---|
-| Opus | `/spec`, `/clarify`, `/plan` | a wrong decision here affects everything after it |
-| Sonnet | `/handoff`, `/analyze`, `/security`, `/setup`, `/prefs`, `/adr`, `/docs` | needs precision, but follows a script |
-| Haiku | `/start`, `/verify`, `/close`, `/budget` | reading, running scripts, fixed format |
-| session | `/task`, `/fix`, `/review` | long conversations; the session decides |
+| Opus | `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` | decisions and investigation: a mistake here affects everything after it |
+| session | `/start`, `/task`, `/verify`, `/close`, `/budget`, `/prefs`, `/adr`, `/docs`, `/handoff` | they follow a script; switching models would cost more than it saves |
+
+A command called by Claude, and not typed by you, does not change the model. In plan mode and in auto mode the header may also be ignored.
+The subagents are in guide 05.
+
+## Who writes the code
+
+In `/setup`, or later in `/prefs`, choose who writes the code of `/task`. The choice is the Code writing line of `.spec/profile.md`.
+
+| Value | What happens |
+|---|---|
+| `session` | the session itself writes, with everything it already knows |
+| `sonnet` | the session prepares and checks; the `implementer` subagent writes, on Sonnet |
+| `opus` | the same, with the subagent on Opus: the session stays shorter, but it does not get cheaper |
+
+The subagent has to read again what the session already read. The default is the option that cost less in our measurement, with all the tests
+passing. In your project it may be different: compare with `/usage`. In Codex, the session always writes.
+
+## Effort
+
+Effort defines how much the model reasons before answering. The `reviewer` and `security-auditor` subagents use `high`, because there a missed
+defect costs more than the extra tokens. The commands use the session's level. To change it, use `/effort`; `Enter` saves the level as your
+default, and `s` applies it only to this session.
 
 ## Why this is safe
 
 - **The context is not lost in the switch.** The conversation and the files already read remain.
-- **`disallowed-tools` limits what the cheaper model can do.** `/verify` on Haiku has `Edit` and `Write` denied.
+- **`disallowed-tools` limits what a command can do.** `/verify` has `Edit` and `Write` denied, on any model.
 - **The protections do not depend on the model:** test per requirement, `verify.sh`, CI and a reviewer in an isolated context.
 
 The real risk is in the subagent, which returns a summary. That is why the agents must cite `file:line`, so the summary can be checked.
 
-## When to move up to Opus outside plan mode
+## When to keep the writing on Opus
 
-| Situation | Action |
+If you chose Sonnet to write the code, go back to `session` or `opus`, in `/prefs`, in these cases:
+
+| Situation | Reason |
 |---|---|
-| Refactoring or migration across many interdependent files | `/model opus` |
-| Concurrency, transactions, state machine, order of events | `/model opus` |
-| Real performance trade-off | `/model opus` |
-| Uncommon framework, high risk of invented APIs | Opus, or Sonnet with the documentation loaded |
-| Sonnet got the same thing wrong twice | stop, `/clear`, and come back on Opus |
+| Refactoring or migration across many interdependent files | the order to the subagent does not carry the whole picture |
+| Concurrency, transactions, state machine, order of events | an error here passes in simple tests |
+| Real performance trade-off | it is a decision, not only writing |
+| Uncommon framework | high risk of invented APIs |
+| Sonnet got the same thing wrong twice | insisting costs more than changing |
 
 ## How to save quota
 
 In order of impact:
 
-1. Disconnect MCP servers you do not use (guide 08).
-2. Never let a whole log into the context.
-3. Use `/close` before changing subjects, and start a new session.
-4. Do not let the state files grow. `/budget` warns you.
-5. Keep tasks small.
-6. Delegate mechanical work to another agent, if you use one (guide 05).
+1. Keep sessions short. When you change subjects, run `/close` and then `/clear`. A long conversation is reread at every answer.
+2. Choose the model when you open the session, and do not switch in the middle.
+3. Adjust the effort before changing the model: `/effort` does not lose the cache.
+4. Measure with `/usage`: it shows the consumption per skill, subagent, plugin and MCP server.
+5. Use a subagent only for long output, a broad search or an independent review. Each one spends tokens of its own.
+6. Never let a whole log into the context.
+7. Keep tasks small, and do not let the state files grow. `/budget` warns you.
 
 ## Useful commands
 
 ```
 /model            change the model or see the current one
-/cost             session consumption
+/usage            consumption, by session, skill, subagent and MCP server
 /status           version, account, model
 /clear            clears the context (run /close first)
 /context          what is using the context

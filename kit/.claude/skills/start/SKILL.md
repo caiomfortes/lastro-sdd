@@ -2,7 +2,7 @@
 name: start
 description: Opens the session from the saved state.
 disable-model-invocation: true
-model: haiku
+model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh --check *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---

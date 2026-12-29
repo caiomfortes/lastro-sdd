@@ -115,9 +115,12 @@ confirmada. Segredo encontrado deve ser revogado: apagar o commit não basta.
 
 - **gitleaks** no histórico inteiro, com o valor ocultado. Binário direto, porque a action exige
   licença em repositório de organização.
-- **opengrep**, com assinatura conferida. Severidade `ERROR` reprova; o restante vai para o relatório.
+- **opengrep**. Severidade `ERROR` reprova; o restante vai para o relatório.
+- **osv-scanner**, que avisa sobre dependência vulnerável e gera a lista de dependências (SBOM, em
+  CycloneDX), guardada como `sbom` em "Artifacts" da execução. Sem lockfile, não há lista.
 
-As versões são fixas no início do arquivo. Atualize de forma deliberada.
+A versão e o SHA-256 de cada ferramenta ficam no início do arquivo. Atualize os dois juntos, de forma
+deliberada.
 
 ## Riscos próprios de código escrito por agente
 

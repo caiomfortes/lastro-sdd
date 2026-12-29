@@ -2,7 +2,8 @@
 name: security-auditor
 description: Audits one or more security areas (AUTH, ACC, API, WEB, NET, DATA, INT, DEP) against the controls standard, in an isolated context. Read only.
 tools: Read, Glob, Grep
-model: sonnet
+model: opus
+effort: high
 ---
 
 # Security auditor

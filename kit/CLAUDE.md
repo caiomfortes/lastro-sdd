@@ -8,22 +8,21 @@
 
 ## Model per phase
 
-- `/spec`, `/clarify`, `/plan` → Opus (declared in the header of each skill)
-- `/task`, `/fix`, `/review` → session model; `/security` → Sonnet
-- Subagents: `explorer` and `verifier` on Haiku, `reviewer` and `security-auditor` on Sonnet (see headers)
+Open the session with `claude --model opus` and stay on it: switching models rereads the whole conversation without cache.
 
-If you are on Opus outside `/spec` or `/plan`, suggest `/model sonnet` before starting.
+- `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` → Opus. The header covers only the first answer
+- Subagents: `explorer`, `verifier` → Sonnet
+- Subagents: `reviewer`, `security-auditor` → Opus
+- The other commands → session model. In `/task`, Code writing in `.spec/profile.md` says who writes the code
 
 ## Subagents
 
-- `explorer` — maps code and returns a summary. Use it before any broad search.
+Each one spends tokens to rebuild its context. Use one for long output, a broad search or an independent review; otherwise, read it yourself.
+
+- `explorer` — maps code and returns a summary.
 - `reviewer` — reviews correctness, tests and minimum security in an isolated context.
 - `security-auditor` — audits security areas in `/review --deep` and `/security`.
 - `verifier` — runs `./scripts/verify.sh` and returns a short verdict.
+- `implementer` — writes the code of a `/task`, when the project chose so.
 
-Never read more than ~5 files yourself to find your way: delegate to `explorer`.
-
-## Cache
-
-The prefix (CLAUDE.md, AGENTS.md, state.md) must stay stable during the session.
-Do not edit these three in the middle of the work: `/close` writes to them last.
+A change to CLAUDE.md, AGENTS.md or state.md is only read in the next session: `/close` writes to them last.

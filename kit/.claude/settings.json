@@ -8,11 +8,18 @@
       "Read(./**/*.key)",
       "Read(./secrets/**)",
       "Bash(git push *)",
+      "Bash(git -* push)",
+      "Bash(git -* push *)",
       "Bash(git reset --hard *)",
-      "Bash(git clean *)"
+      "Bash(git reset * --hard*)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git -C * reset * --hard*)",
+      "Bash(git clean *)",
+      "Bash(git -C * clean -*)"
     ],
     "ask": [
       "Bash(git commit *)",
+      "Bash(git -* commit *)",
       "Bash(git rebase *)",
       "Bash(npm install *)",
       "Bash(pnpm add *)",
@@ -24,6 +31,7 @@
       "Bash(mkdir -p .tmp)",
       "Bash(./scripts/verify.sh *)",
       "Bash(./scripts/req-trace.sh *)",
+      "Bash(./scripts/change-check.sh *)",
       "Bash(./scripts/ctx-budget.sh *)",
       "Bash(./scripts/security-scan.sh *)"
     ]

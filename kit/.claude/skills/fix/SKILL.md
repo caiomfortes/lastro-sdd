@@ -3,7 +3,7 @@ name: fix
 description: Small correction outside the task flow.
 argument-hint: "[what is wrong]"
 disable-model-invocation: true
-model: inherit
+model: opus
 ---
 
 # /fix

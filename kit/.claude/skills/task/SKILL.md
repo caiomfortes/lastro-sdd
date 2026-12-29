@@ -28,6 +28,8 @@ description with `closes #N`: GitHub closes the issue on merge.
 Read **only**: the REQs cited by the task (not the whole spec), the relevant section of `plan.md`, and
 the files you will change. To find where to make the change, delegate to `explorer`.
 
+In quick mode, the feature has only `spec.md`: the tasks are in its table, and the test level is in the verification column.
+
 ## 4. Implement
 
 Follow the constitution and AGENTS.md. If a product or architecture decision comes up, STOP and ask. Do
@@ -46,6 +48,23 @@ structural.
 
 A test written after the code tends to describe what the code does, not what the requirement asks, and
 passes even when the requirement is wrong. Seeing it fail once proves that it can fail.
+
+### Who writes the code
+
+Read Code writing (`Escrita do código`) in the modes table of `.spec/profile.md`. Without the line, use `session`.
+
+- **`session`**, in the language of the file: you write the tests and the code, as above.
+- **`sonnet` or `opus`:** launch the `implementer` subagent once, for the whole task, with `model` set to that value. Do not write the
+  code yourself.
+
+The subagent did not see this conversation. Its order carries: the task ID and goal; the full text of the REQs and edge cases;
+the contracts and test level from `plan.md`; the files it may change and an existing file to follow as a model; the decisions already
+made; and the verification command.
+
+When it returns, answer its questions with the user, if any. Then read the diff, not only the summary: each REQ needs a test that would
+fail without it. Send corrections to the same subagent, once. If it still does not pass, finish it yourself and say so in the summary.
+
+In an agent without subagents, or that cannot choose their model (Codex), write the code yourself, whatever the choice is.
 
 ## 5. Verify
 
@@ -71,7 +90,7 @@ and a **manual test script** in steps. Keep explanations at the end, not spread 
 
 ## 7. After approval
 
-Mark the task as done on the board and in the feature's `tasks.md`. Prepare the block of git commands at
+Mark the task as done on the board and in the feature's `tasks.md` (in quick mode, in the table of `spec.md`). Prepare the block of git commands at
 once (add, commit, rebase, push) for the user to paste.
 
 Do not move on to the next task on your own.

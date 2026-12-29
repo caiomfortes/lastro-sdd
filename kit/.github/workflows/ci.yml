@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # verify.sh compares the tests with the main branch
 
       # --- Uncomment the block of your stack -----------------------------
       # Python (pip). With uv: replace with astral-sh/setup-uv@v6 + "uv sync".

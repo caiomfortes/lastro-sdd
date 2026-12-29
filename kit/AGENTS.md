@@ -21,6 +21,7 @@ In Claude Code, `/name`. In Codex, `$name`. In an agent without skills, read the
 `/setup` runs on its own at the first `/start`; configuration is done by talking, never by hand.
 
 Never move to the next phase unless the user asks. Each command acts only within its own scope.
+Exception: in `/spec --quick`, the approval of the file covers everything up to the review.
 
 ## Non-negotiable rules
 
@@ -28,6 +29,7 @@ Never move to the next phase unless the user asks. Each command acts only within
 2. **Stop at decisions.** Product, stack or architecture: ask, do not assume.
 3. **Do not invent APIs or packages.** If unsure whether a method or dependency exists, check or say you do not know.
 4. **Local Git belongs to the user.** You prepare the commands; the user runs `commit` and `push`.
+   With Push on `approval` in `.spec/profile.md`, you run both, asking each time.
 5. **Minimum scope.** Do not refactor outside the task. Do not add what was not asked for.
 6. **One owner per file.** If `.spec/board.md` marks a task as another agent's, do not touch its scope.
 

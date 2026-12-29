@@ -20,6 +20,7 @@ No Codex, use `$` no lugar de `/`.
 |---|---|---|---|
 | `/start` | `.spec/state.md` | resumo em até 8 linhas | escolher a próxima ação |
 | `/spec` | `product.md`, `domain.md`, respostas | `spec.md`: requisitos e cenários de aceite | aprovar |
+| `/spec --quick` (mudança média) | a mesma do `/spec` | `spec.md` com tarefas, código, testes e revisão | aprovar uma vez |
 | `/clarify` (opcional) | `spec.md` | `spec.md` atualizado | responder até 5 perguntas |
 | `/plan` | `spec.md`, `constitution.md` | `plan.md`, `tasks.md` | aprovar antes da gravação |
 | `/task` | requisitos da task, trecho do plano | teste, código, resultado do `verify.sh` | liberar o início |
@@ -62,7 +63,7 @@ Requisitos usam o formato EARS e têm ID por feature:
 Fora do spec, o ID inclui a feature: `F007-REQ-014`. No teste:
 `test_f007_req_014_rejeita_email_invalido`.
 
-`./scripts/req-trace.sh 007` lista os requisitos sem teste. O script verifica a citação do ID,
+`./scripts/req-trace.sh 007` lista os requisitos sem teste. O script verifica a citação do ID num arquivo de teste,
 não a qualidade do teste; essa avaliação é feita no `/review`.
 
 ## Arquivos
@@ -103,6 +104,7 @@ proteções.
 |---|---|
 | `verify.sh` | lint, tipos, testes e build, com resultado único |
 | `req-trace.sh` | requisitos sem teste |
+| `change-check.sh` | testes que mudaram sem o requisito, e tamanho da mudança |
 | `security-scan.sh` | segredos, dependências, padrões de risco e áreas tocadas |
 | `http-check.sh` | HTTPS, cabeçalhos, cookies, CORS e limite de requisições, com a aplicação no ar |
 | `ctx-budget.sh` | custo fixo de contexto |

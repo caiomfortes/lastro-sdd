@@ -9,6 +9,10 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(gh issue list *)
 
 # /plan
 
+> **Model.** The header covers only the first answer; the rest of the conversation runs on the session's model.
+> In your first message, say once: if the session is not on Opus, type `/model opus` before answering.
+> Do not run this command in plan mode: it needs to write files.
+
 ## 1. Read the minimum
 
 `.spec/product.md`, `.spec/constitution.md`, `.spec/domain.md` and
@@ -53,6 +57,8 @@ and plan a contract test.
 
 - The feature's `plan.md`: approach, components, contracts, test strategy, risks, order.
 - The feature's `tasks.md`: each task with ID, REQs covered, dependencies and whether it can run in parallel.
+
+If the feature came from the quick mode, move the tasks from the table of `spec.md` to `tasks.md` and remove the table.
 
 Granularity rules: a task fits in one session; infrastructure before feature; every task cites at least
 one REQ. If a task cites none, the spec is incomplete: go back to `/spec`.

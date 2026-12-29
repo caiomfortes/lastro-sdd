@@ -3,8 +3,8 @@ name: review
 description: Reviews what was implemented, in an isolated context.
 argument-hint: "[--deep]"
 disable-model-invocation: true
-model: inherit
-allowed-tools: Read, Glob, Grep, Bash(git diff *), Bash(git status *), Bash(./scripts/req-trace.sh *), Bash(./scripts/security-scan.sh *)
+model: opus
+allowed-tools: Read, Glob, Grep, Bash(git diff *), Bash(git status *), Bash(./scripts/req-trace.sh *), Bash(./scripts/change-check.sh *), Bash(./scripts/security-scan.sh *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---
 
@@ -24,9 +24,14 @@ decisions.
 
 ```
 ./scripts/req-trace.sh NNN
+./scripts/change-check.sh
 ./scripts/security-scan.sh --areas
 ./scripts/security-scan.sh --quick
 ```
+
+`change-check.sh` compares the work with the main branch. If a test changed and its requirement did not, pass the warning
+to `reviewer`. Above 400 lines, tell the user before launching anything, and suggest how to divide: by task or requirement,
+each part with its own tests, naming the files of each one. Continue with the whole change if they prefer.
 
 `--areas` lists the security areas touched by the changed files. It is a pattern search and can be wrong in
 both directions. Add any area you know was touched and say which one you removed.
@@ -42,8 +47,9 @@ Without `--deep`, if AUTH, ACC, DATA or INT appears, or if there is payment, say
 
 ## 3. Launch
 
-**`reviewer`**: always. It receives the changed files, the REQs with full ID (`F007-REQ-014`) and the
-security areas touched. It does not receive your reasoning.
+**`reviewer`**: always. It receives the changed files, the REQs with full ID (`F007-REQ-014`), the
+security areas touched, the warnings of `change-check.sh` and the diff of the tests and of `.github/`: it cannot run Git, and
+without the diff it does not see what was removed. It does not receive your reasoning.
 
 **`security-auditor`**: only with `--deep`. In parallel with `reviewer`, at most three, grouping the areas
 present:

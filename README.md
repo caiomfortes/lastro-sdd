@@ -6,7 +6,7 @@ A workflow for programming with **Claude Code** and **Codex** in which you first
 the agent write code. SDD stands for *Spec-Driven Development*.
 
 [![Check](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml)
-· Version 4.1.6 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
+· Version 4.2.0 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
 
 ![Tutorial screen included with the flow, showing the cycle of a feature](docs/images/tutorial.png)
 
@@ -34,6 +34,7 @@ flowchart LR
 |---|---|---|
 | `/start` | summarizes where work stopped; the first time, configures the project | what to do today |
 | `/spec` | interviews you and writes numbered requirements | whether the requirements are right |
+| `/spec --quick` | medium change: one file, then implements and reviews everything | one approval |
 | `/plan` | designs the solution and splits it into tasks | whether the plan makes sense |
 | `/task` | writes the test, watches it fail, implements and verifies | when to start the task |
 | `/review` | reviews in another context, without seeing the conversation | what to fix |
@@ -103,7 +104,7 @@ The agent talks to you in the language you use. The internal instructions of the
 | Path | Content |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` | rules the agent reads in every session |
-| `.claude/` | 17 commands, 4 subagents and the permissions |
+| `.claude/` | 17 commands, 5 subagents and the permissions |
 | `.spec/` | product, requirements, plans, tasks and state |
 | `scripts/` | verification, requirement tracing, security and context cost |
 | `.github/` | CI, PR and issue templates |
@@ -115,7 +116,8 @@ The agent talks to you in the language you use. The internal instructions of the
   sessions do not get more expensive as the project grows.
 - **Test before code.** A test written afterwards tends to describe what the code does, not what was asked.
 - **The implementer does not review.** `/review` runs in a subagent without access to the conversation.
-- **The riskiest points are blocked by configuration.** In Claude Code, the agent cannot read `.env` with the reading tool or run `git push`.
+- **The riskiest points are blocked by configuration.** In Claude Code, the agent cannot read `.env` with the reading tool or run `git push`,
+  unless you choose, in `/setup` or `/prefs`, to approve each push.
 - **Security with written criteria.** `/review --deep` and `/security` follow 90 controls, with reference to OWASP ASVS 5.0: login, authorization,
   endpoints, browser, HTTPS, data and integrations.
 

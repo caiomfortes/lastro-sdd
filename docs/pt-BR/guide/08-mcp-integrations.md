@@ -5,12 +5,11 @@
 
 ## A regra que importa
 
-Cada servidor MCP conectado carrega o **schema completo de todas as suas ferramentas**
-em toda sessão, usado ou não. Três ou quatro servidores somam algo entre 25.000 e 70.000
-tokens por sessão, silenciosamente, antes de você digitar qualquer coisa.
+As versões atuais do Claude Code carregam só o **nome** das ferramentas de cada servidor MCP até
+elas serem usadas. Um servidor parado custa pouco; desligar ainda ajuda, mas não é a maior
+economia (guia 04). Confira o custo na sua versão com o `/context`.
 
-Por isso a recomendação deste fluxo mudou em relação à v2: **use `gh` CLI para GitHub e
-mantenha MCP como exceção.**
+A recomendação deste fluxo: **use `gh` CLI para GitHub e mantenha MCP como exceção.**
 
 ## GitHub via `gh` CLI (recomendado)
 
@@ -61,7 +60,7 @@ Token em https://github.com/settings/personal-access-tokens/new, escopos `repo`,
 
 ## Notion, Linear, Figma e outros
 
-Mesma lógica: úteis, e caros se ficarem ligados o tempo todo.
+Mesma lógica: ligue quando for usar.
 
 O padrão deste fluxo é **desligado**. Ligue na sessão em que for usar, desligue depois:
 
@@ -70,11 +69,7 @@ claude mcp list
 claude mcp remove <nome>
 ```
 
-Se você precisa manter vários ligados: as versões atuais do Claude Code já adiam o
-carregamento do schema das ferramentas MCP até elas serem necessárias (*tool search*). Por
-isso a 3.5 tirou o `ENABLE_TOOL_SEARCH` do `settings.json` — ele virou comportamento padrão.
-Confira com `/context` quanto cada servidor está custando na sua versão. Não é de graça, mas
-é bem mais barato que carregar tudo sempre.
+Se você precisa manter vários ligados, confira com `/context` quanto cada um custa na sua versão.
 
 ## Como saber se está caro
 
@@ -82,5 +77,5 @@ Confira com `/context` quanto cada servidor está custando na sua versão. Não 
 ./scripts/ctx-budget.sh
 ```
 
-Ou `/budget` dentro do Claude. Se o prefixo fixo passou de 5.000 tokens, o suspeito
-número um é um MCP ligado sem uso.
+Ou `/budget` dentro do Claude. Se o prefixo fixo passou de 5.000 tokens, olhe primeiro
+os arquivos que ele lista.

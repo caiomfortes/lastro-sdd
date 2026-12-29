@@ -20,6 +20,7 @@ In Codex, use `$` instead of `/`.
 |---|---|---|---|
 | `/start` | `.spec/state.md` | summary in up to 8 lines | choose the next action |
 | `/spec` | `product.md`, `domain.md`, answers | `spec.md`: requirements and acceptance scenarios | approve |
+| `/spec --quick` (medium change) | same as `/spec` | `spec.md` with tasks, code, tests and review | approve once |
 | `/clarify` (optional) | `spec.md` | updated `spec.md` | answer up to 5 questions |
 | `/plan` | `spec.md`, `constitution.md` | `plan.md`, `tasks.md` | approve before saving |
 | `/task` | task requirements, plan excerpt | test, code, `verify.sh` result | authorize the start |
@@ -63,7 +64,7 @@ Outside the spec, the ID includes the feature: `F007-REQ-014`. In the test:
 `test_f007_req_014_rejects_invalid_email`.
 
 `./scripts/req-trace.sh 007` lists the requirements without a test. The script checks the citation of the
-ID, not the quality of the test; `/review` evaluates that.
+ID in a test file, not the quality of the test; `/review` evaluates that.
 
 ## Files
 
@@ -103,6 +104,7 @@ protections.
 |---|---|
 | `verify.sh` | lint, types, tests and build, with a single result |
 | `req-trace.sh` | requirements without a test |
+| `change-check.sh` | tests that changed without the requirement, and size of the change |
 | `security-scan.sh` | secrets, dependencies, risk patterns and areas touched |
 | `http-check.sh` | HTTPS, headers, cookies, CORS and request limit, with the application running |
 | `ctx-budget.sh` | fixed context cost |

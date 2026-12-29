@@ -22,6 +22,7 @@ No Claude Code, `/nome`. No Codex, `$nome`. Em agente sem skills, leia o `SKILL.
 `/setup` roda sozinho no primeiro `/start`; configuração é feita conversando, nunca à mão.
 
 Nunca avance de fase sem o usuário pedir. Cada comando age só dentro do próprio escopo.
+Exceção: no `/spec --quick`, a aprovação do arquivo vale até a revisão.
 
 ## Regras não negociáveis
 
@@ -29,6 +30,7 @@ Nunca avance de fase sem o usuário pedir. Cada comando age só dentro do própr
 2. **Pare em decisões.** Produto, stack ou arquitetura: pergunte, não assuma.
 3. **Não invente APIs nem pacotes.** Na dúvida se um método ou dependência existe, verifique ou diga que não sabe.
 4. **Git local é do usuário.** Você prepara os comandos; quem executa `commit` e `push` é ele.
+   Com Push em `aprovação` no `.spec/profile.md`, você executa os dois, perguntando a cada vez.
 5. **Escopo mínimo.** Não refatore fora da task. Não adicione o que não foi pedido.
 6. **Um dono por arquivo.** Se `.spec/board.md` marca uma task como de outro agente, não toque no escopo dela.
 

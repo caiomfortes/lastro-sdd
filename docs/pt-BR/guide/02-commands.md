@@ -15,28 +15,28 @@ Claude Code você chama com `/nome`; no Codex, com `$nome`. É o mesmo arquivo p
 
 | Comando | Quando usar | Modelo | O que esperar |
 |---|---|---|---|
-| `/setup` | projeto novo, ou mudar de modo | Sonnet | configura tudo conversando e aplica as mudanças |
-| `/start` | abrir qualquer sessão | Haiku | 8 linhas: onde você parou e o próximo passo |
+| `/setup` | projeto novo, ou mudar de modo | Opus | configura tudo conversando e aplica as mudanças |
+| `/start` | abrir qualquer sessão | sessão | 8 linhas: onde você parou e o próximo passo |
 | `/spec` | funcionalidade nova | Opus | entrevista, depois requisitos numerados e cenários de aceite para aprovar |
 | `/clarify` | spec pronto, antes do plano | Opus | até 5 perguntas sobre o que ninguém pensou em dizer |
 | `/plan` | spec aprovado | Opus | desenho da solução, estratégia de teste, depois tasks |
-| `/analyze` | depois do `/plan`, antes do `/task` | Sonnet | confere se spec, plano e tasks concordam |
+| `/analyze` | depois do `/plan`, antes do `/task` | Opus | confere se spec, plano e tasks concordam |
 | `/task` | implementar | herda | pega uma task, você libera, ele implementa e testa |
 | `/fix` | bug fora do fluxo | herda | localiza, propõe, corrige o mínimo |
-| `/verify` | conferir que está verde | Haiku | resultado dos testes em poucas linhas |
+| `/verify` | conferir que está verde | sessão | resultado dos testes em poucas linhas |
 | `/review` | task terminada | herda | revisão por um agente que não implementou |
 | `/review --deep` | dinheiro, login, permissão, dado pessoal, integração | herda | revisão + auditores de segurança em paralelo |
-| `/close` | fim de sessão | Haiku | salva estado, poda histórico, prepara comandos git |
-| `/close --full` | fim de feature, ou a cada 5 sessões | Haiku | acima + reconcilia spec e documentação |
-| `/security --quick` | antes de push | Sonnet | só segredo vazado |
-| `/security --area X` | auditar uma área (AUTH, ACC, API, WEB, NET, DATA, INT) | Sonnet | veredito por controle |
-| `/security` | auditar o projeto, inclusive código antigo | Sonnet | scanners + controles das áreas presentes |
-| `/security --deploy` | antes de subir para produção | Sonnet | checklist completo com veredito por item |
-| `/budget` | sessões ficando caras | Haiku | mede o custo fixo e diz o que cortar |
-| `/prefs` | mudar configuração | Sonnet | aplica a mudança de modo, não só edita o perfil |
-| `/adr` | decisão estrutural | Sonnet | registra contexto, alternativas e consequências |
-| `/docs` | quando quiser documentação humana | Sonnet | `ARCHITECTURE.md` e diagramas, sob demanda |
-| `/handoff` | delegar a outra IA | Sonnet | ver guia 05 |
+| `/close` | fim de sessão | sessão | salva estado, poda histórico, prepara comandos git |
+| `/close --full` | fim de feature, ou a cada 5 sessões | sessão | acima + reconcilia spec e documentação |
+| `/security --quick` | antes de push | Opus | só segredo vazado |
+| `/security --area X` | auditar uma área (AUTH, ACC, API, WEB, NET, DATA, INT) | Opus | veredito por controle |
+| `/security` | auditar o projeto, inclusive código antigo | Opus | scanners + controles das áreas presentes |
+| `/security --deploy` | antes de subir para produção | Opus | checklist completo com veredito por item |
+| `/budget` | sessões ficando caras | sessão | mede o custo fixo e diz o que cortar |
+| `/prefs` | mudar configuração | sessão | aplica a mudança de modo, não só edita o perfil |
+| `/adr` | decisão estrutural | sessão | registra contexto, alternativas e consequências |
+| `/docs` | quando quiser documentação humana | sessão | `ARCHITECTURE.md` e diagramas, sob demanda |
+| `/handoff` | delegar a outra IA | sessão | ver guia 05 |
 
 ## O que cada um faz de diferente
 
@@ -89,6 +89,16 @@ Relatório vazio é bom relatório — ele não inventa achado para parecer úti
 Ver guia 08. Em resumo: `/adr` registra decisão que **some** se não for capturada na hora
 (as alternativas rejeitadas nunca aparecem no código). `/docs` gera o que é **projeção**
 do que já existe, sob demanda, com carimbo de data.
+
+#### Modo rápido: `/spec --quick`
+
+Para mudança média: até cinco requisitos, sem pagamento, login, permissão, dado pessoal nem decisão
+de arquitetura. Escreve um só arquivo, com requisitos, fora de escopo, decisões e tarefas, e pede
+**uma aprovação**. Depois dela, tudo é implementado, com o teste antes do código, verificado e
+revisado sem outra parada. Só para se surgir uma decisão que o arquivo não cobre. Se a mudança não
+cabe, diz o motivo e indica o fluxo completo.
+
+`/spec --quick NNN` retoma uma que foi interrompida. Commit e push seguem como no resto do fluxo.
 
 ### `/clarify`
 
@@ -159,7 +169,7 @@ Abaixo de 5.000 tokens é saudável. Acima de 15.000, alguma coisa cresceu que n
 Cada skill declara no cabeçalho (o bloco entre `---`) modelo e ferramentas. O `/verify`:
 
 ```yaml
-model: haiku
+model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh *), Bash(tail *)
 disallowed-tools: Edit, Write, NotebookEdit
 ```

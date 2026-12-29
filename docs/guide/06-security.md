@@ -99,8 +99,9 @@ Install at least gitleaks. Without it, `--quick` exits with code 3, and the abse
 
 ## CI
 
-`.github/workflows/security.yml` runs, in every PR, **gitleaks** on the whole history and **opengrep** with its signature checked. Severity `ERROR` fails the PR;
-the rest goes to the report. The versions are fixed at the top of the file.
+`.github/workflows/security.yml` runs, in every PR, **gitleaks** on the whole history and **opengrep**. Severity `ERROR` fails the PR;
+the rest goes to the report. **osv-scanner** warns about vulnerable dependencies and generates the list of dependencies (SBOM, in CycloneDX), kept as `sbom` in
+the "Artifacts" of the run. Without a lockfile, there is no list. The version and the SHA-256 of each tool are at the top of the file: change them together.
 
 ## Risks specific to code written by an agent
 

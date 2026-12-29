@@ -26,8 +26,8 @@ git clone --depth 1 https://github.com/caiomfortes/lastro-sdd.git
 ./lastro-sdd/install.sh [PROJECT-FOLDER] --lang pt-BR   # files in Portuguese
 cd [PROJECT-FOLDER]
 
-# 2. open Claude Code in the recommended mode
-claude --model opusplan
+# 2. open Claude Code on Opus, for the configuration and the first spec
+claude --model opus
 
 # 3. first session
 /start

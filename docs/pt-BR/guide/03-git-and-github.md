@@ -97,8 +97,7 @@ gh auth status      # conferir
 
 Em `.spec/profile.md`, marque `GitHub: gh-cli`.
 
-Prefira a CLI ao MCP do GitHub: a CLI não ocupa nada do contexto, o MCP carrega o schema
-de todas as ferramentas em toda sessão. Detalhes no guia 08.
+Prefira a CLI ao MCP do GitHub: a CLI não ocupa nada do contexto. Detalhes no guia 08.
 
 ### O que vem no pacote
 

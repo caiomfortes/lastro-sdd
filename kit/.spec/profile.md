@@ -5,7 +5,7 @@
 
 ## Identity
 
-- **Flow:** Lastro SDD Lite 4.1.6
+- **Flow:** Lastro SDD Lite 4.2.0
 - **Project:** —
 - **What it is:** _(one sentence)_
 - **Platform:** _(web | mobile | desktop | cli | api | lib | embedded | data | other)_
@@ -23,6 +23,10 @@
 | Lint | — |
 | Types | — |
 | Build | — |
+
+> Only if the tests are in a folder whose name does not say so. E.g.: `qa`, `tools/check.py`
+
+- **Test folders:** —
 
 ## Environment preconditions
 
@@ -51,6 +55,8 @@
 | Collaboration | `solo` | `team` creates `SESSION.local.md`, `CODEOWNERS` and prunes `state.md` |
 | Multi-agent | `off` | `on` enables `/handoff` and the agents table below |
 | Teaching | `off` | `on` adds "new terms" and a test script at the end of each task |
+| Code writing | `session` | `sonnet` or `opus` makes `/task` hand the writing to a subagent on that model |
+| Push | `blocked` | `approval` lets the agent commit and push, asking each time |
 
 ## Collaborating agents
 

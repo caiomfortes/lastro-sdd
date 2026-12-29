@@ -5,7 +5,7 @@
 
 ## Identidade
 
-- **Fluxo:** Lastro SDD Lite 4.1.6
+- **Fluxo:** Lastro SDD Lite 4.2.0
 - **Projeto:** —
 - **O que é:** _(uma frase)_
 - **Plataforma:** _(web | mobile | desktop | cli | api | lib | embarcado | dados | outro)_
@@ -23,6 +23,10 @@
 | Lint | — |
 | Tipos | — |
 | Build | — |
+
+> Só se os testes ficam numa pasta cujo nome não diz isso. Ex.: `qa`, `tools/confere.py`
+
+- **Pastas de teste:** —
 
 ## Pré-condições de ambiente
 
@@ -52,6 +56,8 @@
 | Colaboração | `solo` | `equipe` cria `SESSION.local.md`, `CODEOWNERS` e poda o `state.md` |
 | Multi-agente | `off` | `on` ativa `/handoff` e a tabela de agentes abaixo |
 | Didático | `off` | `on` acrescenta "termos novos" e roteiro de teste ao fim de cada task |
+| Escrita do código | `sessão` | `sonnet` ou `opus` faz o `/task` passar a escrita a um subagente nesse modelo |
+| Push | `proibido` | `aprovação` deixa o agente fazer commit e push, perguntando a cada vez |
 
 ## Agentes colaboradores
 

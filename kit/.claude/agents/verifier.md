@@ -2,7 +2,7 @@
 name: verifier
 description: Runs the project verification and returns a short verdict. Does not edit code.
 tools: Read, Glob, Grep, Bash
-model: haiku
+model: sonnet
 ---
 
 # Verifier

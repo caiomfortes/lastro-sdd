@@ -76,12 +76,13 @@ if [ "${1:-}" = "--areas" ]; then
   git rev-parse --git-dir >/dev/null 2>&1 || { echo "$(m "No Git: give the areas manually." "Sem Git: informe as áreas manualmente.")"; exit 3; }
   BASE="${2:-}"
   if [ -z "$BASE" ]; then
-    for b in origin/main main origin/master master; do
+    for b in origin/HEAD origin/main main origin/master master origin/develop develop origin/trunk trunk; do
       git rev-parse -q --verify "$b" >/dev/null 2>&1 && { BASE=$b; break; }
     done
+    [ -z "$BASE" ] && echo "$(m "The main branch was not found: only what is not committed was compared. To choose the base: scripts/security-scan.sh --areas <branch>" "A branch principal não foi encontrada: só o que falta commitar foi comparado. Para escolher a base: scripts/security-scan.sh --areas <branch>")"
   fi
   MB=$(git merge-base HEAD "${BASE:-HEAD}" 2>/dev/null || echo "")
-  FILES=$( { [ -n "$MB" ] && git diff --name-only --diff-filter=d "$MB"; git ls-files --others --exclude-standard; } 2>/dev/null \
+  FILES=$( { [ -n "$MB" ] && git diff --name-only -z --diff-filter=d "$MB"; git ls-files -z --others --exclude-standard; } 2>/dev/null | LC_ALL=C tr '\0' '\n' \
     | grep -vE '^(\.spec|\.claude|\.agents|\.sdd|docs|referencias|references|scripts)/|\.(md|png|jpe?g|svg|gif|ico|woff2?|pdf)$' | sort -u)
   [ -z "$FILES" ] && { echo "$(m "No code file changed relative to ${BASE:-HEAD}." "Nenhum arquivo de código alterado em relação a ${BASE:-HEAD}.")"; exit 0; }
   echo "Base: ${BASE:-HEAD} · $(echo "$FILES" | wc -l | tr -d ' ') $(m "file(s)" "arquivo(s)")"

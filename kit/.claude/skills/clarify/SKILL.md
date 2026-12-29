@@ -9,6 +9,10 @@ allowed-tools: Read, Edit, Glob, Grep
 
 # /clarify
 
+> **Model.** The header covers only the first answer; the rest of the conversation runs on the session's model.
+> In your first message, say once: if the session is not on Opus, type `/model opus` before answering.
+> Do not run this command in plan mode: it needs to write files.
+
 Runs **between `/spec` and `/plan`**. `/spec` interviews about what the user knows they want;
 `/clarify` looks for what **nobody thought of saying** and that `/plan` will have to decide anyway.
 Decided here, it costs an answer. Decided by the agent in the middle of `/task`, it becomes a silent

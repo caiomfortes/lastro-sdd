@@ -145,6 +145,11 @@ fi
 # It is separate from this file so it is not lost when the flow is updated.
 if [ -f .spec/verify.local.sh ]; then echo "  .spec/verify.local.sh"; . ./.spec/verify.local.sh; fi
 
+# ─── tests that changed without the requirement ─────────────────────────────
+# Only a warning: it does not count as a check and does not change the result.
+CHANGES="$(dirname "$0")/change-check.sh"
+[ -f "$CHANGES" ] && bash "$CHANGES" --tests
+
 # ─── result ─────────────────────────────────────────────────────────────────
 echo
 if [ "$STEPS" -eq 0 ]; then

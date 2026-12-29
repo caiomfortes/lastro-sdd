@@ -6,16 +6,18 @@
 
 ### Level 1: subagents inside Claude (already active)
 
-Four agents in `.claude/agents/`. Claude decides when to call them.
+Five agents in `.claude/agents/`. Claude decides when to call them.
 
 | Agent | What for | Model |
 |---|---|---|
-| `explorer` | finding where things are in the code | Haiku |
-| `reviewer` | reviewing against the requirements, in a clean context | Sonnet |
-| `security-auditor` | checking the security controls of the areas touched | Sonnet |
-| `verifier` | running tests and returning a short verdict | Haiku |
+| `explorer` | finding where things are in the code | Sonnet |
+| `reviewer` | reviewing against the requirements, in a clean context | Opus |
+| `security-auditor` | checking the security controls of the areas touched | Opus |
+| `verifier` | running tests and returning a short verdict | Sonnet |
+| `implementer` | writing the code of `/task`, only if the project chose so (guide 04) | chosen |
 
-They save context: the search stays out of the main session and comes back as a few lines. None of them edits files.
+They keep long output out of the main session, and the review independent. Each one spends tokens of its own to rebuild its context, so
+something short is better read in the session. Only `implementer` edits files.
 
 ### Level 2: another AI program (off by default)
 

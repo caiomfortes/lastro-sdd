@@ -14,6 +14,7 @@ formato. O agente, você e o CI obtêm o mesmo resultado.
 |---|---|
 | `verify.sh` | os testes e as checagens existentes passam? |
 | `req-trace.sh` | todo requisito tem teste? |
+| `change-check.sh` | algum teste mudou sem o requisito mudar? a mudança é grande demais para revisar? |
 | `security-scan.sh` | há segredo, dependência vulnerável ou padrão de risco? |
 | `http-check.sh` | o servidor no ar está configurado corretamente? |
 | `ctx-budget.sh` | quanto cada sessão custa antes de começar? |
@@ -52,10 +53,29 @@ step "web: testes"  bash -c 'cd apps/web && npm test'
 ## `req-trace.sh`
 
 Lê os IDs da primeira coluna das tabelas de cada `spec.md` e procura `F007-REQ-014` (ou
-`f007_req_014`) no código. Ignora `.spec/`, `docs/` e dependências, para a citação no próprio spec
-não contar como teste. `--strict` sai com 1 quando falta teste; use no CI para bloquear o merge.
+`f007_req_014`) nos arquivos de teste. `--strict` sai com 1 quando falta teste; use no CI para bloquear o merge.
+
+O arquivo de teste é reconhecido pelo nome (`test_x.py`, `x.test.ts`, `XTest.java`) ou pela pasta
+(`tests/`, `__tests__/`, `spec/`, `e2e/`). Em Rust, o teste dentro do arquivo de código também conta.
+Se os seus testes ficam em outro lugar, declare no `.spec/profile.md`: `- **Pastas de teste:** `
+seguido das pastas, cada uma entre crases. Requisito citado só fora de arquivo de teste aparece como
+`FALTA`, com o arquivo encontrado.
 
 **Não faz:** avaliar o teste. Um teste vazio com o nome certo conta como `ok`; o `/review` verifica.
+
+## `change-check.sh`
+
+Compara o seu trabalho com a branch principal, ou com a que você indicar: `./scripts/change-check.sh develop`. Só avisa, e sempre sai com 0.
+
+- **Um teste que cita um requisito mudou, e o requisito não.** Ele pode ter sido ajustado para caber
+  no código. Teste novo, só movido ou só reformatado não gera aviso. O `verify.sh` mostra este
+  aviso, também no CI.
+- **A mudança tem mais de 400 linhas,** sem contar `.spec/`, arquivos gerados e dependências. O
+  `/review` mostra e sugere como dividir. Para deixar de fora outro arquivo gerado, marque-o com
+  `linguist-generated` no `.gitattributes`.
+
+**Não faz:** dizer se a mudança estava certa. Ele reconhece os testes pela forma como começam nas
+linguagens mais comuns; em outra, o arquivo inteiro conta como um teste.
 
 ## `security-scan.sh`
 
@@ -85,12 +105,12 @@ serve para comparar duas medições, não como valor exato.
 
 ## Onde os scripts são chamados
 
-| Momento | verify | req-trace | security-scan | http-check | ctx-budget |
-|---|---|---|---|---|---|
-| `/task` | sim | sim | | | |
-| `/review` | | sim | `--areas`, `--quick` | | |
-| `/review --deep` | | sim | completo | | |
-| `/security --deploy` | | | completo | sim, por você | |
-| `/close --full` | | sim | | | |
-| `/budget` | | | | | sim |
-| CI, em cada PR | sim | sim | gitleaks e opengrep direto | | |
+| Momento | verify | req-trace | change-check | security-scan | http-check | ctx-budget |
+|---|---|---|---|---|---|---|
+| `/task` | sim | sim | pelo `verify` | | | |
+| `/review` | | sim | sim | `--areas`, `--quick` | | |
+| `/review --deep` | | sim | sim | completo | | |
+| `/security --deploy` | | | | completo | sim, por você | |
+| `/close --full` | | sim | | | | |
+| `/budget` | | | | | | sim |
+| CI, em cada PR | sim | sim | pelo `verify` | gitleaks e opengrep direto | | |

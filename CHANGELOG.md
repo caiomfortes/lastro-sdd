@@ -6,6 +6,42 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.2.0
+
+### New
+
+**Quick mode for medium changes: `/spec --quick`.** A single file, with requirements and tasks, and one approval; then Claude implements with the test first, verifies and reviews. There was nothing between `/fix` and the full cycle.
+It refuses payment, login, permission, personal data, architecture decisions and requests with more than five requirements, and points to the full cycle.
+
+**Choose who writes the code of `/task`.** In `/setup` or `/prefs`: the session itself, or the new `implementer` subagent, on Sonnet or Opus. The default is the session itself, which cost less in our measurement.
+
+**Push with approval, if you want it.** In `/setup` or `/prefs`, you can let the agent push, asking each time. By default, it stays forbidden. The update keeps your choice, also in Lite with `--replace all`, and says which protections your settings do not have yet.
+
+**Two warnings in the review.** `change-check.sh` warns when a test that cites a requirement changed and the requirement did not, and when the change is above 400 lines. A test bent to fit the code hides the error.
+
+**List of dependencies (SBOM) in the CI.** It comes out in CycloneDX and is kept with the run, so you can find out later whether a version with a flaw was in the project.
+
+### Changed
+
+**One session, one model.** The recommendation is now to open on Opus, `claude --model opus`, and not to switch midway: each switch reads the conversation again without cache and usually costs more than it saves. The model in a command's header
+covers only the first answer. `opusplan` is no longer recommended, because plan mode normally blocks the files `/spec` and `/plan` write.
+
+**Models of the commands and subagents.** Decision and investigation use Opus, including `/fix`, `/review`, `/security`, `reviewer` and `security-auditor`; the last two with `effort: high`. `explorer` and `verifier` use Sonnet. The other commands
+use the session's model, and nothing uses Haiku. Reviews use more tokens.
+
+**Traceability only counts a citation in a test file.** Before, a requirement cited in a document or a comment could appear as tested. When the citation is somewhere else, the message shows the file and how to declare the folder. The update
+declares on its own the folders, or only the files, that the project already used.
+
+**The `reviewer` looks for weakened tests or CI and for duplicated code.** These are common ways for an agent to make the verification pass without solving the problem.
+
+### Fixed
+
+**`git push`, `git reset --hard` and `git clean` are also forbidden with `git -C folder`.** Before, that form got past the protection. For push, any option before the command counts, such as `git --no-pager push`.
+
+**The CI tools have a fixed version and a SHA-256 checked before running.** opengrep was installed by a script that could change without notice. Jobs and downloads now also have a time limit. In Lite, if you edited `ci.yml`, add `fetch-depth: 0` to `actions/checkout`: without it, the change cannot be compared in the CI.
+
+**`security-scan.sh --areas` finds a main branch with another name**, such as `develop`. Before, it said that nothing had changed. If it does not find one, it now says so.
+
 ## 4.1.6
 
 Lite has not changed; the number follows Pro's.

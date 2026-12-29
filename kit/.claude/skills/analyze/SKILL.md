@@ -2,7 +2,7 @@
 name: analyze
 description: "Consistency gate of the active feature: checks whether spec, plan and tasks agree and whether the requirements are testable, before implementation. Use at the end of /plan or when the spec changes."
 argument-hint: "[NNN]"
-model: sonnet
+model: opus
 allowed-tools: Read, Glob, Grep, Bash(grep *), Bash(ls *), Bash(./scripts/req-trace.sh *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---
@@ -21,7 +21,9 @@ Gate between planning and implementation. Runs after `/plan` and before the firs
 Nothing else. Do not open code, other features or the archive. This tests the coherence between documents; it
 is not a project audit.
 
-If the feature has no `plan.md` or `tasks.md`, stop and say which one is missing.
+If the feature has no `plan.md` or `tasks.md`, stop and say which one is missing. The exception is the **quick mode**: `spec.md` has the table of
+tasks, and the other two do not exist. Then read the tasks there, skip C, and in I check that the verification column names the test level.
+More than five requirements, an architecture decision, payment, login, permission or personal data `BLOCKS`: it is a case for the full flow.
 
 ## 2. The nine checks
 

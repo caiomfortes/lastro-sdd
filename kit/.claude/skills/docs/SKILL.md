@@ -3,7 +3,7 @@ name: docs
 description: Generates documentation and diagrams for people, on demand.
 argument-hint: "[readme|context|containers|er|sequence|states|--check]"
 disable-model-invocation: true
-model: sonnet
+model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git log *), Bash(git rev-parse *), Bash(find *)
 ---
 

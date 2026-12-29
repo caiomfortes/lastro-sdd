@@ -4,10 +4,11 @@ name: Security
 #
 # Versions are FIXED on purpose: installing "the latest" means that what runs
 # today may not be what ran yesterday, and a compromised installer would enter
-# your pipeline. Update the versions below deliberately.
+# your pipeline. Each download is checked against the SHA-256 below before it runs.
+# Update deliberately: change the version and the hash together.
 #   gitleaks: https://github.com/gitleaks/gitleaks/releases
 #   opengrep: https://github.com/opengrep/opengrep/releases
-#   osv-scanner: https://github.com/google/osv-scanner/releases (change the hash together)
+#   osv-scanner: https://github.com/google/osv-scanner/releases
 
 on:
   push:
@@ -19,13 +20,16 @@ permissions:
 
 env:
   GITLEAKS_VERSION: 8.28.0
+  GITLEAKS_SHA256: a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb
   OPENGREP_VERSION: v1.32.0
+  OPENGREP_SHA256: 7360d60174880bd9214f2dfbe439b7bce82b7a3d44cfe945ba833c85cc8bda75
   OSV_VERSION: v2.7.1
   OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
 
 jobs:
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,24 +39,48 @@ jobs:
       # (GITLEAKS_LICENSE) in organization repositories; the binary does not.
       - name: gitleaks
         run: |
-          curl -fsSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL --retry 2 --max-time 120 -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "$GITLEAKS_SHA256  gl.tgz" | sha256sum -c -
           tar -xzf gl.tgz gitleaks
           ./gitleaks git . --redact --verbose --exit-code 1
 
-  # Known vulnerabilities in the dependencies. It only warns: a new one may appear without any change in the PR.
+  # List of dependencies (SBOM) and known vulnerabilities. A vulnerability only warns: a new one may appear without any change in the PR.
   # To refuse high or critical ones, change VULNERABILITIES to block.
   dependencies:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       VULNERABILITIES: warn
     steps:
       - uses: actions/checkout@v4
-      - name: osv-scanner
+      - name: Install osv-scanner
         run: |
           mkdir -p "$RUNNER_TEMP/osv"
-          curl -fsSL --retry 2 -o "$RUNNER_TEMP/osv/osv-scanner" "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          curl -fsSL --retry 2 --max-time 120 -o "$RUNNER_TEMP/osv/osv-scanner" "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
           echo "$OSV_SHA256  $RUNNER_TEMP/osv/osv-scanner" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv/osv-scanner"
+
+      # CycloneDX, with every package, vulnerable or not. It goes in the "Artifacts" of the run.
+      - name: List of dependencies (SBOM)
+        run: |
+          sbom="$RUNNER_TEMP/osv/sbom.cdx.json"; rc=0
+          "$RUNNER_TEMP/osv/osv-scanner" scan -r --format cyclonedx-1-5 --all-packages --output-file "$sbom" . > "$RUNNER_TEMP/osv/sbom.log" 2>&1 || rc=$?
+          case "$rc" in
+            0|1) ;;   # 1 = there are vulnerabilities; the list is complete all the same
+            128) rm -f "$sbom"; echo "::notice::No lockfile found: there is no list of dependencies." ;;
+            *) rm -f "$sbom"; tail -5 "$RUNNER_TEMP/osv/sbom.log"; echo "::warning::The list of dependencies (SBOM) was NOT generated. See the log of this step." ;;
+          esac
+      - name: Keep the list of dependencies
+        uses: actions/upload-artifact@v4
+        continue-on-error: true   # a full artifact quota must not fail the PR
+        with:
+          name: sbom
+          path: ${{ runner.temp }}/osv/sbom.cdx.json
+          if-no-files-found: ignore
+          overwrite: true   # jobs of a matrix use the same name
+
+      - name: Vulnerable dependencies
+        run: |
           rc=0; PATH="$RUNNER_TEMP/osv:$PATH" ./scripts/security-scan.sh --deps || rc=$?
           [ "$rc" -eq 0 ] && exit 0
           [ "$rc" -eq 1 ] && msg="High or critical vulnerability in the dependencies. See the log of this step." || msg="The dependencies were NOT checked. See the log of this step."
@@ -61,24 +89,25 @@ jobs:
 
   sast:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       security-events: write   # only to publish the report in the Security tab
     steps:
       - uses: actions/checkout@v4
 
-      # cosign checks the signature of the opengrep binary before installing.
-      - uses: sigstore/cosign-installer@v3
-
-      - name: Install opengrep (fixed version, signature verified)
+      # The binary itself, and not the installation script, which changes without a version.
+      - name: Install opengrep
         run: |
-          curl -fsSL -o install-opengrep.sh https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh
-          bash install-opengrep.sh -v "$OPENGREP_VERSION" --verify-signatures
+          mkdir -p "$RUNNER_TEMP/opengrep"
+          curl -fsSL --retry 2 --max-time 120 -o "$RUNNER_TEMP/opengrep/opengrep" "https://github.com/opengrep/opengrep/releases/download/${OPENGREP_VERSION}/opengrep_manylinux_x86"
+          echo "$OPENGREP_SHA256  $RUNNER_TEMP/opengrep/opengrep" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/opengrep/opengrep"
 
       # The full report goes to the Security tab; the job FAILS only on severity ERROR.
       - name: Scan
         run: |
-          export PATH="$HOME/.opengrep/cli/latest:$PATH"
+          export PATH="$RUNNER_TEMP/opengrep:$PATH"
           opengrep scan --config auto --sarif-output=opengrep.sarif . || true
           opengrep scan --config auto --severity ERROR --error .
 

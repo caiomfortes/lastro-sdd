@@ -3,7 +3,7 @@ name: handoff
 description: Packages a task for another AI agent to execute, or reviews what came back.
 argument-hint: "NNN-NN | --review NNN-NN"
 disable-model-invocation: true
-model: sonnet
+model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git diff *), Bash(git log *), Bash(git worktree list *)
 ---
 
@@ -29,7 +29,7 @@ keep spec, architecture and review.
    In Codex, the flow's skills are available through `.agents/skills`, so it can be shorter:
    `"$task NNN-01 — follow .agents/handoff/NNN-01.md"`.
 
-If another task is in progress at the same time, hand off only a task marked as **Parallel: yes** in `tasks.md`.
+If another task is in progress at the same time, hand off only a task marked as **Parallel: yes** in `tasks.md` (in quick mode, in `spec.md`).
 
 ## Receive: `/handoff --review NNN-01`
 

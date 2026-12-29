@@ -2,7 +2,7 @@
 name: setup
 description: "Configures or reconfigures the SDD flow in the project by talking to the user: detects the stack, writes the product document and applies the modes. Use when .spec/profile.md has not been filled in yet."
 argument-hint: "[previous [file]]"
-model: sonnet
+model: opus
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./scripts/verify.sh *), Bash(git status *), Bash(gh auth status *), Bash(ls *), Bash(find *)
 ---
 
@@ -28,6 +28,10 @@ For each one: show the user what the old file has that the new one does not (pro
 commands, conventions) and propose the merge. Project content goes into the new `AGENTS.md`
 if it is a rule for any agent, or into the new `CLAUDE.md` if it is specific to Claude. Save
 only after the user agrees. At the end, delete the `.sdd-new` file.
+
+From `.claude/settings.json.sdd-new`, add the new rules to the project's lists and remove none. Exception: if the project
+has `Bash(git push *)` in `ask` and not in `deny`, it chose push with approval. Keep every push rule in `ask`,
+and write the choice in Push, in the modes table of `.spec/profile.md`: the agent follows that line.
 
 `AGENTS.md` keeps its 100-line limit. An old rule that does not fit goes to
 `.spec/constitution.md` (if technical) or is dropped with the user's knowledge.
@@ -98,7 +102,11 @@ One round only, grouped. Do not run a ten-turn interview.
 5. **Is there personal data, payment, health data or an admin area?** If so, the level in
    `.spec/security.md` is 2; otherwise, 1. Fill in the tables of that file with what you already
    know and leave the rest to the `/spec` of each feature.
-6. Confirm what you detected: "I see Django and pytest, and the tests run with `manage.py test`.
+6. **May the agent run `git push`?** By default it cannot: you prepare the commands and the user runs them. The other
+   option is for you to run them, with an approval each time.
+7. **Who writes the code of `/task`?** The session itself, or a subagent on Sonnet or on Opus. Show the default of
+   `.spec/profile.md` and keep it if the user has no preference.
+8. Confirm what you detected: "I see Django and pytest, and the tests run with `manage.py test`.
    Is that right?"
 
 Do not ask here what the project is. That is step 3, and it deserves more room.
@@ -208,6 +216,18 @@ Nothing to do besides recording it in `.spec/profile.md`.
 Record it in `.spec/profile.md`. It adds a "new terms" block and a manual test script to the
 **end** of each task summary. It does not change the body of the answers.
 
+### Who writes the code
+
+Record the choice in Code writing (`Escrita do código`), in the modes table of `.spec/profile.md`: `session` (translated if the file is
+in Portuguese), `sonnet` or `opus`. `/task` reads it. In Codex and other agents the session always writes, whatever the choice is.
+
+### Push with approval
+
+Only if the user chose it.
+In `.claude/settings.json`, move `Bash(git push *)`, `Bash(git -* push)` and `Bash(git -* push *)` from `deny` to `ask`, and
+change nothing else there. To block again, move them back.
+Then update Push in the modes table of `.spec/profile.md`, in the language of the file.
+
 ## 5. Verify for real
 
 ```
@@ -221,6 +241,9 @@ The script detects the stack on its own. Three outcomes:
   `.spec/profile.md` and the file `.spec/verify.local.sh` (lines of `step "name" command`). Run it again.
 - **Red:** the project already had a problem before you touched it. Report it and ask whether
   to handle it now or record it as a task.
+
+If the tests are in a folder whose name does not say so, such as `qa/`, fill in Test folders in `.spec/profile.md`, with each path
+between backticks. Without it, `./scripts/req-trace.sh` does not count them.
 
 Do not declare the configuration finished without the script running.
 

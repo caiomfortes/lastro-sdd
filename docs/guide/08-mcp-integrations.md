@@ -4,8 +4,8 @@
 
 ## Cost
 
-Each connected MCP server may load the schema of its tools into the context. Current versions of Claude Code delay this loading until the tools are needed. Check the cost in your
-version with `/context`.
+Current versions of Claude Code load only the names of the tools until they are used. An idle server costs little; disconnecting it still
+helps, but it is not the biggest saving (guide 04). Check the cost in your version with `/context`.
 
 This flow's recommendation: **use the `gh` CLI for GitHub and keep MCP as an exception.**
 
@@ -66,4 +66,4 @@ claude mcp remove <name>
 ./scripts/ctx-budget.sh
 ```
 
-Or `/budget` in Claude. If the fixed prefix is above 5,000 tokens, check the MCP servers first.
+Or `/budget` in Claude. If the fixed prefix is above 5,000 tokens, look first at the files it lists.

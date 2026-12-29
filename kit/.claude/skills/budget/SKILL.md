@@ -2,7 +2,7 @@
 name: budget
 description: Measures the project's fixed context cost and points out what to cut.
 disable-model-invocation: true
-model: haiku
+model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/ctx-budget.sh *), Bash(wc *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---
@@ -23,8 +23,11 @@ Below 5k tokens is healthy. Above 15k, something grew that should not have.
 
 ## 2. Measure the MCP servers
 
-Check which ones are connected. For each one, ask: was it used in the last week? If not, disconnect it. If it is used only
-for GitHub, replace it with the `gh` CLI, which costs no schema.
+Current versions of Claude Code load only the names of the tools until they are used, so an idle server costs little. See the real
+cost in `/context`, and disconnect what is no longer used. For GitHub, prefer the `gh` CLI.
+
+What usually weighs most is a long conversation. `/usage` shows the consumption per skill, subagent and MCP server: ask the user to run
+it, because only they can.
 
 ## 3. Look for growth
 

@@ -3,7 +3,7 @@ name: close
 description: "Closes the session: rewrites the state, prunes the board and prepares the git commands."
 argument-hint: "[--full]"
 disable-model-invocation: true
-model: haiku
+model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git status *), Bash(git log *)
 ---
 

@@ -2,7 +2,7 @@
 name: security
 description: "Security audit: secrets (--quick), risk areas of the project (default) or pre-deploy checklist (--deploy). Use when closing a feature, when touching authentication, payment or personal data, or when asked for a security analysis."
 argument-hint: "[--quick|--area X|--deploy] [scope]"
-model: sonnet
+model: opus
 allowed-tools: Read, Glob, Grep, Bash(./scripts/security-scan.sh *), Bash(grep *), Bash(head *), Bash(tail *), Bash(git ls-files *), Bash(git log *), Bash(jq *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---

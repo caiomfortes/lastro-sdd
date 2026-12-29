@@ -1,13 +1,20 @@
 ---
 name: spec
 description: Creates or revises the spec of ONE feature, with EARS requirements, IDs and acceptance scenarios.
-argument-hint: "[feature description]"
+argument-hint: "[--quick] [feature description]"
 disable-model-invocation: true
 model: opus
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 
 # /spec
+
+> **Model.** The header covers only the first answer; the rest of the conversation runs on the session's model.
+> In your first message, say once: if the session is not on Opus, type `/model opus` before answering.
+> Do not run this command in plan mode: it needs to write files.
+
+**Quick mode.** If the user typed `--quick` or asked for the quick mode (`modo rápido`), read
+`.claude/skills/spec/references/quick.md` and follow only it. The rest of this file, including the note above, does not apply.
 
 Work on **one feature at a time**. A spec of the whole project in a single file is the main
 cause of context cost in a large application.

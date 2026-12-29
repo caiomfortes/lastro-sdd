@@ -16,9 +16,8 @@ Run only what is already installed. If something useful is missing, **suggest** 
 **opengrep** is the free fork of Semgrep (LGPL 2.1), maintained by a consortium of security companies. It covers more than 30 languages, accepts Semgrep rules
 without changes and outputs SARIF. It is this flow's default for static analysis.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash
-```
+Install the binary of a release (https://github.com/opengrep/opengrep/releases), checking its SHA-256. Do not pipe the installation script into the shell: it
+changes without a version.
 
 **OWASP ZAP** tests the running application, not the code. It is not part of `security-scan.sh` on purpose: it is an active scanner and must be started by the
 user against their own app.

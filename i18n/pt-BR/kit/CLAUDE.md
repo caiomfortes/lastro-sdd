@@ -8,22 +8,21 @@
 
 ## Modelo por fase
 
-- `/spec`, `/clarify`, `/plan` → Opus (declarado no cabeçalho de cada skill)
-- `/task`, `/fix`, `/review` → modelo da sessão; `/security` → Sonnet
-- Subagentes: `explorer` e `verifier` em Haiku, `reviewer` e `security-auditor` em Sonnet (ver cabeçalhos)
+Abra a sessão com `claude --model opus` e fique nela: trocar de modelo relê a conversa inteira sem cache.
 
-Se estiver em Opus fora de `/spec` ou `/plan`, sugira `/model sonnet` antes de começar.
+- `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` → Opus. O cabeçalho vale só para a primeira resposta
+- Subagentes: `explorer`, `verifier` → Sonnet
+- Subagentes: `reviewer`, `security-auditor` → Opus
+- Os outros comandos → modelo da sessão. No `/task`, Escrita do código, no `.spec/profile.md`, diz quem escreve
 
 ## Subagentes
 
-- `explorer` — mapeia código e devolve resumo. Use antes de qualquer busca ampla.
+Cada um gasta tokens para refazer o contexto. Use para saída longa, busca ampla ou revisão independente; fora disso, leia você mesmo.
+
+- `explorer` — mapeia código e devolve resumo.
 - `reviewer` — revisa correção, testes e segurança mínima em contexto isolado.
 - `security-auditor` — audita áreas de segurança no `/review --deep` e no `/security`.
 - `verifier` — roda `./scripts/verify.sh` e devolve veredito curto.
+- `implementer` — escreve o código de uma `/task`, quando o projeto escolheu assim.
 
-Nunca leia mais de ~5 arquivos você mesmo para se orientar: delegue ao `explorer`.
-
-## Cache
-
-O prefixo (CLAUDE.md, AGENTS.md, state.md) precisa ficar estável durante a sessão.
-Não edite esses três no meio do trabalho — `/close` escreve neles por último.
+Uma mudança em CLAUDE.md, AGENTS.md ou state.md só é lida na próxima sessão: o `/close` escreve neles por último.

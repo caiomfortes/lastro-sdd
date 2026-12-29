@@ -10,7 +10,7 @@ For an overview, open the tutorial [`kit/docs/lastro/index.html`](../../kit/docs
 | [`01-getting-started.md`](01-getting-started.md) | installing, checking the verification, first feature |
 | [`02-commands.md`](02-commands.md) | each command, when to use it and what the skill header does |
 | [`03-git-and-github.md`](03-git-and-github.md) | Git terms, cycle of a task, CI and templates |
-| [`04-models-and-limits.md`](04-models-and-limits.md) | opusplan, model per skill, how to save quota |
+| [`04-models-and-limits.md`](04-models-and-limits.md) | model per session and per command, how to save quota |
 | [`05-multi-agent.md`](05-multi-agent.md) | subagents, Codex with the same skills, handoff |
 | [`06-security.md`](06-security.md) | basic and deep review, controls per area, scanners, running server, CI |
 | [`07-architecture-and-documentation.md`](07-architecture-and-documentation.md) | non-functional requirements, domain, ADRs, diagrams |

@@ -7,7 +7,7 @@ deve fazer, e só depois o agente programa. SDD é a sigla de *Spec-Driven Devel
 especificação.
 
 [![Conferir](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml)
-· Versão 4.1.6 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
+· Versão 4.2.0 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
 
 ![Tela do tutorial que acompanha o fluxo, com o ciclo de uma feature](docs/images/tutorial-pt-BR.png)
 
@@ -35,6 +35,7 @@ flowchart LR
 |---|---|---|
 | `/start` | resume onde o trabalho parou; na primeira vez, configura o projeto | o que fazer hoje |
 | `/spec` | entrevista você e escreve requisitos numerados | se os requisitos estão certos |
+| `/spec --quick` | mudança média: um arquivo, depois implementa e revisa tudo | uma aprovação |
 | `/plan` | desenha a solução e divide em tasks | se o plano faz sentido |
 | `/task` | escreve o teste, vê falhar, implementa e verifica | liberar a task |
 | `/review` | revisa em outro contexto, sem ver a conversa | o que corrigir |
@@ -98,7 +99,7 @@ No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
 | Caminho | Conteúdo |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` | regras lidas pelo agente em toda sessão |
-| `.claude/` | 17 comandos, 4 subagentes e as permissões |
+| `.claude/` | 17 comandos, 5 subagentes e as permissões |
 | `.spec/` | produto, requisitos, planos, tasks e estado |
 | `scripts/` | verificação, rastreio de requisitos, segurança e custo de contexto |
 | `.github/` | CI, modelo de PR e de issue |
@@ -111,7 +112,7 @@ No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
 - **Teste antes do código.** Um teste escrito depois tende a descrever o que o código faz, e não o que foi pedido.
 - **Quem implementa não revisa.** O `/review` roda em subagente sem acesso à conversa.
 - **O mais arriscado é bloqueado por configuração.** No Claude Code, o agente não lê `.env` com a ferramenta de
-  leitura nem executa `git push`. Uma instrução pode ser esquecida pelo modelo; uma permissão, não.
+  leitura nem executa `git push`, a menos que você escolha, no `/setup` ou no `/prefs`, aprovar cada envio. Uma instrução pode ser esquecida pelo modelo; uma permissão, não.
 - **Segurança com critérios escritos.** O `/review --deep` e o `/security` seguem 90 controles, com referência ao
   OWASP ASVS 5.0: login, autorização, endpoints, navegador, HTTPS, dados e integrações.
 

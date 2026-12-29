@@ -12,20 +12,22 @@ Quando se fala em "vários agentes", são duas coisas distintas.
 
 ### Nível 1 — subagentes dentro do Claude (já ativo)
 
-Quatro agentes em `.claude/agents/`. Você não os invoca; o Claude decide chamá-los.
+Cinco agentes em `.claude/agents/`. Você não os invoca; o Claude decide chamá-los.
 
 | Agente | Para quê | Modelo |
 |---|---|---|
-| `explorer` | achar onde as coisas estão no código | Haiku |
-| `reviewer` | revisar contra os requisitos, em contexto limpo | Sonnet |
-| `security-auditor` | conferir os controles de segurança das áreas tocadas | Sonnet |
-| `verifier` | rodar testes e devolver veredito curto | Haiku |
+| `explorer` | achar onde as coisas estão no código | Sonnet |
+| `reviewer` | revisar contra os requisitos, em contexto limpo | Opus |
+| `security-auditor` | conferir os controles de segurança das áreas tocadas | Opus |
+| `verifier` | rodar testes e devolver veredito curto | Sonnet |
+| `implementer` | escrever o código do `/task`, só se o projeto escolheu assim (guia 04) | escolhido |
 
 O ganho é de contexto, não de cota. Uma varredura de repositório na sessão principal
 custa dezenas de milhares de tokens e fica lá até o fim; feita pelo `explorer`, volta
 como doze linhas.
 
-Todos são somente leitura. Nenhum deles edita arquivo.
+Cada um gasta tokens próprios para refazer o contexto: o que é curto compensa ler na sessão.
+Só o `implementer` edita arquivos.
 
 ### Nível 2 — outro programa de IA (desligado por padrão)
 

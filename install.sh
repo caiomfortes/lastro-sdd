@@ -43,7 +43,7 @@ NEW=0; KEPT=0; MERGED=0; UPDATED=0; REMOVED=0; CONFLICTS=()
 # The documents in .spec/ belong to the project and are never replaced.
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 unedited() {  # file, relative path
-  case "$2" in .spec/features/_template/*) ;; .spec/*) return 1 ;; esac
+  case "$2" in .spec/features/_template/*|.spec/features/_template-quick/*) ;; .spec/*) return 1 ;; esac
   [ -f "$HERE/previous.sha256" ] && [ ! -L "$1" ] && grep -qxF "$(sha "$1")  $2" "$HERE/previous.sha256"
 }
 
@@ -66,6 +66,32 @@ install_file() {  # source, relative path
     cp -p "$f" "$target.sdd-new"; CONFLICTS+=("$rel")
   fi
 }
+
+# .claude/settings.json holds the protections. The rules of one of its lists, one per line and with the quotes:
+rules() { tr -d '\r\n' < "$1" | sed -nE 's/.*"'"$2"'"[[:space:]]*:[[:space:]]*\[(([^]"]|"([^"\\]|\\.)*")*)\].*/\1/p' | grep -oE '"([^"\\]|\\.)*"' || true; }
+PUSH='^"Bash\(git( -\*| -C \*)? push( \*|:\*)?\)"$'
+chose_push() { [ -n "$(rules "$1" ask | grep -E "$PUSH")" ] && [ -z "$(rules "$1" deny | grep -E "$PUSH")" ]; }
+# Rules of one list of a file that are in neither list of the other one. The ones about push are left out if the project chose approval.
+only_in() {  # file, list, other file, file with the choice about push
+  local known; known="$(rules "$3" deny; rules "$3" ask)"
+  rules "$1" "$2" | while IFS= read -r r; do
+    printf '%s\n' "$known" | grep -qxF -- "$r" && continue
+    chose_push "$4" && printf '%s\n' "$r" | grep -qE "$PUSH" && continue
+    printf '%s\n' "$r"; done
+}
+# Replacing the file does not remove a protection of the project nor undo its choice about push.
+carry_rules() {  # replaced file, new file
+  local tmp move=""; tmp="$(mktemp)"; chose_push "$1" && move=1
+  DENY="$(only_in "$1" deny "$2" "$1")" ASK="$(only_in "$1" ask "$2" "$1")" MOVE="$move" awk '
+    function put(s,   a, n, i) { n = split(s, a, "\n"); for (i = 1; i <= n; i++) if (a[i] != "") print "      " a[i] "," }
+    ENVIRON["MOVE"] != "" && /^ *"Bash\(git (-\* )?push( \*)?\)",$/ { held = held $0 "\n"; next }
+    { print }
+    /"deny": \[$/ { put(ENVIRON["DENY"]) }
+    /"ask": \[$/ { put(ENVIRON["ASK"]); printf "%s", held }' "$2" > "$tmp" && cat "$tmp" > "$2"; rm -f "$tmp"
+}
+
+# Before 4.2, any file that cited a requirement counted as its test. What the project already used is declared below.
+OLD_TRACE=0; [ -f "$DST/scripts/req-trace.sh" ] && [ ! -f "$DST/scripts/test-files.sh" ] && OLD_TRACE=1
 
 # The English kit is complete; the other language replaces the files that have a translation.
 while IFS= read -r -d '' f; do
@@ -92,6 +118,7 @@ if [ ! -e "$DST/.agents/skills" ]; then
 fi
 
 chmod +x "$DST"/scripts/*.sh 2>/dev/null || true
+[ "$OLD_TRACE" -eq 0 ] || (cd "$DST" && SDD_LANG="$LANG_OPT" bash "$HERE/kit/scripts/req-trace.sh" --declare)
 
 echo "$(m "Lastro SDD installed in" "Lastro SDD instalado em") $DST ($LANG_OPT)"
 echo "  $(m "new" "novos"): $NEW · $(m "updated" "atualizados"): $UPDATED · $(m "removed" "removidos"): $REMOVED · $(m "identical" "idênticos"): $KEPT · $(m ".gitignore updated" ".gitignore atualizado"): $([ "$MERGED" -gt 0 ] && m yes sim || m no não)"
@@ -136,7 +163,9 @@ if [ ${#CONFLICTS[@]} -gt 0 ]; then
       { m "# Files replaced by the flow" "# Arquivos substituídos pelo fluxo"; echo; echo
         m "The originals of what Lastro SDD replaced in this project. No agent loads this folder. To bring over rules, commands or parts of these files, type \`/setup previous\` in the agent, or \`/setup previous CLAUDE.md\` for a single one. To put a whole file back, move it to its original path. When nothing here is needed anymore, delete the folder." "Os originais do que o Lastro SDD substituiu neste projeto. Nenhum agente carrega esta pasta. Para trazer regras, comandos ou trechos destes arquivos, digite \`/setup previous\` no agente, ou \`/setup previous CLAUDE.md\` para um só. Para devolver um arquivo inteiro, mova-o para o caminho original. Quando nada daqui for mais necessário, apague a pasta."; echo; echo; } > "$STORE/README.md"
     fi
-    mv "$DST/$c" "$STORE/$t"; mv "$DST/$c.sdd-new" "$DST/$c"; printf -- '- [ ] `_previous-flow/%s` ← `%s`\n' "$t" "$c" >> "$STORE/README.md"; CHANGED=$((CHANGED + 1))
+    mv "$DST/$c" "$STORE/$t"; mv "$DST/$c.sdd-new" "$DST/$c"
+    [ "$c" != .claude/settings.json ] || carry_rules "$STORE/$t" "$DST/$c"
+    printf -- '- [ ] `_previous-flow/%s` ← `%s`\n' "$t" "$c" >> "$STORE/README.md"; CHANGED=$((CHANGED + 1))
   done
   chmod +x "$DST"/scripts/*.sh 2>/dev/null || true
   if [ "$CHANGED" -gt 0 ]; then
@@ -145,6 +174,12 @@ if [ ${#CONFLICTS[@]} -gt 0 ]; then
   if [ ${#KEEP[@]} -gt 0 ]; then
     echo; m "Kept as they were (the flow's version is next to them, as .sdd-new; /setup merges the two):" "Mantidos como estavam (a versão do fluxo ficou ao lado, como .sdd-new; o /setup junta as duas):"; echo
     printf '  %s\n' "${KEEP[@]}"
+    S="$DST/.claude/settings.json"; MISSING=""
+    case " ${KEEP[*]} " in *" .claude/settings.json "*) MISSING="$(only_in "$S.sdd-new" deny "$S" "$S")" ;; esac
+    if [ -n "$MISSING" ]; then
+      echo; m "Protections of this version that .claude/settings.json does not have yet. /setup adds them:" "Proteções desta versão que o .claude/settings.json ainda não tem. O /setup acrescenta:"; echo
+      printf '%s\n' "$MISSING" | sed 's/^"/  /; s/"$//'
+    fi
   fi
 fi
 # Commands of a version older than 3.5. They have the same names as the skills and would remain active next to them.

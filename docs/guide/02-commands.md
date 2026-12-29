@@ -13,28 +13,28 @@ Codex, with `$name`. It is the same file for both.
 
 | Command | When to use it | Model | What to expect |
 |---|---|---|---|
-| `/setup` | new project, or changing modes | Sonnet | configures by talking and applies the changes |
-| `/start` | opening any session | Haiku | 8 lines: where you stopped and the next step |
+| `/setup` | new project, or changing modes | Opus | configures by talking and applies the changes |
+| `/start` | opening any session | session | 8 lines: where you stopped and the next step |
 | `/spec` | new capability | Opus | interview, then numbered requirements and acceptance scenarios to approve |
 | `/clarify` | spec ready, before the plan | Opus | up to 5 questions about what nobody thought of saying |
 | `/plan` | spec approved | Opus | solution design, test strategy, then tasks |
-| `/analyze` | after `/plan`, before `/task` | Sonnet | checks whether spec, plan and tasks agree |
+| `/analyze` | after `/plan`, before `/task` | Opus | checks whether spec, plan and tasks agree |
 | `/task` | implementing | session | takes a task, you authorize it, it implements and tests |
-| `/fix` | bug outside the flow | session | locates, proposes, makes the smallest correction |
-| `/verify` | checking that it is green | Haiku | test result in a few lines |
-| `/review` | task finished | session | review by an agent that did not implement |
-| `/review --deep` | money, login, permission, personal data, integration | session | review plus security auditors in parallel |
-| `/close` | end of a session | Haiku | saves state, prunes history, prepares git commands |
-| `/close --full` | end of a feature, or every 5 sessions | Haiku | the above, plus reconciling spec and documentation |
-| `/security --quick` | before a push | Sonnet | leaked secrets only |
-| `/security --area X` | auditing one area (AUTH, ACC, API, WEB, NET, DATA, INT) | Sonnet | verdict per control |
-| `/security` | auditing the project, including old code | Sonnet | scanners and controls of the areas present |
-| `/security --deploy` | before releasing to production | Sonnet | complete checklist with a verdict per item |
-| `/budget` | sessions getting expensive | Haiku | measures the fixed cost and says what to cut |
-| `/prefs` | changing the configuration | Sonnet | applies the change of mode or language |
-| `/adr` | structural decision | Sonnet | records context, alternatives and consequences |
-| `/docs` | when you want documentation for people | Sonnet | `ARCHITECTURE.md` and diagrams, on demand |
-| `/handoff` | delegating to another agent | Sonnet | see guide 05 |
+| `/fix` | bug outside the flow | Opus | locates, proposes, makes the smallest correction |
+| `/verify` | checking that it is green | session | test result in a few lines |
+| `/review` | task finished | Opus | review by an agent that did not implement |
+| `/review --deep` | money, login, permission, personal data, integration | Opus | review plus security auditors in parallel |
+| `/close` | end of a session | session | saves state, prunes history, prepares git commands |
+| `/close --full` | end of a feature, or every 5 sessions | session | the above, plus reconciling spec and documentation |
+| `/security --quick` | before a push | Opus | leaked secrets only |
+| `/security --area X` | auditing one area (AUTH, ACC, API, WEB, NET, DATA, INT) | Opus | verdict per control |
+| `/security` | auditing the project, including old code | Opus | scanners and controls of the areas present |
+| `/security --deploy` | before releasing to production | Opus | complete checklist with a verdict per item |
+| `/budget` | sessions getting expensive | session | measures the fixed cost and says what to cut |
+| `/prefs` | changing the configuration | session | applies the change of mode or language |
+| `/adr` | structural decision | session | records context, alternatives and consequences |
+| `/docs` | when you want documentation for people | session | `ARCHITECTURE.md` and diagrams, on demand |
+| `/handoff` | delegating to another agent | session | see guide 05 |
 
 ## Details
 
@@ -52,6 +52,14 @@ It works on **one feature at a time**, in `.spec/features/NNN-name/`. The requir
 A requirement like this can be tested. "The system must validate emails" cannot.
 
 It lists the file names in `references/` and asks before opening anything.
+
+#### Quick mode: `/spec --quick`
+
+For a medium change: up to five requirements, without payment, login, permission, personal data or an architecture decision. It writes a single file, with
+requirements, out of scope, decisions and tasks, and asks for **one approval**. After it, everything is implemented, test first, verified and reviewed without
+another stop. It only stops for a decision the file does not cover. If the change does not fit, it says why and points to the full flow.
+
+`/spec --quick NNN` resumes one that was interrupted. Commit and push stay as in the rest of the flow.
 
 ### `/clarify`
 
@@ -102,7 +110,7 @@ end of a feature to check requirement by requirement and update the documentatio
 Each skill declares model and tools in the block between `---`. For `/verify`:
 
 ```yaml
-model: haiku
+model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh *), Bash(tail *)
 disallowed-tools: Edit, Write, NotebookEdit
 ```

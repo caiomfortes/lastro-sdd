@@ -7,6 +7,42 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.2.0
+
+### Novo
+
+**Modo rápido para mudanças médias: `/spec --quick`.** Um arquivo só, com requisitos e tarefas, e uma aprovação; depois o Claude implementa com o teste antes, verifica e revisa. Entre o `/fix` e o ciclo completo não havia nada.
+Ele recusa pagamento, login, permissão, dado pessoal, decisão de arquitetura e pedidos com mais de cinco requisitos, e indica o ciclo completo.
+
+**Escolha de quem escreve o código do `/task`.** No `/setup` ou no `/prefs`: a própria sessão, ou o subagente novo `implementer`, em Sonnet ou Opus. O padrão é a própria sessão, que custou menos na nossa medição.
+
+**Push com aprovação, se você quiser.** No `/setup` ou no `/prefs`, você pode deixar o agente enviar, perguntando a cada vez. De fábrica, continua proibido. A atualização mantém a sua escolha, também na Lite com `--replace all`, e diz quais proteções a sua configuração ainda não tem.
+
+**Dois avisos na revisão.** `change-check.sh` avisa quando um teste que cita um requisito mudou e o requisito não, e quando a mudança passa de 400 linhas. Um teste ajustado para caber no código esconde o erro.
+
+**Lista de dependências (SBOM) no CI.** Sai em CycloneDX e fica guardada na execução, para saber depois se uma versão com falha estava no projeto.
+
+### Mudado
+
+**Uma sessão, um modelo.** A recomendação agora é abrir em Opus, `claude --model opus`, e não trocar no meio: cada troca relê a conversa sem cache e costuma custar mais do que economiza. O modelo do cabeçalho de um comando vale só
+para a primeira resposta. `opusplan` deixa de ser recomendado, porque o plan mode normalmente bloqueia os arquivos que o `/spec` e o `/plan` gravam.
+
+**Modelos dos comandos e subagentes.** Decisão e investigação usam Opus, inclusive `/fix`, `/review`, `/security`, `reviewer` e `security-auditor`; os dois últimos com `effort: high`. `explorer` e `verifier` usam Sonnet. Os demais comandos usam
+o modelo da sessão, e nada usa Haiku. As revisões gastam mais tokens.
+
+**O rastreio só conta citação em arquivo de teste.** Antes, um requisito citado num documento ou num comentário podia aparecer como testado. Quando a citação está em outro lugar, a mensagem mostra o arquivo e como declarar a pasta. A
+atualização declara sozinha as pastas, ou só os arquivos, que o projeto já usava.
+
+**O `reviewer` procura teste ou CI enfraquecido e código duplicado.** São formas comuns de um agente fazer a verificação passar sem resolver o problema.
+
+### Corrigido
+
+**`git push`, `git reset --hard` e `git clean` também são proibidos com `git -C pasta`.** Antes, essa forma passava pela proteção. No push, vale qualquer opção antes do comando, como em `git --no-pager push`.
+
+**As ferramentas do CI têm versão fixa e SHA-256 conferido antes de executar.** O opengrep era instalado por um script que podia mudar sem aviso. Os jobs e os downloads também passaram a ter limite de tempo. Na Lite, se você editou o `ci.yml`, acrescente `fetch-depth: 0` ao `actions/checkout`: sem isso, a mudança não pode ser comparada no CI.
+
+**`security-scan.sh --areas` encontra a branch principal com outro nome**, como `develop`. Antes, dizia que nada tinha mudado. Se não encontrar, agora avisa.
+
 ## 4.1.6
 
 A Lite não mudou; o número acompanha o da Pro.

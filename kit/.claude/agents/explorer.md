@@ -2,7 +2,7 @@
 name: explorer
 description: Maps the code and answers specific questions about where things are. Read only.
 tools: Read, Glob, Grep
-model: haiku
+model: sonnet
 ---
 
 # Explorer

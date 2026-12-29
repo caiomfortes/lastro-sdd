@@ -79,7 +79,7 @@ check .spec/product.md 200
 check .spec/domain.md 150
 
 echo
-echo "$(m "=== MCP servers ===" "=== MCPs (schema entra em toda sessão, usado ou não) ===")"
+echo "$(m "=== MCP servers ===" "=== Servidores MCP ===")"
 FOUND=0
 for f in .mcp.json "$HOME/.claude.json" "$HOME/.claude/settings.json"; do
   [ -f "$f" ] || continue
@@ -90,4 +90,4 @@ if [ "$FOUND" -eq 0 ]; then
   echo "$(m "  no local MCP configuration found." "  nenhuma configuração MCP local encontrada.")"
 fi
 echo "$(m "  Confirm with: claude mcp list" "  Confirme com: claude mcp list")"
-echo "$(m "  Each server can cost thousands of tokens per session. Disconnect what you did not use this week." "  Cada servidor custa ~5k a 25k tokens por sessão. Desligue o que não usou na semana.")"
+echo "$(m "  Claude Code loads only the tool names until they are used. See the real cost in /context." "  O Claude Code carrega só o nome das ferramentas até o uso. Veja o custo real no /context.")"
