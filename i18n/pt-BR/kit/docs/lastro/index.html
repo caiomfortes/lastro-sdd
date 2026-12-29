@@ -69,7 +69,7 @@ const SCR={'verify.sh':'verify','req-trace.sh':'trace','change-check.sh':'change
 let ed=document.documentElement.dataset.edicao;const unica='unica' in document.documentElement.dataset;if(!unica)try{ed=localStorage.getItem('lastro-edicao')||ed}catch{}
 const pro=()=>ed==='pro';
 // Na Pro, os comandos têm o prefixo do plugin e os scripts são subcomandos de "sdd".
-const E=h=>{if(!pro())return h;for(const[f,c]of Object.entries(SCR))h=h.replaceAll('./scripts/'+f,'sdd '+c).replaceAll(f,'sdd '+c);return h.replace(new RegExp('(?<![\\w./*:\\]}-])/('+NOMES+')(?![\\w/.-])','g'),'/sdd:$1')};
+const E=h=>{if(!pro())return h;for(const[f,c]of Object.entries(SCR))h=h.replaceAll('./scripts/'+f,'sdd '+c).replaceAll(f,'sdd '+c);return h.replace(new RegExp('(?<![\\w./*:\\]}-])/('+NOMES+')(?![\\w/-]|\\.\\w)','g'),'/sdd:$1')};
 /* conteúdo */
 const T={
 start:{n:'Abrir a sessão',c:'/start',i:'<code>.spec/state.md</code>, já carregado',o:'Nenhum',e:'Escolher a próxima ação',w:'Mostra em até 8 linhas a feature ativa, a task ativa, o ponto de parada e as pendências.',t:[['v','/start'],['a','Feature ativa: nenhuma. Última entrega: 006-login.\nPróximo passo: cadastro de clientes.']]},
@@ -150,7 +150,7 @@ const PB_P=[['“Its source doesn\'t match” ao adicionar o marketplace','A má
 const W=[['Leitura',[['a1','Ler “Visão geral” e “Ciclo de uma feature”'],['a2','Ler <code>.spec/product.md</code>'],['a3','Ler <code>.spec/domain.md</code>']]],['Ambiente',[['b1','Clonar o projeto e instalar as dependências'],['b2','Rodar <code>./scripts/verify.sh</code>'],['b3','Abrir o agente e executar <code>/start</code>']]],['Uma feature entregue',[['c1','Abrir uma pasta em <code>.spec/features/</code>'],['c2','Localizar o teste de um requisito'],['c3','Localizar o PR correspondente']]],['Primeira task',[['d1','Implementar uma task pequena com <code>/task</code>'],['d2','Executar <code>/review</code> e abrir o PR'],['d3','Encerrar com <code>/close</code>']]]];
 let ok={};try{ok=JSON.parse(localStorage.getItem('lastro-semana')||'{}')||{}}catch{}
 /* Endereço da cópia: preenchido dentro de um projeto; na página avulsa, a pessoa digita. */
-const REAL='',CTA='[SUA-CONTA-GITHUB]',ORI=CTA+'/[REPOSITORIO-DA-COPIA]',VER='4.2.0',AUT='autor/lastro-sdd-pro';
+const REAL='',CTA='[SUA-CONTA-GITHUB]',ORI=CTA+'/[REPOSITORIO-DA-COPIA]',VER='4.2.1',AUT='autor/lastro-sdd-pro';
 
 const P={
 inicio:['Visão geral',()=>top('Lastro SDD','Um modo de trabalhar com Claude Code e Codex em que primeiro se escreve o que o sistema deve fazer, e só depois o agente programa.')+

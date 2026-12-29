@@ -7,6 +7,12 @@ um ano, se a mudança ainda faz sentido.
 
 ---
 
+## 4.2.1
+
+### Corrigido na Pro
+
+**Comando no fim da frase com o nome certo.** Seguido de ponto, ele aparecia sem o prefixo do plugin: `/security.` em vez de `/sdd:security.`. Acontecia no tutorial e na descrição do subagente `implementer`. O `sdd budget` também citava `/spec` e `/plan` sem o prefixo.
+
 ## 4.2.0
 
 ### Novo

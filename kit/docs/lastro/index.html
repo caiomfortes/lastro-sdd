@@ -69,7 +69,7 @@ const SCR={'verify.sh':'verify','req-trace.sh':'trace','change-check.sh':'change
 let ed=document.documentElement.dataset.edicao;const unica='unica' in document.documentElement.dataset;if(!unica)try{ed=localStorage.getItem('lastro-edicao')||ed}catch{}
 const pro=()=>ed==='pro';
 // In Pro, commands have the plugin prefix and scripts are subcommands of "sdd".
-const E=h=>{if(!pro())return h;for(const[f,c]of Object.entries(SCR))h=h.replaceAll('./scripts/'+f,'sdd '+c).replaceAll(f,'sdd '+c);return h.replace(new RegExp('(?<![\\w./*:\\]}-])/('+NOMES+')(?![\\w/.-])','g'),'/sdd:$1')};
+const E=h=>{if(!pro())return h;for(const[f,c]of Object.entries(SCR))h=h.replaceAll('./scripts/'+f,'sdd '+c).replaceAll(f,'sdd '+c);return h.replace(new RegExp('(?<![\\w./*:\\]}-])/('+NOMES+')(?![\\w/-]|\\.\\w)','g'),'/sdd:$1')};
 /* content */
 const T={
 start:{n:'Open the session',c:'/start',i:'<code>.spec/state.md</code>, already loaded',o:'Nothing',e:'Choose the next action',w:'Shows in up to 8 lines the active feature, the active task, where work stopped and what is pending.',t:[['v','/start'],['a','Active feature: none. Last delivery: 006-login.\nNext step: customer registration.']]},
@@ -149,7 +149,7 @@ const PB_P=[['“Its source doesn\'t match” when adding the marketplace','The 
 const W=[['Reading',[['a1','Read “Overview” and “Feature cycle”'],['a2','Read <code>.spec/product.md</code>'],['a3','Read <code>.spec/domain.md</code>']]],['Environment',[['b1','Clone the project and install the dependencies'],['b2','Run <code>./scripts/verify.sh</code>'],['b3','Open the agent and run <code>/start</code>']]],['A delivered feature',[['c1','Open a folder in <code>.spec/features/</code>'],['c2','Find the test of a requirement'],['c3','Find the corresponding PR']]],['First task',[['d1','Implement a small task with <code>/task</code>'],['d2','Run <code>/review</code> and open the PR'],['d3','Finish with <code>/close</code>']]]];
 let ok={};try{ok=JSON.parse(localStorage.getItem('lastro-semana')||'{}')||{}}catch{}
 /* Address of the copy: filled in inside a project; in the standalone page, the person types it. */
-const REAL='',CTA='[YOUR-GITHUB-ACCOUNT]',ORI=CTA+'/[COPY-REPOSITORY]',VER='4.2.0',AUT='author/lastro-sdd-pro';
+const REAL='',CTA='[YOUR-GITHUB-ACCOUNT]',ORI=CTA+'/[COPY-REPOSITORY]',VER='4.2.1',AUT='author/lastro-sdd-pro';
 
 const P={
 overview:['Overview',()=>top('Lastro SDD','A way of working with Claude Code and Codex in which you first write what the system must do, and only then does the agent write code.')+

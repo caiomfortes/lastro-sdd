@@ -6,6 +6,12 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.2.1
+
+### Fixed in Pro
+
+**A command at the end of a sentence has the right name.** Followed by a period, it appeared without the plugin prefix: `/security.` instead of `/sdd:security.`. It happened in the tutorial and in the description of the `implementer` subagent. `sdd budget` also cited `/spec` and `/plan` without the prefix.
+
 ## 4.2.0
 
 ### New
