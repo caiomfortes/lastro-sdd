@@ -18,7 +18,7 @@
 
 ## Política de testes
 
-> Preenchida no `/setup`. Vale para toda feature; o `plan.md` decide o nível de cada REQ.
+> Preenchida no primeiro `/start`. Vale para toda feature; o `plan.md` decide o nível de cada REQ.
 
 - Ferramenta de teste: —
 - Onde ficam os testes: —

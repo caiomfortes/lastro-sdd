@@ -64,7 +64,7 @@ Granularity rules: a task fits in one session; infrastructure before feature; ev
 one REQ. If a task cites none, the spec is incomplete: go back to `/spec`.
 
 Mark the **Parallel** column as `yes` only when the task does not edit any file that another pending task
-edits and does not depend on a contract that is not written yet. `/handoff` uses it to know what can go to
+edits and does not depend on a contract that is not written yet. The `handoff` skill uses it to know what can go to
 another agent at the same time.
 
 ## 5. Structural decisions
@@ -72,8 +72,7 @@ another agent at the same time.
 While designing, mark the decisions that meet the **three** conditions of an ADR: hard to revert, had a
 serious alternative that was rejected, and constrains future decisions. Record them in the `plan.md` table.
 
-If there are any, tell the user how many and suggest `/adr` to record them. **Suggest it once.** If they do
-not want it, move on.
+If there are any, tell the user how many and offer the `adr` skill to record them. **Offer it once**, and invoke it if they accept.
 
 Non-functional requirements are the most common source of structural decisions. If the spec has `NFR` items,
 check that the plan answers each one, and whether the answer was a choice between alternatives.

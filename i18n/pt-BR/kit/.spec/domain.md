@@ -20,7 +20,7 @@
 ## Entidades
 
 > Só as que importam para entender o negócio. Tabela de junção e coisa de infraestrutura
-> não entram — elas aparecem no diagrama ER, que é gerado sob demanda pelo `/docs er`.
+> não entram — elas aparecem no diagrama ER, que é gerado quando você pede o diagrama ER.
 
 | Entidade | O que representa | Relaciona-se com |
 |---|---|---|

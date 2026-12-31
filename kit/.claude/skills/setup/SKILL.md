@@ -1,7 +1,8 @@
 ---
 name: setup
-description: "Configures or reconfigures the SDD flow in the project by talking to the user: detects the stack, writes the product document and applies the modes. Use when .spec/profile.md has not been filled in yet."
+description: "Configures or reconfigures the flow in the project by talking to the user, and brings in what the project had before. Use when .spec/profile.md is not filled in, when there are .sdd-new files, or when called by /prefs."
 argument-hint: "[previous [file]]"
+user-invocable: false
 model: opus
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./scripts/verify.sh *), Bash(git status *), Bash(gh auth status *), Bash(ls *), Bash(find *)
 ---
@@ -29,9 +30,10 @@ commands, conventions) and propose the merge. Project content goes into the new 
 if it is a rule for any agent, or into the new `CLAUDE.md` if it is specific to Claude. Save
 only after the user agrees. At the end, delete the `.sdd-new` file.
 
-From `.claude/settings.json.sdd-new`, add the new rules to the project's lists and remove none. Exception: if the project
-has `Bash(git push *)` in `ask` and not in `deny`, it chose push with approval. Keep every push rule in `ask`,
-and write the choice in Push, in the modes table of `.spec/profile.md`: the agent follows that line.
+From `.claude/settings.json.sdd-new`, add the new rules to the project's lists and remove none. For push,
+follow what the project already has: if a rule that blocks push to any branch is in `deny`, as `Bash(git push *)`, keep all of them in `deny` and none in `ask`,
+even if it misses `git -C`;
+otherwise, keep them in `ask`. A rule about one branch stays as it is, and the others continue with approval. If Push, in the modes table of `.spec/profile.md`, says something else, tell the user: the stricter one applies.
 
 `AGENTS.md` keeps its 100-line limit. An old rule that does not fit goes to
 `.spec/constitution.md` (if technical) or is dropped with the user's knowledge.
@@ -47,7 +49,7 @@ Most projects do not start from zero, and each one worked in its own way. Look f
   ask, one by one: keep it or set it aside. To set aside, move it to `_previous-flow/` without the leading dot,
   rename `AGENTS.md` and `CLAUDE.md` there to `*.old.md`, and add it to that `README.md`. Never delete an original.
 
-**`/setup previous [file]`:** the user wants only this section, at any moment after the installation. Do it for the files not yet
+**`previous [file]`**, usually from `/prefs previous`: the user wants only this section, at any moment after the installation. Do it for the files not yet
 checked, or for the one named, even if checked, and stop. Do not repeat the rest of the configuration.
 
 Do not assume a known format. Read each original and sort its content into three lists: **belongs to the project** (business rules,
@@ -98,14 +100,16 @@ One round only, grouped. Do not run a ten-turn interview.
    writes in a language other than the recorded one.
 2. **Alone or in a team?**
 3. **Will another AI program be used as well?** (Codex, Copilot, Cursor, Gemini, Aider)
-4. **Teaching mode?** Extra explanations in each task summary.
+4. **Teaching mode, for you?** Extra explanations in each task summary.
 5. **Is there personal data, payment, health data or an admin area?** If so, the level in
    `.spec/security.md` is 2; otherwise, 1. Fill in the tables of that file with what you already
    know and leave the rest to the `/spec` of each feature.
-6. **May the agent run `git push`?** By default it cannot: you prepare the commands and the user runs them. The other
-   option is for you to run them, with an approval each time.
+6. **May the agent run `git push` for you?** By default it may, with an approval each time. The other option is to block it:
+   you prepare the command and the user runs it.
 7. **Who writes the code of `/task`?** The session itself, or a subagent on Sonnet or on Opus. Show the default of
    `.spec/profile.md` and keep it if the user has no preference.
+
+   The answers to 4, 6 and 7 are personal: see "The choices of each person", in step 4.
 8. Confirm what you detected: "I see Django and pytest, and the tests run with `manage.py test`.
    Is that right?"
 
@@ -175,6 +179,41 @@ At the end, group the feature index by journey.
 
 Each answer becomes real configuration. **You do it; you do not instruct.**
 
+### The choices of each person
+
+Push, teaching mode, who writes the code and the data of the person's machine belong to the person, not to the project. Write them in
+`.spec/profile.local.md`, which is outside Git, and say that the change is valid only for this person. `.spec/profile.md` holds the
+default of the project: change it only if the user asks to change it for everyone, and say that it reaches the others through Git.
+
+The file has only what differs from the project. Create it on the first choice, in the language of `.spec/lang`, with the names of
+the lines of `.spec/profile.md`:
+
+```markdown
+# Personal profile
+
+> Outside Git. Only what you changed from `.spec/profile.md`. Adjustable with `/prefs`.
+
+## Modes
+
+| Mode | Value | What changes |
+|---|---|---|
+| Teaching | `on` | adds "new terms" and a test script at the end of each task |
+
+## My machine
+
+- —
+```
+
+### Personal data in the project profile
+
+Do not mix it with the questions above: do it at the end, in a round of its own.
+Look in `.spec/profile.md` for personal data: paths of one machine, accounts and user names, clients, other projects of the person.
+Show each excerpt and ask whether to move it to "My machine", in `.spec/profile.local.md`. Move it only after the user says yes, and
+warn that the Git history still has it. Without a yes, leave it where it is.
+
+If `./scripts/verify.sh --check` warns that a personal file is in Git, show the command, `git rm --cached` with that file, and run it
+only if the user agrees.
+
 ### Solo (default)
 
 Nothing to do besides recording it in `.spec/profile.md`.
@@ -208,25 +247,28 @@ Nothing to do besides recording it in `.spec/profile.md`.
   Codex finds the same skills through it (`$spec`, `$task`…). If the project is used on Windows
   without symbolic link support, warn the user: there the folder has to be copied.
 - Point to the "Multi-agent" guide in the flow documentation.
-- If the user answered that they will **not** use it, remove nothing: `.agents/` and `/handoff`
+- If the user answered that they will **not** use it, remove nothing: `.agents/` and the `handoff` skill
   stay inactive and cost no context.
 
 ### Teaching mode
 
-Record it in `.spec/profile.md`. It adds a "new terms" block and a manual test script to the
+Record it as a choice of the person. It adds a "new terms" block and a manual test script to the
 **end** of each task summary. It does not change the body of the answers.
 
 ### Who writes the code
 
-Record the choice in Code writing (`Escrita do código`), in the modes table of `.spec/profile.md`: `session` (translated if the file is
+Record it as a choice of the person, in the line Code writing (`Escrita do código`): `session` (translated if the file is
 in Portuguese), `sonnet` or `opus`. `/task` reads it. In Codex and other agents the session always writes, whatever the choice is.
 
-### Push with approval
+### Push
 
-Only if the user chose it.
-In `.claude/settings.json`, move `Bash(git push *)`, `Bash(git -* push)` and `Bash(git -* push *)` from `deny` to `ask`, and
-change nothing else there. To block again, move them back.
-Then update Push in the modes table of `.spec/profile.md`, in the language of the file.
+Approval each time is the default of the flow. Act only if the user chose something else.
+To block it only for this person, add `Bash(git push *)`, `Bash(git -* push)` and `Bash(git -* push *)` to `permissions.deny` of
+`.claude/settings.local.json`; create the file if needed and keep everything else in it. To go back to approval, remove only those three.
+If the file is not valid JSON, stop and say so. Do not touch `.claude/settings.json` for the choice of one person: a push rule in its
+`deny` means that the project blocks push for everyone. Say so, and move the rules from `deny` to `ask` there only if the user explicitly
+asks to change it for the whole team.
+Then update the line Push: in `.spec/profile.local.md` for the person, in `.spec/profile.md` for the team.
 
 ## 5. Verify for real
 

@@ -18,7 +18,7 @@
 
 ## Test policy
 
-> Filled in by `/setup`. Applies to every feature; `plan.md` decides the level of each REQ.
+> Filled in at the first `/start`. Applies to every feature; `plan.md` decides the level of each REQ.
 
 - Test tool: —
 - Where the tests are: —

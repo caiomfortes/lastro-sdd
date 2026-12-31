@@ -1,9 +1,9 @@
 # Architecture decision records
 
-One decision per file. Written by `/adr`.
+One decision per file. Written by the agent, with the `adr` skill, after your yes.
 
 **No agent reads this folder automatically.** It is consulted when someone cites an ADR by path, or
-when `/docs` builds `ARCHITECTURE.md`.
+when the `docs` skill builds `ARCHITECTURE.md`.
 
 | # | Decision | Status | Date |
 |---|---|---|---|

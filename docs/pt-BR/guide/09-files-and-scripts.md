@@ -112,5 +112,5 @@ serve para comparar duas medições, não como valor exato.
 | `/review --deep` | | sim | sim | completo | | |
 | `/security --deploy` | | | | completo | sim, por você | |
 | `/close --full` | | sim | | | | |
-| `/budget` | | | | | | sim |
+| skill `budget`, no `/prefs` | | | | | | sim |
 | CI, em cada PR | sim | sim | pelo `verify` | gitleaks e opengrep direto | | |

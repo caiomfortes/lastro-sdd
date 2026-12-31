@@ -1,13 +1,15 @@
 ---
 name: adr
-description: Records an architecture decision (ADR) with rejected alternatives and consequences.
+description: Records an architecture decision (ADR) with rejected alternatives. Use when the user accepts it in /plan or /task, or asks for it.
 argument-hint: "[decision]"
-disable-model-invocation: true
+user-invocable: false
 model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git log *)
 ---
 
 # /adr
+
+Write files only if the user asked for this or accepted your offer.
 
 Records an **architecture decision** (context, alternatives considered, choice and consequences) in
 `docs/adr/NNNN-title.md`.
@@ -31,7 +33,7 @@ imposes or using the library the whole project already uses: none of these is an
 
 ### 1. Find out the decision
 
-If the user called `/adr` with no argument, ask which decision. If it came from your suggestion in `/plan` or
+If the user did not say which decision, ask. If it came from your suggestion in `/plan` or
 `/task`, you already know.
 
 Confirm the three conditions before writing. If any fails, say so and propose recording one line in
@@ -68,5 +70,5 @@ An ADR is not deleted or edited. Mark it as `Superseded by NNNN` and write a new
 
 ## Cost
 
-`docs/adr/` is **never** loaded automatically. It is read only when someone cites an ADR by path, or when `/docs`
+`docs/adr/` is **never** loaded automatically. It is read only when someone cites an ADR by path, or when the `docs` skill
 builds the architecture document.

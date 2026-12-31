@@ -6,7 +6,7 @@
 
 | Etapa | O que acontece |
 |---|---|
-| `/setup` | define o nível do projeto (1 ou 2) em `.spec/security.md` |
+| o primeiro `/start` | define o nível do projeto (1 ou 2) em `.spec/security.md` |
 | `/spec` | identifica as áreas tocadas e transforma as decisões em requisitos |
 | `/plan` | define o teste de cada requisito de segurança |
 | `/task` | escreve o teste antes do código |

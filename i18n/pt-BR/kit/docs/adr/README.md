@@ -1,9 +1,9 @@
 # Registros de decisão de arquitetura
 
-Uma decisão por arquivo. Escritos pelo `/adr`.
+Uma decisão por arquivo. Escritos pelo agente, com a skill `adr`, depois do seu sim.
 
 **Nenhum agente lê esta pasta automaticamente.** Ela é consultada quando alguém cita um ADR
-por caminho, ou quando o `/docs` monta o `ARCHITECTURE.md`.
+por caminho, ou quando a skill `docs` monta o `ARCHITECTURE.md`.
 
 | # | Decisão | Status | Data |
 |---|---|---|---|

@@ -1,13 +1,14 @@
 ---
 name: budget
-description: Measures the project's fixed context cost and points out what to cut.
-disable-model-invocation: true
+description: Measures the project's fixed context cost and points out what to cut. Use when sessions get expensive or slow.
+user-invocable: false
 model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/ctx-budget.sh *), Bash(wc *)
-disallowed-tools: Edit, Write, NotebookEdit
 ---
 
 # /budget
+
+**Read only.** You measure and propose; you change nothing without the user's order.
 
 Run it when sessions start to get expensive or slow.
 

@@ -6,19 +6,24 @@
 
 ## Project context
 
-Read `.spec/profile.md` (stack, commands, platform). Do not detect the environment again every session.
+Read `.spec/profile.md` (stack, commands, platform) and, if it exists, `.spec/profile.local.md`: the choices of this person,
+which win over the project's. In Push, `blocked` in either one wins.
+The personal file is only for this machine. Never copy it to a file in Git, not even in part. Do not detect the environment again every session.
 
 **Language.** Talk to the user in the language they use. Write project files in the language of `.spec/lang`.
 
 ## Flow
 
-`/start` → `/spec` → (`/clarify`) → `/plan` → `/task` → `/review` → `/close`
+`/start` → `/spec` → `/plan` → `/task` → `/review` → `/close`
 
-Others: `/fix` `/verify` `/analyze` `/security` `/adr` `/docs` `/handoff` `/budget` `/prefs`
+Others: `/fix` `/prefs` `/security`
+
+Not in the menu; you use them at the right step or when the user asks in their own words. Never tell the user to type them:
+`setup` `clarify` `analyze` `adr` `budget` `verify` `docs` `handoff`
 
 Each step is a skill in `.claude/skills/<name>/SKILL.md` (mirrored in `.agents/skills/`).
 In Claude Code, `/name`. In Codex, `$name`. In an agent without skills, read the `SKILL.md` and follow it.
-`/setup` runs on its own at the first `/start`; configuration is done by talking, never by hand.
+`setup` runs on its own at the first `/start`; configuration is done by talking, never by hand.
 
 Never move to the next phase unless the user asks. Each command acts only within its own scope.
 Exception: in `/spec --quick`, the approval of the file covers everything up to the review.
@@ -28,8 +33,8 @@ Exception: in `/spec --quick`, the approval of the file covers everything up to 
 1. **Evidence, not claims.** Run `./scripts/verify.sh` and show the result. Never say "it works" without real output.
 2. **Stop at decisions.** Product, stack or architecture: ask, do not assume.
 3. **Do not invent APIs or packages.** If unsure whether a method or dependency exists, check or say you do not know.
-4. **Local Git belongs to the user.** You prepare the commands; the user runs `commit` and `push`.
-   With Push on `approval` in `.spec/profile.md`, you run both, asking each time.
+4. **Commit and push only with the user's approval**, asked each time. You run them after the yes.
+   With Push on `blocked`, you only prepare the push command, and the user runs it.
 5. **Minimum scope.** Do not refactor outside the task. Do not add what was not asked for.
 6. **One owner per file.** If `.spec/board.md` marks a task as another agent's, do not touch its scope.
 

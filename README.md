@@ -6,7 +6,7 @@ A workflow for programming with **Claude Code** and **Codex** in which you first
 the agent write code. SDD stands for *Spec-Driven Development*.
 
 [![Check](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/check.yml)
-· Version 4.2.1 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
+· Version 4.3.0 · [Apache 2.0 license](LICENSE) · [What changed](CHANGELOG.md)
 
 ![Tutorial screen included with the flow, showing the cycle of a feature](docs/images/tutorial.png)
 
@@ -40,7 +40,8 @@ flowchart LR
 | `/review` | reviews in another context, without seeing the conversation | what to fix |
 | `/close` | saves the state for the next session | — |
 
-There are eleven more, for bug fixes, security, architecture decisions and documentation:
+The menu has three more: `/fix`, for bugs; `/security`, for audits; and `/prefs`, for your preferences. For the rest, such as running the tests,
+recording a decision or generating documentation, ask in your own words:
 [command guide](docs/guide/02-commands.md).
 
 ### From request to test
@@ -68,7 +69,7 @@ RESULT: 1/2 requirements with a test citing the ID.
 |---|---|
 | I joined a project that already uses Lastro (`.claude/skills/start` exists in the folder) | nothing to install: open `claude` in the project folder and type `/start` |
 | I am going to create a new project | create the folder, run `git init` in it, install as below and type `/start` |
-| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/setup` |
+| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/prefs` |
 
 **Requirements:** Git, Bash and [Claude Code](https://code.claude.com/docs) or Codex. On Windows, use WSL.
 
@@ -80,12 +81,12 @@ cd [PROJECT-FOLDER] && claude
 
 Replace `[PROJECT-FOLDER]`, including the brackets, with the path of your project's folder, such as `~/projects/shop`. The rest is typed as it is.
 
-In the session, type `/start` in a new project, or `/setup` in a project in progress. It detects the language, asks a few questions and configures the rest.
+In the session, type `/start` in a new project, or `/prefs` in a project in progress. It detects the language, asks a few questions and configures the rest.
 
 If a file with the same name exists, such as a
-`CLAUDE.md`, the installer asks which ones to replace. **Nothing is deleted**: the originals stay in `_previous-flow/`, and `/setup previous` brings your rules back.
+`CLAUDE.md`, the installer asks which ones to replace. **Nothing is deleted**: the originals stay in `_previous-flow/`, and `/prefs previous` brings your rules back.
 
-**Does the project already have an older flow, in `.claude/commands`?** Commit first, install, and type `/setup`. The agent shows the
+**Does the project already have an older flow, in `.claude/commands`?** Commit first, install, and type `/prefs`. The agent shows the
 list of old files, keeps them in `_previous-flow/` with your approval and brings your rules, commands and CI steps to the new ones.
 
 In Codex, the commands use a dollar sign: `$start`, `$spec`, `$task`.
@@ -104,7 +105,7 @@ The agent talks to you in the language you use. The internal instructions of the
 | Path | Content |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` | rules the agent reads in every session |
-| `.claude/` | 17 commands, 5 subagents and the permissions |
+| `.claude/` | 9 commands, 8 skills the agent uses by itself, 5 subagents and the permissions |
 | `.spec/` | product, requirements, plans, tasks and state |
 | `scripts/` | verification, requirement tracing, security and context cost |
 | `.github/` | CI, PR and issue templates |
@@ -116,8 +117,8 @@ The agent talks to you in the language you use. The internal instructions of the
   sessions do not get more expensive as the project grows.
 - **Test before code.** A test written afterwards tends to describe what the code does, not what was asked.
 - **The implementer does not review.** `/review` runs in a subagent without access to the conversation.
-- **The riskiest points are blocked by configuration.** In Claude Code, the agent cannot read `.env` with the reading tool or run `git push`,
-  unless you choose, in `/setup` or `/prefs`, to approve each push.
+- **The riskiest points are blocked by configuration.** In Claude Code, the agent cannot read `.env` with the reading tool, and it asks
+  for your approval before each commit and each push. In `/prefs`, each person can block push only for themselves, outside Git.
 - **Security with written criteria.** `/review --deep` and `/security` follow 90 controls, with reference to OWASP ASVS 5.0: login, authorization,
   endpoints, browser, HTTPS, data and integrations.
 

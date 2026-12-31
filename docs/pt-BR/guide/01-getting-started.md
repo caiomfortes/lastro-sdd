@@ -24,7 +24,7 @@ de instalar).
 |---|---|
 | Entrei num projeto que já usa o Lastro (existe `.claude/skills/start` na pasta) | nada a instalar: abra o `claude` na pasta do projeto e digite `/start` |
 | Vou criar um projeto novo | crie a pasta, execute `git init` nela, instale como abaixo e digite `/start` |
-| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/setup` |
+| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/prefs` |
 
 ```bash
 # 1. baixe e instale dentro do seu projeto (novo ou existente)
@@ -42,7 +42,7 @@ claude --model opus
 Troque `[PASTA-DO-PROJETO]`, inclusive os colchetes, pelo caminho da pasta do seu projeto, como `~/projetos/loja`. O resto é digitado igual.
 
 Se o projeto já tem um arquivo com o mesmo nome, como um `CLAUDE.md`, o instalador pergunta quais
-substituir. Os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.
+substituir. Os originais ficam em `_previous-flow/`, e o `/prefs previous` traz de volta as suas regras.
 Os que você mantiver recebem a versão do fluxo ao lado, como `.sdd-new`. O `.gitignore` recebe só as
 linhas que faltam.
 
@@ -51,7 +51,7 @@ O idioma fica em `.spec/lang`. Sem `--lang pt-BR`, os arquivos são instalados e
 Usa o Codex também? Nada a fazer: o instalador cria `.agents/skills`, um atalho para
 `.claude/skills`, e é por ali que o Codex enxerga os mesmos comandos (`$spec`, `$task`…).
 
-No primeiro `/start` de um projeto novo, o `/setup` roda automaticamente. Ele olha o
+No primeiro `/start` de um projeto novo, a configuração roda automaticamente. Ela olha o
 repositório, detecta o que der sozinho, pergunta o resto numa rodada só e **configura**.
 Você nunca precisa editar `.spec/profile.md` à mão — nem agora, nem depois: para mudar
 qualquer coisa, é `/prefs` e uma frase em português.
@@ -63,7 +63,7 @@ qualquer coisa, é `/prefs` e uma frase em português.
 ```
 
 Ele detecta a stack sozinho: Python (pip, uv, poetry, Django), Node (npm, pnpm, yarn, bun),
-Go, Rust, Ruby, PHP, Java, Swift e Elixir funcionam sem configuração. O `/setup` já roda
+Go, Rust, Ruby, PHP, Java, Swift e Elixir funcionam sem configuração. A configuração do primeiro `/start` já roda
 isso para você, e também liga o bloco da sua stack no CI do GitHub.
 
 Se sair "nenhuma verificação executada", sua stack é incomum ou as ferramentas não estão

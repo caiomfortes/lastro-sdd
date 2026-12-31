@@ -17,7 +17,7 @@ reply, the session's model takes over, and it is the one that writes the spec.
 
 ### opusplan
 
-`claude --model opusplan` uses Opus only **in plan mode** and Sonnet outside it. It does not suit `/spec`, `/clarify` and `/plan`: plan mode
+`claude --model opusplan` uses Opus only **in plan mode** and Sonnet outside it. It does not suit `/spec` and `/plan`: plan mode
 normally blocks the files they need to write, and outside it the conversation continues on Sonnet. Each entry and exit is also a switch of
 model.
 
@@ -27,15 +27,16 @@ Each skill declares its model in the header. Accepted values: `opus`, `sonnet`, 
 
 | Model | Commands | Reason |
 |---|---|---|
-| Opus | `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` | decisions and investigation: a mistake here affects everything after it |
-| session | `/start`, `/task`, `/verify`, `/close`, `/budget`, `/prefs`, `/adr`, `/docs`, `/handoff` | they follow a script; switching models would cost more than it saves |
+| Opus | `/spec`, `/plan`, `/fix`, `/review`, `/security`, and the skills `setup`, `clarify` and `analyze` | decisions and investigation: a mistake here affects everything after it |
+| session | `/start`, `/task`, `/close`, `/prefs`, and the skills `verify`, `budget`, `adr`, `docs` and `handoff` | they follow a script; switching models would cost more than it saves |
 
-A command called by Claude, and not typed by you, does not change the model. In plan mode and in auto mode the header may also be ignored.
+A skill called by Claude, and not typed by you, does not change the model. In plan mode and in auto mode the header may also be ignored.
 The subagents are in guide 05.
 
 ## Who writes the code
 
-In `/setup`, or later in `/prefs`, choose who writes the code of `/task`. The choice is the Code writing line of `.spec/profile.md`.
+You do not have to switch models to have Sonnet write. In `/prefs`, say "I want Sonnet to write the code". The conversation stays on Opus, with its context, and
+`/task` hands only the writing to a subagent. The choice is yours alone, in the Code writing line of `.spec/profile.local.md`; the project default is in `.spec/profile.md`.
 
 | Value | What happens |
 |---|---|
@@ -55,7 +56,7 @@ default, and `s` applies it only to this session.
 ## Why this is safe
 
 - **The context is not lost in the switch.** The conversation and the files already read remain.
-- **`disallowed-tools` limits what a command can do.** `/verify` has `Edit` and `Write` denied, on any model.
+- **`disallowed-tools` limits what a command can do.** `/review` has `Edit` and `Write` denied, on any model.
 - **The protections do not depend on the model:** test per requirement, `verify.sh`, CI and a reviewer in an isolated context.
 
 The real risk is in the subagent, which returns a summary. That is why the agents must cite `file:line`, so the summary can be checked.
@@ -82,7 +83,7 @@ In order of impact:
 4. Measure with `/usage`: it shows the consumption per skill, subagent, plugin and MCP server.
 5. Use a subagent only for long output, a broad search or an independent review. Each one spends tokens of its own.
 6. Never let a whole log into the context.
-7. Keep tasks small, and do not let the state files grow. `/budget` warns you.
+7. Keep tasks small, and do not let the state files grow. Ask in `/prefs` why a session is expensive.
 
 ## Useful commands
 

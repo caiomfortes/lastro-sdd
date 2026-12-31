@@ -1,10 +1,10 @@
 ---
 name: analyze
-description: "Consistency gate of the active feature: checks whether spec, plan and tasks agree and whether the requirements are testable, before implementation. Use at the end of /plan or when the spec changes."
+description: Checks whether spec, plan and tasks of the active feature agree and can be tested. Use at the end of /plan, or when the spec changes.
 argument-hint: "[NNN]"
+user-invocable: false
 model: opus
 allowed-tools: Read, Glob, Grep, Bash(grep *), Bash(ls *), Bash(./scripts/req-trace.sh *)
-disallowed-tools: Edit, Write, NotebookEdit
 ---
 
 # /analyze

@@ -16,7 +16,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git status *), Bash(git log *
 2. Move finished tasks from `.spec/board.md` to `.spec/archive/tasks-done.md`.
 3. New technical decisions: one line in `.spec/archive/decisions.md`. Only those that still constrain the
    next step stay in `state.md`.
-4. If Git is active: generate the complete block of commands at once for the user to paste.
+4. If Git is active: show the complete block of commands at once and follow rule 4 of `AGENTS.md`: run them after the user's
+   approval. With Push on `blocked`, leave the push for the user.
 5. Final report in up to 10 lines.
 
 Do not reread specs, do not compare plan and implementation again, do not regenerate documentation. That is

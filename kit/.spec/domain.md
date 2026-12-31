@@ -17,7 +17,7 @@
 ## Entities
 
 > Only those that matter for understanding the business. Join tables and infrastructure do not go
-> here: they appear in the ER diagram, generated on demand by `/docs er`.
+> here: they appear in the ER diagram, generated when you ask for the ER diagram.
 
 | Entity | What it represents | Related to |
 |---|---|---|

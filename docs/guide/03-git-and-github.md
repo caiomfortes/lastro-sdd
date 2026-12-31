@@ -70,7 +70,7 @@ In `.spec/profile.md`, set `GitHub: gh-cli`. Prefer the CLI to the GitHub MCP se
 
 - **`.github/ISSUE_TEMPLATE/task.md`:** issue template with the REQ table.
 - **`.github/pull_request_template.md`:** PR template with the REQ table and the test that proves each one.
-- **`.github/workflows/ci.yml`:** runs `./scripts/verify.sh` on every push and PR. `/setup` uncomments the block of your stack. Without it,
+- **`.github/workflows/ci.yml`:** runs `./scripts/verify.sh` on every push and PR. The first `/start` uncomments the block of your stack. Without it,
   the job installs nothing.
 - **`.github/workflows/security.yml`:** secrets and static analysis.
 

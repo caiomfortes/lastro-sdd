@@ -1,8 +1,8 @@
 ---
 name: clarify
-description: Finds ambiguities in the spec of the active feature and resolves them with at most five questions, saving the answers in the spec itself.
+description: Resolves ambiguities in the spec of the active feature with up to five questions. Use when the user accepts it at the end of /spec or asks for it.
 argument-hint: "[NNN]"
-disable-model-invocation: true
+user-invocable: false
 model: opus
 allowed-tools: Read, Edit, Glob, Grep
 ---
@@ -14,12 +14,14 @@ allowed-tools: Read, Edit, Glob, Grep
 > Do not run this command in plan mode: it needs to write files.
 
 Runs **between `/spec` and `/plan`**. `/spec` interviews about what the user knows they want;
-`/clarify` looks for what **nobody thought of saying** and that `/plan` will have to decide anyway.
+this skill looks for what **nobody thought of saying** and that `/plan` will have to decide anyway.
 Decided here, it costs an answer. Decided by the agent in the middle of `/task`, it becomes a silent
 assumption.
 
 Optional. Use it when a `[PENDING DECISION]` is left, or when the feature touches money, permission or
 personal data.
+
+Edit only `spec.md` and `domain.md`, and only after the user answers.
 
 ## 1. Read
 

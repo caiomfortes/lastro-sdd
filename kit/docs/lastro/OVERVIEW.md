@@ -11,7 +11,7 @@ and ends waiting for the user.
 ## Cycle
 
 ```
-/start → /spec → (/clarify) → /plan → /task → /review → commit and push → /close
+/start → /spec → /plan → /task → /review → commit and push → /close
 ```
 
 In Codex, use `$` instead of `/`.
@@ -21,14 +21,14 @@ In Codex, use `$` instead of `/`.
 | `/start` | `.spec/state.md` | summary in up to 8 lines | choose the next action |
 | `/spec` | `product.md`, `domain.md`, answers | `spec.md`: requirements and acceptance scenarios | approve |
 | `/spec --quick` (medium change) | same as `/spec` | `spec.md` with tasks, code, tests and review | approve once |
-| `/clarify` (optional) | `spec.md` | updated `spec.md` | answer up to 5 questions |
+| `clarify` (optional, offered by `/spec`) | `spec.md` | updated `spec.md` | answer up to 5 questions |
 | `/plan` | `spec.md`, `constitution.md` | `plan.md`, `tasks.md` | approve before saving |
 | `/task` | task requirements, plan excerpt | test, code, `verify.sh` result | authorize the start |
 | `/review` | changed files, requirements | list of findings | choose what to fix |
-| commit and push | commands prepared by the agent | PR and CI run | execute |
+| commit and push | verified changes | PR and CI run | approve each one |
 | `/close` | session state | `state.md` rewritten, history archived | — |
 
-Frequency: `/spec`, `/clarify` and `/plan` run once per feature; `/task`, `/review` and the commit, once
+Frequency: `/spec` and `/plan` run once per feature; `/task`, `/review` and the commit, once
 per task; `/start` and `/close`, once per session. When the feature is finished, `/close --full` checks
 each requirement.
 
@@ -39,7 +39,7 @@ each requirement.
 3. The test is written before the code and must fail once.
 4. The agent reports that something works only after running `./scripts/verify.sh`.
 5. The review runs in a subagent without access to the implementation conversation.
-6. The user runs `commit` and `push`.
+6. The agent runs `commit` and `push` only after the user's yes, asked each time.
 
 ## Working with AI
 
@@ -83,16 +83,18 @@ ID in a test file, not the quality of the test; `/review` evaluates that.
 - **Solo:** default configuration.
 - **Team:** the feature number comes from the issue; the task owner is the person assigned to it; each
   person's stopping point is in `SESSION.local.md`, outside Git.
-- **Claude and Codex:** `/handoff NNN-NN` generates the instructions; Codex executes in a worktree;
-  `/handoff --review NNN-NN` reviews the diff.
+- **Claude and Codex:** asked to hand over a task, Claude writes the instructions; Codex executes in a
+  worktree; Claude reviews the diff.
+- **Choices of each person:** push, teaching mode and who writes the code are in
+  `.spec/profile.local.md`, outside Git. Changed in `/prefs`.
 
 ## Controls
 
 | Applied by configuration (Claude Code) | Defined by instruction |
 |---|---|
 | reading `.env` and keys blocked in the reading tool | stop at product decisions |
-| `git push` blocked | write the test before the code |
-| editing blocked in `/review`, `/verify`, `/analyze` and `/security` | stay within the task scope |
+| approval for each `git commit` and `git push` | write the test before the code |
+| editing blocked in `/review`, `/security`, `verify` and `analyze` | stay within the task scope |
 | `/spec`, `/plan`, `/task`, `/review` and `/close` run only by user command | send logs to `.tmp/` |
 
 The configuration does not apply to Codex, which follows the instructions in `AGENTS.md` and its own

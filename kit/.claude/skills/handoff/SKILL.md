@@ -1,13 +1,15 @@
 ---
 name: handoff
-description: Packages a task for another AI agent to execute, or reviews what came back.
+description: Packages a task for another AI agent, or reviews what came back. Use when the user asks to pass a task to another agent.
 argument-hint: "NNN-NN | --review NNN-NN"
-disable-model-invocation: true
+user-invocable: false
 model: inherit
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git diff *), Bash(git log *), Bash(git worktree list *)
 ---
 
 # /handoff
+
+Write files only if the user asked for this or accepted your offer.
 
 Passes work to another agent (Codex, Cursor, Gemini, Aider). The mechanical implementation leaves your quota, and you
 keep spec, architecture and review.
@@ -32,6 +34,8 @@ keep spec, architecture and review.
 If another task is in progress at the same time, hand off only a task marked as **Parallel: yes** in `tasks.md` (in quick mode, in `spec.md`).
 
 ## Receive: `/handoff --review NNN-01`
+
+When you send, tell the user to say so in their own words when the work is back: this skill is not a command they can type.
 
 1. Read the *Result* field of `.agents/handoff/NNN-01.md` and the branch diff. Do **not** read the other agent's
    conversation.

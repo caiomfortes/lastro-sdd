@@ -7,7 +7,7 @@ deve fazer, e só depois o agente programa. SDD é a sigla de *Spec-Driven Devel
 especificação.
 
 [![Conferir](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiomfortes/lastro-sdd/actions/workflows/conferir.yml)
-· Versão 4.2.1 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
+· Versão 4.3.0 · [Licença Apache 2.0](LICENSE) · [O que mudou](CHANGELOG.pt-BR.md)
 
 ![Tela do tutorial que acompanha o fluxo, com o ciclo de uma feature](docs/images/tutorial-pt-BR.png)
 
@@ -41,7 +41,8 @@ flowchart LR
 | `/review` | revisa em outro contexto, sem ver a conversa | o que corrigir |
 | `/close` | grava o estado para a próxima sessão | — |
 
-Há outros onze, para correção de bug, segurança, decisões de arquitetura e documentação:
+O menu tem mais três: `/fix`, para bugs; `/security`, para auditorias; e `/prefs`, para as suas preferências. O resto, como rodar os
+testes, registrar uma decisão ou gerar documentação, você pede com as suas palavras:
 [guia de comandos](docs/pt-BR/guide/02-commands.md).
 
 ### Do pedido ao teste
@@ -69,7 +70,7 @@ RESULTADO: 1/2 requisitos com teste citando o ID.
 |---|---|
 | Entrei num projeto que já usa o Lastro (existe `.claude/skills/start` na pasta) | nada a instalar: abra o `claude` na pasta do projeto e digite `/start` |
 | Vou criar um projeto novo | crie a pasta, execute `git init` nela, instale como abaixo e digite `/start` |
-| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/setup` |
+| Tenho um projeto em andamento, sem o Lastro | faça o commit do que estiver pendente, instale como abaixo e digite `/prefs` |
 
 **Necessário:** Git, Bash e [Claude Code](https://code.claude.com/docs) ou Codex. No Windows, use o WSL.
 
@@ -84,12 +85,12 @@ Troque `[PASTA-DO-PROJETO]`, inclusive os colchetes, pelo caminho da pasta do se
 `--lang pt-BR` instala em português os modelos, o tutorial e as mensagens dos scripts. Sem ele, ficam em inglês. O agente
 conversa no idioma que você usar. As instruções internas dos comandos são em inglês nos dois casos.
 
-Na sessão, digite `/start` num projeto novo, ou `/setup` num projeto em andamento. Ele detecta a linguagem, faz algumas perguntas e configura o resto.
+Na sessão, digite `/start` num projeto novo, ou `/prefs` num projeto em andamento. Ele detecta a linguagem, faz algumas perguntas e configura o resto.
 
 Se já houver um arquivo com o mesmo
-nome, como um `CLAUDE.md`, o instalador pergunta quais substituir. **Nada é apagado**: os originais ficam em `_previous-flow/`, e o `/setup previous` traz de volta as suas regras.
+nome, como um `CLAUDE.md`, o instalador pergunta quais substituir. **Nada é apagado**: os originais ficam em `_previous-flow/`, e o `/prefs previous` traz de volta as suas regras.
 
-**O projeto já tem um fluxo mais antigo, em `.claude/commands`?** Faça o commit antes, instale e digite `/setup`. O agente mostra a
+**O projeto já tem um fluxo mais antigo, em `.claude/commands`?** Faça o commit antes, instale e digite `/prefs`. O agente mostra a
 lista de arquivos antigos, guarda-os em `_previous-flow/` com a sua aprovação e leva as suas regras, comandos e passos de CI para os novos.
 
 No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
@@ -99,7 +100,7 @@ No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
 | Caminho | Conteúdo |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` | regras lidas pelo agente em toda sessão |
-| `.claude/` | 17 comandos, 5 subagentes e as permissões |
+| `.claude/` | 9 comandos, 8 skills que o agente usa sozinho, 5 subagentes e as permissões |
 | `.spec/` | produto, requisitos, planos, tasks e estado |
 | `scripts/` | verificação, rastreio de requisitos, segurança e custo de contexto |
 | `.github/` | CI, modelo de PR e de issue |
@@ -112,7 +113,7 @@ No Codex, os comandos usam cifrão: `$start`, `$spec`, `$task`.
 - **Teste antes do código.** Um teste escrito depois tende a descrever o que o código faz, e não o que foi pedido.
 - **Quem implementa não revisa.** O `/review` roda em subagente sem acesso à conversa.
 - **O mais arriscado é bloqueado por configuração.** No Claude Code, o agente não lê `.env` com a ferramenta de
-  leitura nem executa `git push`, a menos que você escolha, no `/setup` ou no `/prefs`, aprovar cada envio. Uma instrução pode ser esquecida pelo modelo; uma permissão, não.
+  leitura e pede a sua aprovação antes de cada commit e de cada push. No `/prefs`, cada pessoa pode proibir o push só para si, fora do Git. Uma instrução pode ser esquecida pelo modelo; uma permissão, não.
 - **Segurança com critérios escritos.** O `/review --deep` e o `/security` seguem 90 controles, com referência ao
   OWASP ASVS 5.0: login, autorização, endpoints, navegador, HTTPS, dados e integrações.
 

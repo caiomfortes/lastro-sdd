@@ -14,7 +14,7 @@ Se não existe no código, o documento é a **única cópia** — não capturou 
 
 | Artefato | Some? | Quando |
 |---|---|---|
-| Diagramas, `ARCHITECTURE.md`, ER | não, é projeção | `/docs`, sob demanda |
+| Diagramas, `ARCHITECTURE.md`, ER | não, é projeção | quando você pede |
 | Glossário de domínio | parcialmente | incremental, no `/spec` |
 | **Requisitos não funcionais** | **sim** | **no `/spec`, antes** |
 | **Alternativas rejeitadas (ADR)** | **sim** | **no momento da decisão** |
@@ -148,25 +148,27 @@ perde o valor.
 
 **A seção que importa** é "consequências", e dentro dela "fecha a porta para". Toda decisão
 de arquitetura fecha alguma porta; nomear qual é o valor inteiro do documento. É também a
-que as pessoas menos respondem — o `/adr` insiste uma vez.
+que as pessoas menos respondem — o agente insiste uma vez.
 
 **Não se apaga ADR.** Mudou de ideia: marque como substituída e escreva outra. Saber que
 já se tentou o outro caminho vale tanto quanto saber qual foi escolhido.
 
-## `/docs` — tudo sob demanda
+## A skill `docs` — tudo sob demanda
+
+Não há comando para digitar: peça com as suas palavras, e o agente usa a skill `docs`.
 
 Nada roda automaticamente e nada entra no contexto da IA. Esses arquivos existem para
 pessoas.
 
-| Comando | Gera | Quantos |
+| Peça | Gera | Quantos |
 |---|---|---|
-| `/docs` | `ARCHITECTURE.md` | um por projeto |
-| `/docs context` | C4 nível 1 — sistema, atores, externos | um por projeto |
-| `/docs containers` | C4 nível 2 — apps, serviços, bancos | um por projeto |
-| `/docs er` | entidade-relacionamento, do código | um por projeto |
-| `/docs sequence [feature]` | sequência | quando houver 3+ participantes |
-| `/docs states [entidade]` | máquina de estados | quando houver estado |
-| `/docs --check` | o que envelheceu | — |
+| "documente a arquitetura" | `ARCHITECTURE.md` | um por projeto |
+| "desenhe o diagrama de contexto" | C4 nível 1 — sistema, atores, externos | um por projeto |
+| "desenhe o diagrama de containers" | C4 nível 2 — apps, serviços, bancos | um por projeto |
+| "desenhe o banco" | entidade-relacionamento, do código | um por projeto |
+| "diagrama de sequência da feature 007" | sequência | quando houver 3+ participantes |
+| "diagrama de estados do pedido" | máquina de estados | quando houver estado |
+| "o que envelheceu na documentação?" | o que envelheceu | — |
 
 ### O `ARCHITECTURE.md` é o mais valioso
 
@@ -181,11 +183,11 @@ motivo de cada um. Sem ela, é só um índice de pastas.
 Todo arquivo gerado começa assim:
 
 ```
-<!-- Gerado por /docs em 2026-09-08 · commit a3f9c21 · regenere com /docs -->
+<!-- Gerado pela skill docs em 2026-09-08 · commit a3f9c21 · para atualizar, peça ao agente -->
 ```
 
 Documentação desatualizada sem aviso é pior que documentação nenhuma. Com data e commit
-visíveis, quem lê decide se confia. O `/docs --check` diz quantos commits cada arquivo
+visíveis, quem lê decide se confia. A mesma skill diz quantos commits cada arquivo
 ficou para trás.
 
 ### O que não é gerado, e por quê
@@ -218,7 +220,7 @@ O fluxo não inventou o método, ele reimplementa uma espinha antiga:
 | `domain.md` | linguagem ubíqua do DDD |
 | `plan.md` | documento de design |
 | REQ → task → teste → commit | matriz de rastreabilidade |
-| `/analyze` | verificação de consistência |
+| `analyze`, no fim do `/plan` | verificação de consistência |
 | `/review` isolado | inspeção de código |
 | `verify.sh` + CI | verificação e integração contínua |
 | `docs/adr/` | registros de decisão de arquitetura |
@@ -243,7 +245,7 @@ Honestidade sobre os limites:
   trabalho de gente, e o resultado entra em `references/`.
 - **Não faz análise de stakeholders nem levantamento com usuário real.** Entrevista com
   usuário é trabalho humano; o fluxo consome o resultado, não o produz.
-- **Não substitui revisão de arquitetura por pessoa experiente.** O `/analyze` confere
+- **Não substitui revisão de arquitetura por pessoa experiente.** A `analyze`, no fim do `/plan`, confere
   consistência entre documentos, não se a arquitetura é boa.
 - **Não faz gestão de risco além da tabela do `plan.md`.**
 

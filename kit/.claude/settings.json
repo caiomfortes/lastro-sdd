@@ -7,9 +7,6 @@
       "Read(./**/*.pem)",
       "Read(./**/*.key)",
       "Read(./secrets/**)",
-      "Bash(git push *)",
-      "Bash(git -* push)",
-      "Bash(git -* push *)",
       "Bash(git reset --hard *)",
       "Bash(git reset * --hard*)",
       "Bash(git -C * reset --hard*)",
@@ -19,8 +16,15 @@
     ],
     "ask": [
       "Bash(git commit *)",
+      "Bash(git -* commit)",
       "Bash(git -* commit *)",
+      "Bash(git push *)",
+      "Bash(git -* push)",
+      "Bash(git -* push *)",
       "Bash(git rebase *)",
+      "Bash(git subtree push *)",
+      "Bash(gh pr merge *)",
+      "Bash(git * --output*)",
       "Bash(npm install *)",
       "Bash(pnpm add *)",
       "Bash(yarn add *)",
@@ -33,7 +37,10 @@
       "Bash(./scripts/req-trace.sh *)",
       "Bash(./scripts/change-check.sh *)",
       "Bash(./scripts/ctx-budget.sh *)",
-      "Bash(./scripts/security-scan.sh *)"
+      "Bash(./scripts/security-scan.sh *)",
+      "Skill(analyze)",
+      "Skill(budget)",
+      "Skill(verify)"
     ]
   }
 }

@@ -32,6 +32,11 @@ step() {
 # does the npm script exist in package.json?
 npm_has() { [ -f package.json ] && grep -q "\"$1\"[[:space:]]*:" package.json; }
 
+# ─── personal preferences ───────────────────────────────────────────────────
+# Only warnings: they do not change the result.
+PERSONAL="$(dirname "$0")/personal-check.sh"
+[ "${1:-}" = "--check" ] && [ -f "$PERSONAL" ] && bash "$PERSONAL"
+
 # ─── preconditions ──────────────────────────────────────────────────────────
 # Python: uv and poetry manage their own environment; without them, an active venv is required,
 # except in the CI, where the job installs directly into the runner's Python.

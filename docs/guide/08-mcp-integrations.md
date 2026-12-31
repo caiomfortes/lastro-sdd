@@ -66,4 +66,4 @@ claude mcp remove <name>
 ./scripts/ctx-budget.sh
 ```
 
-Or `/budget` in Claude. If the fixed prefix is above 5,000 tokens, look first at the files it lists.
+Or ask Claude, in `/prefs`, why the sessions are expensive. If the fixed prefix is above 5,000 tokens, look first at the files it lists.

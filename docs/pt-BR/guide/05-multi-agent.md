@@ -3,7 +3,7 @@
 > **Leitura humana.** Fica no repositório do fluxo, não no seu projeto.
 >
 > **Isto está preparado, mas desligado.** Se você usa só o Claude, pule este guia —
-> nada aqui atrapalha, e `/handoff` simplesmente nunca é chamado. Quando quiser ativar,
+> nada aqui atrapalha, e a skill `handoff` simplesmente nunca é chamada. Quando quiser ativar,
 > preencha a tabela de agentes em `.spec/profile.md`.
 
 ## Dois níveis diferentes
@@ -31,7 +31,7 @@ Só o `implementer` edita arquivos.
 
 ### Nível 2 — outro programa de IA (desligado por padrão)
 
-Codex (OpenAI), Cursor, Gemini CLI, Aider. É onde entra o `/handoff`.
+Codex (OpenAI), Cursor, Gemini CLI, Aider. É onde entra a skill `handoff`.
 
 ## O que é um handoff
 
@@ -41,7 +41,7 @@ O problema: o outro programa não viu a sua conversa com o Claude. Não sabe o q
 decidiram, não sabe o que pode e o que não pode tocar. Se você só disser "faz a tela de
 exportação", ele improvisa, e improviso volta como retrabalho.
 
-O `/handoff` faz o Claude escrever um arquivo `.md` auto-contido, com tudo que o outro
+A skill `handoff` faz o Claude escrever um arquivo `.md` auto-contido, com tudo que o outro
 precisa e nada da conversa: objetivo, requisitos com ID, arquivos que pode alterar,
 arquivos proibidos, decisões já fechadas, e como saber que terminou.
 
@@ -64,9 +64,7 @@ Em `.spec/profile.md`, preencha a tabela de agentes:
 
 ### 2. Empacotar
 
-```
-/handoff 007-03
-```
+Peça ao Claude: "passe a task 007-03 para o Codex".
 
 O Claude escreve `.agents/handoff/007-03.md`, marca o dono da task em `.spec/board.md` e
 te dá o comando da worktree.
@@ -126,9 +124,7 @@ reinstalar depois de mudar uma skill.
 
 ### 5. Receber de volta
 
-```
-/handoff --review 007-03
-```
+Peça ao Claude: "revise o que voltou da 007-03".
 
 O Claude lê o diff da branch e o campo *Resultado* do handoff. Não lê a conversa do outro.
 Devolve achados numerados para o outro corrigir, porque correção estreita feita por quem

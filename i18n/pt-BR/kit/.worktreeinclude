@@ -1,0 +1,3 @@
+# O Claude Code copia estes arquivos, que ficam fora do Git, para cada worktree que ele cria. A cópia não acompanha mudanças posteriores.
+# As permissões de .claude/settings.local.json ficam de fora: as da pasta principal já valem nas worktrees.
+.spec/profile.local.md

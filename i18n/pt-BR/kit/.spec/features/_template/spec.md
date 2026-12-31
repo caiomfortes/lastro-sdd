@@ -83,7 +83,7 @@ _(Se nenhum se aplica, escreva "Nenhum" e apague a tabela.)_
 
 ## Esclarecimentos
 
-> Preenchido pelo `/clarify`. Uma linha por decisão: data · pergunta → resposta (REQ afetado).
+> Preenchido pela skill `clarify`. Uma linha por decisão: data · pergunta → resposta (REQ afetado).
 
 - —
 

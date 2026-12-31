@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0   # required: gitleaks scans the history, not only the current state
 
@@ -52,7 +52,7 @@ jobs:
     env:
       VULNERABILITIES: warn
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install osv-scanner
         run: |
           mkdir -p "$RUNNER_TEMP/osv"
@@ -71,7 +71,7 @@ jobs:
             *) rm -f "$sbom"; tail -5 "$RUNNER_TEMP/osv/sbom.log"; echo "::warning::The list of dependencies (SBOM) was NOT generated. See the log of this step." ;;
           esac
       - name: Keep the list of dependencies
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         continue-on-error: true   # a full artifact quota must not fail the PR
         with:
           name: sbom
@@ -94,7 +94,7 @@ jobs:
       contents: read
       security-events: write   # only to publish the report in the Security tab
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # The binary itself, and not the installation script, which changes without a version.
       - name: Install opengrep
@@ -113,7 +113,7 @@ jobs:
 
       - name: Send to GitHub Security
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3.39.7
         with:
           sarif_file: opengrep.sarif
         continue-on-error: true   # the Security tab requires GHAS in private repositories

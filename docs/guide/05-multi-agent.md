@@ -21,11 +21,11 @@ something short is better read in the session. Only `implementer` edits files.
 
 ### Level 2: another AI program (off by default)
 
-Codex, Cursor, Gemini CLI, Aider. This is where `/handoff` is used.
+Codex, Cursor, Gemini CLI, Aider. This is where the `handoff` skill is used.
 
 ## What a handoff is
 
-A written work order. The other program did not see your conversation with Claude. `/handoff` writes a self-contained `.md` file with the goal,
+A written work order. The other program did not see your conversation with Claude. The `handoff` skill writes a self-contained `.md` file with the goal,
 requirements with ID, files it may change, forbidden files, decisions already made and how to know it is finished.
 
 Two reasons to use it:
@@ -42,7 +42,7 @@ Two reasons to use it:
 | Claude Code | spec, architecture, review | everything |
 | Codex | implementation of closed tasks | `src/components/`, `src/api/` |
 
-**2. Package.** `/handoff 007-03` writes `.agents/handoff/007-03.md` and sets the owner in `.spec/board.md`.
+**2. Package.** Ask Claude: "hand over task 007-03 to Codex". It writes `.agents/handoff/007-03.md` and sets the owner in `.spec/board.md`.
 
 **3. Isolate.** A worktree is a second folder linked to the same repository, on another branch:
 
@@ -66,7 +66,7 @@ Codex reads the same skills through `.agents/skills`: `$task 007-03`, `$review`,
 **Windows:** the symbolic link requires developer mode or `git config core.symlinks true`. Without it, the installer copies the folder, and you have
 to reinstall after changing a skill.
 
-**5. Receive it back.** `/handoff --review 007-03` reads the branch diff and the *Result* field. It returns numbered findings for the other agent to fix.
+**5. Receive it back.** Ask: "review what came back in 007-03". It reads the branch diff and the *Result* field. It returns numbered findings for the other agent to fix.
 
 ## How to divide
 

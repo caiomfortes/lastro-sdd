@@ -73,7 +73,7 @@ _(If none applies, write "None" and delete the table.)_
 
 ## Clarifications
 
-> Filled in by `/clarify`. One line per decision: date · question → answer (REQ affected).
+> Filled in by the `clarify` skill. One line per decision: date · question → answer (REQ affected).
 
 - —
 

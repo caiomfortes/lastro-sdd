@@ -2,12 +2,14 @@
 name: verify
 description: Runs the project's canonical verification (scripts/verify.sh) and reports in a few lines. Use before claiming that something works.
 argument-hint: "[--fast|--check]"
+user-invocable: false
 model: inherit
 allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh *), Bash(./scripts/req-trace.sh *), Bash(tail *), Bash(head *), Bash(grep *)
-disallowed-tools: Edit, Write, NotebookEdit
 ---
 
 # /verify
+
+**Read only.** This skill changes no file. If another skill called it, go back to that one afterwards.
 
 ```
 mkdir -p .tmp; ./scripts/verify.sh > .tmp/verify.log 2>&1; echo "exit=$?"; tail -40 .tmp/verify.log

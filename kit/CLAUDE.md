@@ -10,10 +10,10 @@
 
 Open the session with `claude --model opus` and stay on it: switching models rereads the whole conversation without cache.
 
-- `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` → Opus. The header covers only the first answer
+- `/spec`, `/plan`, `/fix`, `/review`, `/security`, `setup`, `clarify`, `analyze` → Opus. The header covers only the first answer
 - Subagents: `explorer`, `verifier` → Sonnet
 - Subagents: `reviewer`, `security-auditor` → Opus
-- The other commands → session model. In `/task`, Code writing in `.spec/profile.md` says who writes the code
+- The other commands → session model. In `/task`, Code writing in the profile says who writes the code
 
 ## Subagents
 

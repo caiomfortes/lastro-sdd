@@ -77,5 +77,5 @@ Se você precisa manter vários ligados, confira com `/context` quanto cada um c
 ./scripts/ctx-budget.sh
 ```
 
-Ou `/budget` dentro do Claude. Se o prefixo fixo passou de 5.000 tokens, olhe primeiro
+Ou pergunte ao Claude, no `/prefs`, por que as sessões estão caras. Se o prefixo fixo passou de 5.000 tokens, olhe primeiro
 os arquivos que ele lista.

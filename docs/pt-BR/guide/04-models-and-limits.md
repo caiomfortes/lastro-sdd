@@ -23,7 +23,7 @@ e é ele que escreve a spec.
 ### opusplan
 
 `claude --model opusplan` usa Opus só **em plan mode** e Sonnet fora dele. Não serve para
-`/spec`, `/clarify` e `/plan`: o plan mode normalmente bloqueia os arquivos que eles precisam
+`/spec` e `/plan`: o plan mode normalmente bloqueia os arquivos que eles precisam
 gravar, e fora dele a conversa continua em Sonnet. Cada entrada e saída também é uma troca de
 modelo.
 
@@ -35,9 +35,9 @@ Cada skill declara o modelo no cabeçalho:
 
 ```yaml
 ---
-name: verify
-model: inherit
-allowed-tools: Read, Glob, Grep, Bash(./scripts/verify.sh *), Bash(tail *)
+name: review
+model: opus
+allowed-tools: Read, Glob, Grep, Bash(git diff *), Bash(./scripts/req-trace.sh *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---
 ```
@@ -46,16 +46,18 @@ Valores aceitos: `opus`, `sonnet`, `inherit` (usa o modelo da sessão) e `defaul
 
 | Modelo | Comandos | Motivo |
 |---|---|---|
-| Opus | `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` | decisão e investigação: um erro aqui afeta tudo depois |
-| sessão | `/start`, `/task`, `/verify`, `/close`, `/budget`, `/prefs`, `/adr`, `/docs`, `/handoff` | seguem um roteiro; trocar de modelo custaria mais do que economiza |
+| Opus | `/spec`, `/plan`, `/fix`, `/review`, `/security`, e as skills `setup`, `clarify` e `analyze` | decisão e investigação: um erro aqui afeta tudo depois |
+| sessão | `/start`, `/task`, `/close`, `/prefs`, e as skills `verify`, `budget`, `adr`, `docs` e `handoff` | seguem um roteiro; trocar de modelo custaria mais do que economiza |
 
-Um comando chamado pelo Claude, e não digitado por você, não troca o modelo. Em plan mode e em
+Uma skill chamada pelo Claude, e não digitada por você, não troca o modelo. Em plan mode e em
 auto mode o cabeçalho também pode ser ignorado. Os subagentes estão no guia 05.
 
 ## Quem escreve o código
 
-No `/setup`, ou depois no `/prefs`, escolha quem escreve o código do `/task`. A escolha é a linha
-Escrita do código do `.spec/profile.md`.
+Você não precisa trocar de modelo para o Sonnet escrever. No `/prefs`, diga "quero que o Sonnet
+escreva o código". A conversa continua em Opus, com o contexto, e o `/task` passa só a escrita a um
+subagente. A escolha é só sua, na linha Escrita do código do `.spec/profile.local.md`; o padrão do
+projeto fica no `.spec/profile.md`.
 
 | Valor | O que acontece |
 |---|---|
@@ -79,7 +81,7 @@ padrão, e `s` aplica só a esta sessão.
 **O contexto não se perde na troca.** Quando o modelo muda, a conversa é a mesma, os
 arquivos lidos continuam lá. Só muda quem gera a próxima resposta.
 
-**`disallowed-tools` tranca o que o comando pode fazer.** O `/verify` tem `Edit` e `Write`
+**`disallowed-tools` tranca o que o comando pode fazer.** O `/review` tem `Edit` e `Write`
 negados no cabeçalho: não consegue editar arquivo nem que decida que deveria, em qualquer
 modelo. (Na v3.4 isso era atribuído ao `allowed-tools`, que só pré-aprova ferramentas e
 não bloqueia nada — ver guia 02.)
@@ -118,7 +120,7 @@ Em ordem de impacto:
    revisão independente. Cada um gasta tokens próprios.
 6. **Nunca deixe log inteiro entrar no contexto.** O fluxo já faz isso; se você colar um
    `pytest -v` completo à mão, pagou 15.000 tokens de uma vez.
-7. **Tasks pequenas e arquivos de estado curtos.** O `/budget` avisa quando crescem.
+7. **Tasks pequenas e arquivos de estado curtos.** Pergunte no `/prefs` por que uma sessão está cara.
 
 ## Comandos úteis
 

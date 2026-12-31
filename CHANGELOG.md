@@ -6,6 +6,51 @@ Each entry says **what changed** and **why**. Versions before 4.0.0 are describe
 
 ---
 
+## 4.3.0
+
+### New
+
+**Preferences of each person, outside Git.** Push by the agent, teaching mode, who writes the code and the data of the machine are now in `.spec/profile.local.md`, changed by talking, in `/prefs`. Before, one person's choice changed the
+shared file and applied to the whole team, and paths and accounts went to Git. **In a project that already exists, the update moves nothing:** it lists what looks personal in `.spec/profile.md`, and `/prefs` asks, for each item, whether it is only yours or of the team. The Git history still has what was there.
+
+**Preferences in worktrees.** Claude Code copies the personal file to the worktrees it creates, because of `.worktreeinclude`. In the others, `/start` warns and offers the copy.
+
+**Warnings about personal files.** `verify.sh --check` warns when a personal file is in Git, when Git does not ignore it, when a preference has a value that does not exist and when a worktree does not have your preferences. It never fails because of that.
+
+### Changed
+
+**Nine commands in the menu, instead of seventeen.** They are `/start`, `/spec`, `/plan`, `/task`, `/review`, `/close`, `/fix`, `/prefs` and `/security`. The other eight remain, and the agent uses them at the right step or when you ask in your own words.
+**Their names no longer work when typed in Claude Code.** In Codex, nothing changes. Many commands were almost never used, and it was necessary to remember them.
+
+| Before | Now |
+|---|---|
+| `setup`, `budget` | `/prefs` |
+| `setup previous` | `/prefs previous` |
+| `clarify` | offered at the end of `/spec` |
+| `analyze` | runs at the end of `/plan` |
+| `adr` | offered in `/plan` and `/task`, or ask |
+| `verify`, `docs`, `handoff` | ask in your own words |
+
+The descriptions of these skills now enter the context: about 150 more tokens per session.
+
+**Push asks for approval by default.** Each person can block it only for themselves, in `.claude/settings.local.json`. In Claude Code, a prohibition in the shared file cannot be loosened by a personal one, so the old default forced everyone.
+**The update removes no protection:** a project that blocks push continues to block it, and the update says how to let each person choose.
+`git subtree push` and `gh pr merge` now ask for approval too, and so do `git log` and `git diff` with `--output`, which writes a file.
+
+**In Lite, the documents of the project in `.spec/` are never replaced**, not even with `--replace all`. Before, the filled-in profile went to `_previous-flow/`.
+
+**In Lite, the installer does not replace a `.claude/settings.json` with other settings**, such as hooks: the flow's version does not have them, and they would be lost. It also lists the commands that should ask for approval and do not yet.
+
+**`/fix` and `/plan` can write after the check.** The skills `verify` and `analyze` denied edits until the end of the answer, also for the one that called them. `/start` had the same effect on `setup`.
+
+**GitHub Actions pinned to a commit.** A tag can be moved by whoever published it; a commit cannot.
+
+### Changed in Pro
+
+**`sdd push` applies only to you.** With `--project`, it changes the rule for the team. Without options, it says what applies and where it comes from: organization, project or your choice. A prohibition of the organization applies to everyone.
+
+**A shorter `sdd help`.** It shows the commands in common use; `sdd help --all` shows all of them. None was removed.
+
 ## 4.2.1
 
 ### Fixed in Pro

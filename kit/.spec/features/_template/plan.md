@@ -35,7 +35,7 @@
 
 > ADR candidates. A decision is structural when it meets all three: **hard to revert**, **had a serious
 > alternative that was rejected**, and **constrains future decisions**.
-> Mark them here; `/adr` records the ones you approve.
+> Mark them here; the `adr` skill records the ones you approve.
 
 | Decision | Rejected alternative | Why |
 |---|---|---|

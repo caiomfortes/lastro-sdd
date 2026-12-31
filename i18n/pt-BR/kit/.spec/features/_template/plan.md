@@ -35,7 +35,7 @@
 
 > Candidatas a ADR. Uma decisão é estrutural quando atende às três: **difícil de reverter**,
 > **teve alternativa séria descartada**, e **restringe decisões futuras**.
-> Marque aqui; o `/adr` registra as que você aprovar.
+> Marque aqui; a skill `adr` registra as que você aprovar.
 
 | Decisão | Alternativa descartada | Por quê |
 |---|---|---|

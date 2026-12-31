@@ -4,7 +4,7 @@
 
 | Step | What happens |
 |---|---|
-| `/setup` | defines the project level (1 or 2) in `.spec/security.md` |
+| the first `/start` | defines the project level (1 or 2) in `.spec/security.md` |
 | `/spec` | identifies the areas touched and turns the decisions into requirements |
 | `/plan` | defines the test of each security requirement |
 | `/task` | writes the test before the code |

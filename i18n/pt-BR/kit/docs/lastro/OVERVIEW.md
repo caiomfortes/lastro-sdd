@@ -11,7 +11,7 @@ arquivos no repositório e termina aguardando o usuário.
 ## Ciclo
 
 ```
-/start → /spec → (/clarify) → /plan → /task → /review → commit e push → /close
+/start → /spec → /plan → /task → /review → commit e push → /close
 ```
 
 No Codex, use `$` no lugar de `/`.
@@ -21,14 +21,14 @@ No Codex, use `$` no lugar de `/`.
 | `/start` | `.spec/state.md` | resumo em até 8 linhas | escolher a próxima ação |
 | `/spec` | `product.md`, `domain.md`, respostas | `spec.md`: requisitos e cenários de aceite | aprovar |
 | `/spec --quick` (mudança média) | a mesma do `/spec` | `spec.md` com tarefas, código, testes e revisão | aprovar uma vez |
-| `/clarify` (opcional) | `spec.md` | `spec.md` atualizado | responder até 5 perguntas |
+| `clarify` (opcional, oferecida pelo `/spec`) | `spec.md` | `spec.md` atualizado | responder até 5 perguntas |
 | `/plan` | `spec.md`, `constitution.md` | `plan.md`, `tasks.md` | aprovar antes da gravação |
 | `/task` | requisitos da task, trecho do plano | teste, código, resultado do `verify.sh` | liberar o início |
 | `/review` | arquivos alterados, requisitos | lista de achados | escolher o que corrigir |
-| commit e push | comandos preparados pelo agente | PR e execução do CI | executar |
+| commit e push | mudanças verificadas | PR e execução do CI | aprovar cada um |
 | `/close` | estado da sessão | `state.md` reescrito, histórico arquivado | — |
 
-Frequência: `/spec`, `/clarify` e `/plan` rodam uma vez por feature; `/task`, `/review` e o
+Frequência: `/spec` e `/plan` rodam uma vez por feature; `/task`, `/review` e o
 commit, uma vez por task; `/start` e `/close`, uma vez por sessão. Ao concluir a feature,
 `/close --full` confere cada requisito.
 
@@ -39,7 +39,7 @@ commit, uma vez por task; `/start` e `/close`, uma vez por sessão. Ao concluir 
 3. O teste é escrito antes do código e precisa falhar uma vez.
 4. O agente só informa que algo funciona depois de rodar `./scripts/verify.sh`.
 5. A revisão roda em subagente sem acesso à conversa da implementação.
-6. `commit` e `push` são executados pelo usuário.
+6. O agente só executa `commit` e `push` depois do sim do usuário, pedido a cada vez.
 
 ## Trabalho com IA
 
@@ -83,16 +83,18 @@ não a qualidade do teste; essa avaliação é feita no `/review`.
 - **Solo:** configuração padrão.
 - **Equipe:** o número da feature vem da issue; o responsável pela task é a pessoa atribuída
   nela; o ponto de parada individual fica em `SESSION.local.md`, fora do Git.
-- **Claude e Codex:** `/handoff NNN-NN` gera as instruções; o Codex executa numa worktree;
-  `/handoff --review NNN-NN` revisa o diff.
+- **Claude e Codex:** a pedido, o Claude escreve as instruções da task; o Codex executa numa
+  worktree; o Claude revisa o diff.
+- **Escolhas de cada pessoa:** push, modo didático e quem escreve o código ficam em
+  `.spec/profile.local.md`, fora do Git. Mudam no `/prefs`.
 
 ## Controles
 
 | Aplicado por configuração (Claude Code) | Definido por instrução |
 |---|---|
 | leitura de `.env` e chaves bloqueada na ferramenta de leitura | parar em decisão de produto |
-| `git push` bloqueado | escrever o teste antes do código |
-| edição bloqueada em `/review`, `/verify`, `/analyze` e `/security` | manter-se no escopo da task |
+| aprovação para cada `git commit` e `git push` | escrever o teste antes do código |
+| edição bloqueada em `/review`, `/security`, `verify` e `analyze` | manter-se no escopo da task |
 | `/spec`, `/plan`, `/task`, `/review` e `/close` só rodam por comando do usuário | enviar logs para `.tmp/` |
 
 A configuração não se aplica ao Codex, que segue as instruções do `AGENTS.md` e suas próprias

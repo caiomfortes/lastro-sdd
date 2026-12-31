@@ -96,5 +96,5 @@ Adds up what is loaded in every session and compares it with the limits. It is a
 | `/review --deep` | | yes | yes | full | | |
 | `/security --deploy` | | | | full | yes, by you | |
 | `/close --full` | | yes | | | | |
-| `/budget` | | | | | | yes |
+| `budget` skill, in `/prefs` | | | | | | yes |
 | CI, in every PR | yes | yes | through `verify` | gitleaks and opengrep directly | | |

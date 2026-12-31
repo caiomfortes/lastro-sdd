@@ -6,20 +6,25 @@
 
 ## Contexto do projeto
 
-Leia `.spec/profile.md` (stack, comandos, plataforma). Não redetecte o ambiente a cada sessão.
+Leia `.spec/profile.md` (stack, comandos, plataforma) e, se existir, `.spec/profile.local.md`: as escolhas desta pessoa,
+que vencem as do projeto. No Push, `proibido` em qualquer um dos dois vence.
+O arquivo pessoal é só desta máquina. Nunca copie nada dele para um arquivo do Git. Não redetecte o ambiente a cada sessão.
 
 **Idioma.** Converse no idioma do usuário. Escreva os arquivos do projeto no idioma de `.spec/lang`.
 As skills estão em inglês; os títulos que elas citam correspondem aos destes modelos.
 
 ## Fluxo
 
-`/start` → `/spec` → (`/clarify`) → `/plan` → `/task` → `/review` → `/close`
+`/start` → `/spec` → `/plan` → `/task` → `/review` → `/close`
 
-Avulsos: `/fix` `/verify` `/analyze` `/security` `/adr` `/docs` `/handoff` `/budget` `/prefs`
+Avulsos: `/fix` `/prefs` `/security`
+
+Fora do menu; você usa na etapa certa ou quando o usuário pede com as próprias palavras. Nunca mande digitar:
+`setup` `clarify` `analyze` `adr` `budget` `verify` `docs` `handoff`
 
 Cada passo é uma skill em `.claude/skills/<nome>/SKILL.md` (espelhada em `.agents/skills/`).
 No Claude Code, `/nome`. No Codex, `$nome`. Em agente sem skills, leia o `SKILL.md` e siga.
-`/setup` roda sozinho no primeiro `/start`; configuração é feita conversando, nunca à mão.
+`setup` roda sozinho no primeiro `/start`; configuração é feita conversando, nunca à mão.
 
 Nunca avance de fase sem o usuário pedir. Cada comando age só dentro do próprio escopo.
 Exceção: no `/spec --quick`, a aprovação do arquivo vale até a revisão.
@@ -29,8 +34,8 @@ Exceção: no `/spec --quick`, a aprovação do arquivo vale até a revisão.
 1. **Evidência, não afirmação.** Rode `./scripts/verify.sh` e mostre o resultado. Nunca diga "funciona" sem saída real.
 2. **Pare em decisões.** Produto, stack ou arquitetura: pergunte, não assuma.
 3. **Não invente APIs nem pacotes.** Na dúvida se um método ou dependência existe, verifique ou diga que não sabe.
-4. **Git local é do usuário.** Você prepara os comandos; quem executa `commit` e `push` é ele.
-   Com Push em `aprovação` no `.spec/profile.md`, você executa os dois, perguntando a cada vez.
+4. **Commit e push só com a aprovação do usuário**, pedida a cada vez. Você executa depois do sim.
+   Com Push em `proibido`, você só deixa pronto o comando de push, e quem executa é ele.
 5. **Escopo mínimo.** Não refatore fora da task. Não adicione o que não foi pedido.
 6. **Um dono por arquivo.** Se `.spec/board.md` marca uma task como de outro agente, não toque no escopo dela.
 

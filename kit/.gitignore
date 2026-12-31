@@ -11,8 +11,9 @@
 *.pem
 *.key
 
-# Personal (team mode and local Claude Code settings)
+# Personal (team mode, preferences and local Claude Code settings)
 SESSION.local.md
+.spec/profile.local.md
 .claude/settings.local.json
 
 # Dependencies and build

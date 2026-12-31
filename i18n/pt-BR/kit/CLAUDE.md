@@ -10,10 +10,10 @@
 
 Abra a sessão com `claude --model opus` e fique nela: trocar de modelo relê a conversa inteira sem cache.
 
-- `/setup`, `/spec`, `/clarify`, `/plan`, `/fix`, `/review`, `/analyze`, `/security` → Opus. O cabeçalho vale só para a primeira resposta
+- `/spec`, `/plan`, `/fix`, `/review`, `/security`, `setup`, `clarify`, `analyze` → Opus. O cabeçalho vale só para a primeira resposta
 - Subagentes: `explorer`, `verifier` → Sonnet
 - Subagentes: `reviewer`, `security-auditor` → Opus
-- Os outros comandos → modelo da sessão. No `/task`, Escrita do código, no `.spec/profile.md`, diz quem escreve
+- Os outros comandos → modelo da sessão. No `/task`, Escrita do código, no perfil, diz quem escreve
 
 ## Subagentes
 

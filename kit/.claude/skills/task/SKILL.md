@@ -36,7 +36,7 @@ Follow the constitution and AGENTS.md. If a product or architecture decision com
 not decide on your own and do not leave it for later.
 
 If the decision is **structural** (hard to revert, with a serious alternative rejected, and constraining
-future choices), suggest `/adr` at the end of the task, once. Most implementation decisions are not
+future choices), offer the `adr` skill at the end of the task, once. Most implementation decisions are not
 structural.
 
 **Test first.** For each REQ of the task, in this order:
@@ -51,7 +51,8 @@ passes even when the requirement is wrong. Seeing it fail once proves that it ca
 
 ### Who writes the code
 
-Read Code writing (`Escrita do código`) in the modes table of `.spec/profile.md`. Without the line, use `session`.
+Read Code writing (`Escrita do código`) in the modes table of `.spec/profile.local.md`, the choice of this person, or, if it is not there,
+of `.spec/profile.md`. Without the line, use `session`. For an unknown value, say so and use the next one in that order.
 
 - **`session`**, in the language of the file: you write the tests and the code, as above.
 - **`sonnet` or `opus`:** launch the `implementer` subagent once, for the whole task, with `model` set to that value. Do not write the
@@ -85,12 +86,13 @@ Then run `./scripts/req-trace.sh NNN` to confirm that the task's REQs appear as 
 - REQs covered, and the test that proves each one
 - Decisions made along the way
 
-If teaching mode is on in `.spec/profile.md`, add at the end a **new terms** block (term → one sentence)
+If teaching mode is on, in `.spec/profile.local.md` or, without the line there or with an
+unknown value, in `.spec/profile.md`, add at the end a **new terms** block (term → one sentence)
 and a **manual test script** in steps. Keep explanations at the end, not spread through the answer.
 
 ## 7. After approval
 
-Mark the task as done on the board and in the feature's `tasks.md` (in quick mode, in the table of `spec.md`). Prepare the block of git commands at
-once (add, commit, rebase, push) for the user to paste.
+Mark the task as done on the board and in the feature's `tasks.md` (in quick mode, in the table of `spec.md`). Show the git commands
+(add, commit, rebase, push) and follow rule 4 of `AGENTS.md`: run them after the user's approval. With Push on `blocked`, leave the push for the user.
 
 Do not move on to the next task on your own.

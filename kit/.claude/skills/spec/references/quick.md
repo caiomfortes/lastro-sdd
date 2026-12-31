@@ -87,7 +87,7 @@ again. The others go in the summary.
 - the review: what was found, what was fixed and what is left for the user to decide;
 - the decisions made, and what was not verified.
 
-Mark the tasks as done on the board and give the block of git commands (add, commit) for the user to run. Suggest `/close`.
+Mark the tasks as done on the board and show the git commands (add, commit), and run them after the user's approval. Suggest `/close`.
 
 ## If the feature grows
 

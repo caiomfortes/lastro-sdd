@@ -1,6 +1,6 @@
 # Mermaid: conventions
 
-> Read by `/docs` before generating a diagram. Not loaded automatically.
+> Read by the `docs` skill before generating a diagram. Not loaded automatically.
 
 Mermaid is text inside Markdown: it is versioned, produces a diff and renders on GitHub and in VS Code without an external tool. Write the labels in the project language.
 

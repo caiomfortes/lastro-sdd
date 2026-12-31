@@ -142,5 +142,5 @@ Show the requirements table, the acceptance scenarios and the out-of-scope list.
 Wait for approval.
 
 If any `[PENDING DECISION]` is left, or if the feature touches money, permission or personal data,
-suggest `/clarify` before `/plan`, once.
+offer the `clarify` skill once, before `/plan`, and invoke it if the user accepts.
 Update the index in `.spec/features/README.md`, in the group of the right journey. Do not generate code here.

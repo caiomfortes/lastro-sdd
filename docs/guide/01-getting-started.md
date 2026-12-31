@@ -17,7 +17,7 @@ Three differences from simply talking to the agent:
 |---|---|
 | I joined a project that already uses Lastro (`.claude/skills/start` exists in the folder) | nothing to install: open `claude` in the project folder and type `/start` |
 | I am going to create a new project | create the folder, run `git init` in it, install as below and type `/start` |
-| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/setup` |
+| I have a project in progress, without Lastro | commit whatever is pending, install as below and type `/prefs` |
 
 ```bash
 # 1. install it in your project (new or existing)
@@ -39,13 +39,13 @@ Replace `[PROJECT-FOLDER]`, including the brackets, with the path of your projec
 The choice is recorded in `.spec/lang`; to change it, use `/prefs`.
 
 If your project already has a file with the same name, such as a `CLAUDE.md`, the installer asks which ones to replace. The originals are kept in
-`_previous-flow/`, and `/setup previous` brings your rules back. The ones you keep get the flow's version next to them, as `.sdd-new`. `.gitignore` receives only
+`_previous-flow/`, and `/prefs previous` brings your rules back. The ones you keep get the flow's version next to them, as `.sdd-new`. `.gitignore` receives only
 the missing lines.
 
 If you also use Codex, there is nothing else to do: the installer creates `.agents/skills`, a link to `.claude/skills`, where Codex
 finds the same commands (`$spec`, `$task`…).
 
-At the first `/start` of a new project, `/setup` runs automatically. It looks at the repository, detects what it can, asks for the rest
+At the first `/start` of a new project, the configuration runs automatically. It looks at the repository, detects what it can, asks for the rest
 in a single round and **configures** it. To change something later, use `/prefs`.
 
 ## Check the verification
